@@ -1,0 +1,1606 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14386b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.ably.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.ably.io https://*.ably.com https://*.ably-realtime.com wss://*.ably.io wss://*.ably.com wss://*.ably-realtime.com; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="Sneha Sinchana group member, payment and ledger management">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Sneha Sinchana</title>
+<style>
+:root{--g:#174c39;--g2:#24664c;--gold:#d6a52c;--bg:#f2f5ee;--card:#fff;--ink:#17251d;--mut:#66736b;--line:#dbe4dc;--red:#a7352b;--amb:#fff1c9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Noto Sans Kannada","Nirmala UI","Tunga",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);font-size:15px}
+header{background:linear-gradient(120deg,#123d2e,#28684d);color:#fff;padding:14px 16px;border-bottom:4px solid var(--gold)}
+.brand{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand h1{font-size:22px;margin:0}.brand p{margin:3px 0 0;font-size:12px;color:#dcebe0}
+main{max-width:1200px;margin:14px auto;padding:0 12px 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #163b2210}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:14px 0 8px}
+.mut{color:var(--mut);font-size:13px}.hidden{display:none!important}
+label{display:block;font-size:13px;font-weight:600;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9d7cc;border-radius:9px;font:inherit;background:#fff;min-width:0}
+button{border:0;border-radius:9px;padding:11px 14px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.alt{background:#e5efe7;color:var(--g)}button.warn{background:var(--red)}button.gold{background:#f3e5bd;color:#4d3b0c}
+button.sm{padding:6px 9px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.row>button{flex:0 0 auto}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#edf4ed;border-radius:12px;padding:12px}.stat span{font-size:12px;color:var(--mut)}.stat strong{display:block;font-size:21px;margin-top:4px;color:var(--g)}
+.tabs{display:flex;gap:6px;overflow:auto}.tabs button{white-space:nowrap;flex:0 0 auto;padding:9px 12px;background:#e5eee6;color:#254b37}.tabs button.on{background:var(--g);color:#fff}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;white-space:nowrap}th{background:#edf3e9;color:#24452f}
+td.n,th.n{text-align:right}tr.tot td{font-weight:800;background:#f3f7ef}
+td.low{background:var(--amb)}td.zero{color:#b5bdb7}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.notice{background:#fff6dc;border:1px solid #f0dfaa;border-radius:10px;padding:10px;font-size:13px;color:#5d4c1b}
+.login{max-width:420px;margin:28px auto}.login .bm{text-align:center;font-size:28px;font-weight:800;color:var(--g)}
+.lang{background:#ffffff26;color:#fff;padding:7px 11px;font-size:13px}
+.chart svg{width:100%;height:auto;display:block}
+.printhead{display:none}.ok{color:#1b7a3d;font-weight:800}.bad{color:var(--red);font-weight:800}td.mm{background:#fde0dc}small.k{display:block;color:var(--mut);font-size:11px}#phNote{white-space:pre-wrap;margin:6px 0 0;font-weight:700;border:1px solid #174c39;padding:5px 8px}#phNote:empty{display:none}
+.msg{min-height:18px;font-size:13px;color:var(--mut)}.msg.err{color:var(--red)}.msg.ok{color:var(--g2)}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.fg{grid-template-columns:repeat(3,1fr)}}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+ body{background:#fff;font-size:12px}header,.tabs,nav,button,.noprint,#loginPanel,.stats,.row input,.row select{display:none!important}
+ .panel{box-shadow:none;border:0;padding:0;margin:0}.printhead{display:block;margin-bottom:10px;border-bottom:2px solid #174c39;padding-bottom:6px}
+ .printhead h1{margin:0;font-size:20px;color:#174c39}.printhead p{margin:2px 0;font-size:12px}
+ th{background:#e8efe4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.low{background:#fff1c9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ table{font-size:11px}.tw{overflow:visible}.chart svg{max-height:210px}
+}
+
+/* ===== clean professional theme ===== */
+:root{--g:#1f3a5f;--g2:#2f5d8a;--gold:#1f3a5f;--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mut:#667085;--line:#e4e7ec;--red:#b42318;--amb:#fdf3d7}
+header{background:#1f3a5f;border:0;padding:12px 16px}.brand h1{font-size:20px;font-weight:700}
+.lang{background:transparent;border:1px solid #ffffff55}
+.panel{border-radius:10px;box-shadow:0 1px 2px #1018280d}.panel .panel{box-shadow:none}
+button{border-radius:7px;font-weight:600;padding:10px 14px}
+button.alt,button.gold{background:#fff;color:var(--g);border:1px solid #cfd4dc}button.warn{background:var(--red)}
+input,select,textarea{border-color:#cfd4dc;border-radius:7px}
+input:focus,select:focus,textarea:focus{outline:2px solid #9db4d0;border-color:var(--g2)}
+h2{font-size:17px}h3{color:var(--ink)}
+.tabs{flex-wrap:wrap;overflow:visible}.tabs button{background:#fff;color:#475467;border:1px solid var(--line);font-size:13px;padding:7px 12px}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px}.stat strong{color:var(--ink)}
+th{background:#f2f4f7;color:#344054;font-weight:600}tr.tot td{background:#f2f4f7}
+.notice{background:#f8f9fb;border-color:var(--line);color:#475467}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#eef2f6;color:#344054;font-size:11px;font-weight:600}
+.profile-photo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#eef2f6;border:1px solid var(--line);vertical-align:middle}
+.member-card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.stats.two{grid-template-columns:repeat(2,1fr)}#v-dashboard .row{margin-top:12px}
+.sheet table{min-width:620px}.sheet td{padding:6px 5px;vertical-align:top}
+.sheet input{width:96px;padding:6px 7px;text-align:right}.sheet input[data-c="rate"]{width:62px}
+.sheet small.k a{color:var(--g2);cursor:pointer;text-decoration:underline}
+.loanbox{border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}.loanbox h3{margin-top:0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media print{
+ .tabs button,details,.loanbox{display:none!important}
+ .sheet input{border:0;padding:0;width:auto;max-width:80px}
+ .sheet table{min-width:0}
+ table{break-inside:auto;page-break-inside:auto}
+ thead{display:table-header-group}
+ tfoot{display:table-footer-group}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ th,td{break-inside:avoid;page-break-inside:avoid}
+ img{break-inside:avoid;page-break-inside:avoid}
+ .panel,.tw,.sheet{overflow:visible!important}
+ .view{break-inside:auto;page-break-inside:auto}
+}
+.member-modal{position:fixed;inset:0;z-index:300;background:#10182899;display:flex;align-items:center;justify-content:center;padding:14px}
+.member-modal.hidden{display:none!important}
+.member-modal-card{background:#fff;width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:14px;padding:18px;box-shadow:0 20px 60px #0004}
+.member-modal-card h2{margin-bottom:8px}
+.member-modal-card .fg{margin-top:8px}
+.owner-danger{border:1px solid #f1b8b4;background:#fff7f6;border-radius:10px;padding:12px;margin-top:16px}
+@media print{.member-modal{display:none!important}}
+@media(max-width:600px){.sheet td,.sheet th{white-space:normal;padding:6px 3px;font-size:12px}.sheet td:nth-child(2){min-width:96px;position:sticky;left:0;background:#fff}.sheet input{width:74px}.sheet input[data-c="rate"]{width:48px}}
+/* ===== colour accents ===== */
+:root{--g:#14386b;--g2:#0f766e;--bg:#eef2f8;--line:#d9e0ec}
+header{background:linear-gradient(100deg,#0f2a56,#14508a 60%,#0f766e);border-bottom:4px solid #e0a526}
+.panel{box-shadow:0 3px 12px #14386b14}h2{color:var(--g);border-left:4px solid #e0a526;padding-left:10px}h3{color:var(--g2)}
+button{background:var(--g)}button.alt,button.gold{background:#eef4ff;border-color:#c3d3ee}button.warn{background:var(--red)}
+.tabs button.on{background:linear-gradient(120deg,#14386b,#14508a);box-shadow:inset 0 -3px #e0a526}
+.stats .stat{border:0;color:#fff;background:#14508a}.stats .stat span{color:#ffffffd9}.stats .stat strong{color:#fff}
+.stats .stat:nth-child(2){background:#0f766e}.stats .stat:nth-child(3){background:#9a5b0b}.stats .stat:nth-child(4){background:#5b3f8c}
+th{background:#14386b;color:#fff}tr.tot td{background:#fdf1d3!important;color:#14386b}
+tbody tr:nth-child(even) td:not(.mm):not(.low){background:#f5f8fd}
+#lgRows td:nth-child(5),#lgRows input[data-c="bal"]{color:#0b6b3a;font-weight:700}
+#lgRows tr:not(.tot) td:nth-child(7) b{color:#b42318}
+.loanbox{background:#f4f9f8;border-color:#bfdcd8;border-top:4px solid #0f766e}
+@media print{th{background:#14386b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.logo{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff}.logo.big{width:84px;height:84px}
+.ratebar{display:flex;gap:10px;align-items:center;background:#fdf1d3;border:1px solid #e9cf8a;border-radius:8px;padding:8px 10px;margin:8px 0}.ratebar label{margin:0;font-size:14px}.ratebar input{width:80px;font-weight:700}
+.sheet.fit{overflow:visible}.sheet.fit table{table-layout:fixed;width:100%;min-width:0;font-size:14px}
+.sheet.fit th,.sheet.fit td{white-space:normal;overflow-wrap:anywhere;padding:7px 3px;position:static;min-width:0}
+.sheet.fit th:nth-child(1){width:6%}.sheet.fit th:nth-child(2){width:25%}.sheet.fit th:nth-child(3){width:13%}.sheet.fit th:nth-child(4){width:12%}.sheet.fit th:nth-child(5){width:17%}.sheet.fit th:nth-child(6){width:12%}.sheet.fit th:nth-child(7){width:15%}
+.sheet.fit input,.sheet.fit input[data-c]{width:100%;padding:7px 2px;font-size:14px;-moz-appearance:textfield}.sheet.fit input::-webkit-inner-spin-button{display:none}
+@media(max-width:600px){main{padding:0 4px 30px}.panel{padding:10px 6px}.sheet.fit table{font-size:12px}.sheet.fit input,.sheet.fit input[data-c]{font-size:12px}.sheet.fit td:nth-child(2){min-width:0}.sheet.fit .oth{display:none}.sheet.fit th{font-size:11px}}
+#viewer{position:fixed;inset:0;z-index:99;background:#667085;overflow:auto}.vbar{position:sticky;top:0;padding:8px;text-align:right;background:#14386b}
+.vpage{background:#fff;max-width:900px;margin:10px auto;padding:12px}.vhead{display:flex;gap:10px;align-items:center}.vpage .panel{box-shadow:none;border:0;padding:0}.vpage td,.vpage th{white-space:normal;padding:5px 3px;font-size:12px}
+@media print{#viewer{display:none}.ratebar{display:none}.printhead .logo{float:left;margin-right:10px}}
+.ratebar{flex-wrap:wrap}@media print{.modes{display:none}}
+tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
+@media print{body.pv>*:not(#viewer){display:none!important}body.pv #viewer{display:block;position:static;background:#fff;overflow:visible}body.pv .vbar{display:none}body.pv .vpage{max-width:none;margin:0}body.pv tr.chg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.bday{background:linear-gradient(100deg,#fff4d4,#ffe2ec);border:1px solid #f0cf86;border-radius:14px;padding:12px 14px;margin:10px 0;color:#4a3300;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+.bd-t{font-weight:800;margin-bottom:8px;font-size:15px}.bd-l{display:flex;flex-wrap:wrap;gap:10px}
+.bd-p{display:flex;align-items:center;gap:10px;background:#ffffffb8;border-radius:12px;padding:6px 14px 6px 6px}
+.bd-p img,.bd-av{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px #0003;background:#eee;display:inline-flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto}
+.bd-p b{display:block}.bd-p small{display:block;color:#6d5a2b}.bd-p .bd-w{display:block;font-size:12px;color:#7a2f4b;margin-top:2px}
+.txnStat{margin:0 0 10px}.au-l{white-space:normal;min-width:260px;font-size:12px}
+
+/* Reliable report printing: print only the active report clone */
+#printStage{display:none}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:#fff!important}
+  body.print-report>*:not(#printStage){display:none!important}
+  body.print-report #printStage{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+  #printStage .report-heading{display:flex;align-items:center;gap:12px;border-bottom:2px solid #14386b;padding:0 0 7px;margin:0 0 9px;break-after:avoid-page;page-break-after:avoid}
+  #printStage .report-heading img{width:42px;height:42px;object-fit:contain}
+  #printStage .report-heading h1{font-size:18px;margin:0;color:#14386b}
+  #printStage .report-meta{font-size:10px;color:#555;margin:2px 0 0}
+  #printStage .print-content{width:100%;overflow:visible!important}
+  #printStage .panel,#printStage .view,#printStage .tw,#printStage .sheet{display:block!important;position:static!important;overflow:visible!important;max-height:none!important;height:auto!important;min-height:0!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important;break-inside:auto!important;page-break-inside:auto!important}
+  #printStage table{width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse!important;table-layout:fixed!important}
+  #printStage th,#printStage td{font-size:7.2px!important;line-height:1.15!important;padding:2px 2px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  #printStage thead{display:table-header-group}
+  #printStage tfoot{display:table-footer-group}
+  #printStage tr{break-inside:auto!important;page-break-inside:auto!important}
+  #printStage th,#printStage td{break-inside:auto!important;page-break-inside:auto!important}
+  #printStage h2,#printStage h3{break-after:avoid-page;page-break-after:avoid}
+  #printStage .chart,#printStage svg,#printStage img{max-width:100%!important}
+  #printStage .chart{break-inside:avoid-page;page-break-inside:avoid}
+  #printStage .stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #printStage .stat{display:block!important;break-inside:avoid}
+  #printStage .noprint,#printStage .admin,#printStage .owner,#printStage button,#printStage input,#printStage select,#printStage textarea,#printStage label,#printStage details,#printStage .msg,#printStage .ratebar{display:none!important}
+}
+
+</style>
+</head>
+<body>
+<header><div class="brand">
+ <div style="display:flex;align-items:center;gap:10px"><img class="logo" alt="logo"><h1 id="hName"></h1></div>
+ <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+</div></header>
+<main>
+
+<section id="loginPanel" class="panel login">
+ <div style="text-align:center"><img class="logo big" alt="logo"></div><div class="bm" id="lName"></div>
+ <p class="mut" style="text-align:center" data-i="loginSub"></p>
+ <label data-i="mobile"></label><input id="lm" inputmode="text" maxlength="40" autocomplete="username" data-p="mobilePh">
+ <label data-i="pin"></label><input id="lp" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password" data-p="pinPh">
+ <button style="width:100%;margin-top:12px" onclick="doLogin()" data-i="login"></button>
+ <p id="lmsg" class="msg"></p>
+ <button class="alt" style="width:100%" onclick="$('fbox').classList.toggle('hidden')" data-i="forgot"></button>
+ <div id="fbox" class="hidden" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">
+  <label data-i="mobile"></label><input id="fm" inputmode="text" maxlength="40" autocomplete="username" data-p="mobilePh">
+  <label data-i="recCode"></label><input id="fc" maxlength="16" autocomplete="off">
+  <label data-i="newPin"></label><input id="fn" type="password" inputmode="numeric" maxlength="6">
+  <button class="gold" style="width:100%;margin-top:10px" onclick="doForgot()" data-i="resetPin"></button><p id="fmsg" class="msg"></p>
+ </div>
+ <p class="mut" data-i="loginNote"></p>
+</section>
+
+<section id="appPanel" class="hidden">
+ <div class="panel noprint"><div class="row"><div><b id="welcome"></b><div class="mut" id="roleTxt"></div><div class="pill" id="groupBadge"></div></div><button class="alt" onclick="doLogout()" data-i="logout"></button></div></div>
+ <div class="panel noprint"><nav class="tabs" id="tabs"></nav></div>
+ <div id="bdGlobal" class="noprint"></div>
+ <div class="printhead"><img class="logo" alt="logo"><h1 id="pName"></h1><p id="phTitle"></p><p id="phDate"></p><p id="phNote"></p></div>
+
+ <section id="v-dashboard" class="panel view"><h2 data-i="tDashboard"></h2><div id="bdDash"></div>
+  <div class="stats">
+   <div class="stat c1"><span data-i="sMembers"></span><strong id="stM">0</strong></div>
+   <div class="stat c2"><span data-i="sMonth"></span><strong id="stMo">₹0</strong></div>
+   <div class="stat c3"><span data-i="sTotal"></span><strong id="stT">₹0</strong></div>
+   <div class="stat c4"><span data-i="sEntries"></span><strong id="stE">0</strong></div>
+  </div>
+  <div class="stats two" style="margin-top:10px"><div class="stat"><span data-i="sLoanOut"></span><strong id="stOut">₹0</strong></div><div class="stat"><span data-i="sCashNow"></span><strong id="stCash">₹0</strong></div></div>
+   <div class="stats two hidden" id="myStats" style="margin-top:10px">
+   <div class="stat c2"><span data-i="myPaid"></span><strong id="stMy">₹0</strong></div>
+   <div class="stat c3"><span data-i="myLoan"></span><strong id="stLoan">₹0</strong></div>
+  </div>
+  <div class="row noprint"><select id="dYear" onchange="renderDashboard()"></select><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button></div>
+  <h3 id="dChartT"></h3><div class="chart" id="dChart"></div>
+ </section>
+
+ <section id="v-members" class="panel view hidden"><h2 data-i="tMembers"></h2>
+  <div class="row noprint"><input id="mSearch" data-p="search" oninput="renderMembers()"><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvMembers)">CSV</button></div>
+  <div class="tw"><table><thead><tr><th data-i="photo"></th><th>#</th><th data-i="name"></th><th data-i="mobileShort"></th><th data-i="address"></th><th data-i="dobH"></th><th class="n" data-i="paidTotal"></th><th data-i="status"></th><th class="owner hidden noprint">ಕ್ರಿಯೆ / Actions</th></tr></thead><tbody id="mRows"></tbody></table></div>
+ </section>
+
+ <section id="v-posts" class="panel view hidden"><h2 data-i="tPosts"></h2>
+ <div class="admin hidden noprint"><h3 data-i="assignPost"></h3><div class="fg">
+  <div><label data-i="designation"></label><select id="postTitle"></select></div>
+  <div><label data-i="customKn"></label><input id="postCustomKn"></div>
+  <div><label data-i="customEn"></label><input id="postCustomEn"></div>
+  <div><label data-i="member"></label><select id="postMember"></select></div>
+  <div><label data-i="termStart"></label><input id="postStart" type="date"></div>
+  <div><label data-i="termEnd"></label><input id="postEnd" type="date"></div></div>
+  <button style="margin-top:10px" onclick="savePost()" data-i="addPost"></button></div>
+ <div id="postList"></div></section>
+ <section id="v-rules" class="panel view hidden"><h2 data-i="tRules"></h2>
+  <div class="admin hidden noprint"><textarea id="rulesText" rows="9" style="width:100%" data-p="rulesPh"></textarea><button style="margin:8px 0" onclick="saveRules()" data-i="save"></button></div>
+  <article id="rulesView" style="white-space:pre-wrap;line-height:1.7"></article></section>
+ <section id="v-meetings" class="panel view hidden"><h2 data-i="tMeet"></h2>
+  <div class="admin hidden noprint"><h3 data-i="meetNew"></h3><div class="fg">
+   <div><label data-i="date"></label><input id="meetDate" type="date"></div>
+   <div><label data-i="meetType"></label><select id="meetType"><option value="annual" data-i="mt_annual"></option><option value="quarterly" data-i="mt_quarterly"></option><option value="monthly" data-i="mt_monthly"></option><option value="special" data-i="mt_special"></option><option value="committee" data-i="mt_committee"></option></select></div>
+   <div><label data-i="meetTitle"></label><input id="meetTitle"></div>
+   <div><label data-i="meetVenue"></label><input id="meetVenue"></div></div>
+   <label data-i="meetBody"></label><textarea id="meetReport" rows="6" style="width:100%"></textarea>
+   <button style="margin:8px 0" onclick="saveMeeting()" data-i="meetSave"></button></div>
+  <div id="meetingList"></div></section>
+ <section id="v-committees" class="panel view hidden"><h2 data-i="tCom"></h2>
+  <div class="admin hidden noprint"><h3 data-i="comNew"></h3><div class="fg">
+   <div><label data-i="comName"></label><input id="comName"></div>
+   <div><label data-i="comStart"></label><input id="comStart" type="date"></div>
+   <div><label data-i="comEnd"></label><input id="comEnd" type="date"></div>
+   <div><label data-i="comMembersL"></label><select id="comMembers" multiple size="4"></select></div></div>
+   <button style="margin:8px 0" onclick="saveCommittee()" data-i="comCreate"></button></div>
+  <div id="committeeList"></div></section>
+ <section id="v-payments" class="panel view hidden"><h2 data-i="tPayments"></h2>
+  <div class="admin hidden noprint">
+   <h3 data-i="payEntry"></h3>
+   <div class="fg">
+    <div><label data-i="month"></label><select id="pMonth"></select></div>
+    <div><label data-i="year"></label><input id="pYear" type="number"></div>
+    <div><label data-i="date"></label><input id="pDate" type="date"></div>
+    <div><label data-i="mode"></label><select id="pMode"><option>CASH</option><option>UPI</option><option>BANK</option><option>OTHER</option></select></div>
+   </div>
+   <div class="tw sheet" style="margin-top:8px"><table><thead><tr><th>#</th><th data-i="name"></th><th class="n" data-i="amount"></th><th data-i="note"></th></tr></thead><tbody id="psRows"></tbody></table></div>
+   <div class="row" style="margin-top:10px"><button onclick="savePaySheet()" data-i="saveAll"></button></div>
+   <p id="pMsg" class="msg"></p><hr style="border:0;border-top:1px solid var(--line)">
+   <h3 data-i="payHist"></h3>
+  </div>
+  <div class="row noprint"><input id="pSearch" data-p="search" oninput="renderPayments()"><select id="pYearF" onchange="renderPayments()"></select><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvPayments)">CSV</button></div>
+  <div class="tw"><table><thead><tr><th data-i="member"></th><th data-i="month"></th><th data-i="year"></th><th class="n" data-i="amount"></th><th data-i="date"></th><th data-i="mode"></th><th class="admin hidden noprint"></th></tr></thead><tbody id="pRows"></tbody></table></div>
+ </section>
+
+ <section id="v-ledger" class="panel view hidden"><h2 data-i="tLedger"></h2><div id="bdLedger"></div>
+  <div class="row noprint"><select id="lgMonth" onchange="renderLedger()"></select><select id="lgYear" onchange="renderLedger()"></select><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvLedger)">CSV</button><button class="gold admin hidden" onclick="genMonth()" data-i="genMonth"></button></div>
+  <div class="row noprint admin hidden modes"><button id="mdEntry" onclick="setMode('entry')" data-i="mdEntry"></button><button id="mdView" class="alt" onclick="setMode('view')" data-i="mdView"></button></div>
+  <p class="mut" id="lgTitle"></p><p id="lgOld" class="notice hidden noprint" data-i="oldMonth"></p>
+  <div class="notice admin hidden noprint" data-i="ledHint"></div>
+  <div class="admin hidden noprint"><div id="lgForm" class="hidden" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">
+   <b id="lgFName"></b>
+   <div class="fg"><div><label data-i="loanType"></label><select id="lType" onchange="ledTypeChg()"><option value="REG" data-i="typeReg"></option><option value="EMI" data-i="typeEmi"></option></select></div><div><label data-i="loanPrin"></label><input id="lPrin" type="number" min="0" step="0.01"></div><div><label data-i="loanInt"></label><input id="lInt" type="number" min="0" step="0.01"></div><div><label data-i="remLoan"></label><input id="lBal" type="number" min="0" step="0.01"></div><div><label data-i="loanAdded"></label><input id="lExtra" type="number" min="0"></div></div>
+   <div id="emiBox" class="fg hidden" style="margin-top:8px"><div><label data-i="eLoan"></label><input id="lELoan" type="number" min="0" oninput="emiTxt()"></div><div><label data-i="eEmi"></label><input id="lEEmi" type="number" min="0" step="0.01" oninput="emiTxt()"></div><div><label data-i="eCount"></label><input id="lECount" type="number" min="1" oninput="emiTxt()"></div><div><label data-i="ePaid"></label><input id="lEPaid" type="number" min="0"></div><div><button class="alt" type="button" onclick="emiSuggest()" data-i="emiSuggest" style="margin-top:22px"></button></div></div>
+   <p class="mut" id="emiAmtTxt"></p><div class="row" style="margin-top:6px"><button class="gold" onclick="ledAuto()" data-i="autoFill"></button></div>
+   <div class="row" style="margin-top:10px"><button onclick="ledSave()" data-i="save"></button><button class="alt" onclick="ledCancel()" data-i="cancel"></button></div><p id="lgMsg" class="msg"></p></div></div>
+  <div class="ratebar"><label for="lgKantu" data-i="commonKantu"></label><input id="lgKantu" type="number" min="0" inputmode="decimal" oninput="this.dataset.touched=1;ledCalc()"><label for="lgRate" data-i="commonRate"></label><input id="lgRate" type="number" min="0" step="0.01" inputmode="decimal" oninput="this.dataset.touched=1;ledCalc()"><b id="lgRateTxt"></b></div>
+   <div class="tw sheet fit"><table><thead id="lgHead"></thead><tbody id="lgRows"></tbody></table></div>
+   <div class="admin hidden noprint" style="margin-top:10px"><button onclick="ledSaveAll()" data-i="saveAll"></button><p id="lgSaveMsg" class="msg"></p></div>
+   <div class="loanbox admin hidden noprint"><h3 data-i="txTitle"></h3>
+    <div class="fg">
+     <div><label data-i="member"></label><select id="txMember" onchange="txChg()"></select></div>
+     <div><label data-i="txKind"></label><select id="txKind" onchange="txChg()"><option value="REG" data-i="txReg"></option><option value="EMI" data-i="txEmi"></option><option value="PAY" data-i="txPay"></option><option value="CLOSE" data-i="txClose"></option></select></div>
+     <div><label data-i="amount"></label><input id="txAmt" type="number" min="1" inputmode="decimal" oninput="txChg()"></div>
+     
+     <div class="txE"><label data-i="eCount"></label><input id="txN" type="number" min="1" oninput="txChg()"></div>
+     <div class="txE"><label data-i="txEmiRate"></label><input id="txERate" type="number" min="0" step="0.01" oninput="txChg()"></div>
+    </div>
+    <p id="txPrev" class="mut"></p><button onclick="txAdd()" data-i="txAddBtn"></button><p id="txMsg" class="msg"></p></div>
+   <div id="txList"></div>
+   <details id="fixBox" class="admin hidden noprint"><summary data-i="fixT"></summary><p class="mut" id="fixNote"></p>
+    <div class="fg"><div><label data-i="member"></label><select id="fxM" onchange="fixCur()"></select></div>
+    <div><label data-i="fixField"></label><select id="fxF" onchange="fixCur()"><option value="installment" data-i="instMonthly"></option><option value="principal" data-i="loanPrin"></option><option value="balance" data-i="remLoan"></option><option value="extra" data-i="newTag"></option><option value="interest" data-i="loanInt"></option></select></div>
+    <div><label data-i="fixNew"></label><input id="fxV" type="number" min="0" step="0.01"></div>
+    <div style="grid-column:1/-1"><label data-i="fixWhy"></label><input id="fxR" maxlength="150"></div></div>
+    <p class="mut" id="fxCur"></p><button onclick="fixSave()" data-i="fixBtn"></button><p id="fxMsg" class="msg"></p><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="fg"><div><label data-i="fixRateL"></label><input id="fxRate" type="number" min="0" step="0.01"></div></div><p class="mut" id="fxRateCur"></p><button class="gold" onclick="fixMonthRate()" data-i="fixRateBtn"></button></details>
+   <div id="editBar" class="notice hidden noprint"><span id="editTxt"></span> <button class="sm" onclick="editedCopy()" data-i="editCopy"></button></div><div class="admin hidden noprint ent"><button class="alt" onclick="delMonth()" data-i="delMonth"></button></div>
+  <details class="admin hidden noprint"><summary data-i="verify"></summary>
+  <div class="tw"><table><thead><tr><th data-i="vItem"></th><th class="n" data-i="vPrinted"></th><th class="n" data-i="vCalc"></th><th></th></tr></thead><tbody id="lgVer"></tbody></table></div>
+  <div class="admin hidden noprint" style="margin-top:10px"><b data-i="cashFormT"></b><div class="fg"><div><label data-i="cashOver"></label><input id="cashOver" type="number" step="0.01"></div></div><button class="alt" style="margin-top:8px" onclick="saveCash()" data-i="save"></button></div></details>
+   <div id="lgLoans" class="mut" style="margin-top:8px"></div>
+  <div id="lgNotes" class="notice" style="margin-top:10px"></div>
+ </section>
+
+ <section id="v-exit" class="panel view hidden"><h2 data-i="tb_exit"></h2><div class="notice" data-i="exNote"></div>
+  <label data-i="member"></label><select id="exMember" onchange="renderExit()"></select><div class="tw"><table><tbody id="exRows"></tbody></table></div>
+  <div class="row noprint" style="margin-top:10px"><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="warn" onclick="doExit()" data-i="exDo"></button></div>
+  <div id="exHist"></div></section>
+  <section id="v-expenses" class="panel view hidden"><h2 data-i="tExp"></h2><div class="notice" data-i="expNote"></div>
+  <div class="admin hidden noprint"><h3 data-i="expAdd"></h3><div class="fg">
+   <div><label data-i="month"></label><select id="eMonth"></select></div>
+   <div><label data-i="year"></label><input id="eYear" type="number"></div>
+   <div><label data-i="expAmt"></label><input id="eAmt" type="number" min="1" step="0.01"></div>
+   <div style="grid-column:1/-1"><label data-i="expReason"></label><input id="eReason" list="expList" maxlength="120"></div></div>
+   <datalist id="expList"><option value="ಪ್ರವಾಸ / Tour"><option value="ಸಭೆ / Meeting"><option value="ಇತರೆ / Other"></datalist>
+   <button style="margin-top:10px" onclick="addExp()" data-i="expAdd"></button><p id="eMsg" class="msg"></p><hr style="border:0;border-top:1px solid var(--line)"></div>
+  <div class="row noprint"><select id="eYearF" onchange="renderExpenses()"></select><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvExp)">CSV</button></div>
+  <p id="eTotal" style="font-weight:700"></p>
+  <div class="tw"><table><thead><tr><th>#</th><th data-i="month"></th><th data-i="year"></th><th data-i="expReason"></th><th class="n" data-i="amount"></th><th class="admin hidden noprint"></th></tr></thead><tbody id="eRows"></tbody></table></div>
+ </section>
+
+ <section id="v-iloans" class="panel view hidden"><h2 data-i="tIf"></h2><div class="notice" data-i="ifNote"></div>
+  <div class="admin hidden noprint"><h3 data-i="ifAdd"></h3><div class="fg">
+   <div><label data-i="ifBorrower"></label><select id="ifBorrower" onchange="ifOtherChg()"></select></div>
+   <div id="ifOtherBox" class="hidden"><label data-i="ifOtherName"></label><input id="ifOther"></div>
+   <div><label data-i="ifAmount"></label><input id="ifAmt" type="number" min="1"></div>
+   <div><label data-i="month"></label><select id="ifMonth"></select></div>
+   <div><label data-i="year"></label><input id="ifYear" type="number"></div>
+   <div><label data-i="ifReason"></label><input id="ifReason" oninput="this.dataset.auto='0'"></div></div>
+   <button style="margin-top:10px" onclick="addIf()" data-i="ifAdd"></button><p id="ifMsg" class="msg"></p>
+   <h3 data-i="ifRepayT"></h3><div class="fg"><div><label data-i="ifLoanSel"></label><select id="rpLoan"></select></div><div><label data-i="amount"></label><input id="rpAmt" type="number" min="1"></div><div><label data-i="month"></label><select id="rpMonth"></select></div><div><label data-i="year"></label><input id="rpYear" type="number"></div></div>
+   <button class="alt" style="margin-top:10px" onclick="addRepay()" data-i="ifRepay"></button><p id="rpMsg" class="msg"></p><hr style="border:0;border-top:1px solid var(--line)"></div>
+  <div class="row noprint"><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvIf)">CSV</button></div>
+  <p id="ifTotals" style="font-weight:700"></p>
+  <div class="tw"><table><thead><tr><th>#</th><th data-i="ifBorrower"></th><th data-i="ifGiven"></th><th class="n" data-i="ifAmount"></th><th class="n" data-i="ifRepaid"></th><th class="n" data-i="ifBal"></th><th data-i="ifReason"></th><th class="admin hidden noprint"></th></tr></thead><tbody id="ifRows"></tbody></table></div>
+ </section>
+
+ <section id="v-monthly" class="panel view hidden"><h2 data-i="tMonthly"></h2><div id="bdMonthly"></div>
+  <div class="row noprint"><select id="moYear" onchange="renderMonthly()"></select><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvMonthly)">CSV</button></div>
+  <p class="mut" id="moYT"></p>
+  <div class="chart" id="moChart"></div>
+  <h3 data-i="memberGrid"></h3><p class="mut noprint" data-i="lowHint"></p>
+  <div class="tw"><table><thead id="moHead"></thead><tbody id="moRows"></tbody></table></div>
+ </section>
+
+ <section id="v-yearly" class="panel view hidden"><h2 data-i="tYearly"></h2>
+  <div class="row noprint"><button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button><button class="alt admin hidden" onclick="withNote(csvYearly)">CSV</button></div>
+  <div class="chart" id="yrChart"></div>
+  <h3 data-i="yearSummary"></h3>
+  <div class="tw"><table><thead><tr><th data-i="year"></th><th class="n" data-i="entries"></th><th class="n" data-i="amount"></th><th class="n" data-i="avgMonth"></th></tr></thead><tbody id="yrRows"></tbody></table></div>
+  <h3 data-i="memberYear"></h3>
+  <div class="tw"><table><thead id="myHead"></thead><tbody id="myRows"></tbody></table></div>
+ </section>
+
+ <section id="v-users" class="panel view hidden"><h2 data-i="tUsers"></h2>
+  <div class="notice" data-i="userNote"></div>
+  <div class="owner hidden"><h3 data-i="addMember"></h3>
+  <div class="fg"><div><label data-i="nameKn"></label><input id="uName"></div><div><label data-i="nameEn"></label><input id="uNameEn"></div><div><label>Photo / ಫೋಟೋ</label><input id="uPhoto" type="file" accept="image/*"></div><div><label data-i="mobile"></label><input id="uMobile" inputmode="numeric" maxlength="10"></div><div><label data-i="address"></label><input id="uAddr"></div><div><label data-i="dobL"></label><input id="uDob" type="date" max="2026-12-04"></div><div><label>Email / ಇಮೇಲ್</label><input id="uEmail" type="email"></div><div><label data-i="tempPin"></label><input id="uPin" type="password" inputmode="numeric" maxlength="6"></div></div>
+  <button style="margin-top:10px" onclick="addMember()" data-i="createAcc"></button><p id="uMsg" class="msg"></p>
+  <h3 data-i="resetUser"></h3>
+  <div class="fg"><div><label data-i="mobile"></label><input id="rMobile" inputmode="numeric" maxlength="10"></div><div><label data-i="tempPin"></label><input id="rPin" type="password" inputmode="numeric" maxlength="6"></div></div>
+  <button class="gold" style="margin-top:10px" onclick="adminReset()" data-i="resetPin"></button><p id="rMsg" class="msg"></p></div>
+  <div class="owner hidden"><h3 data-i="adminsT"></h3><div class="notice" data-i="adminsNote"></div><p class="mut" id="adminCap"></p>
+  <div class="row" style="margin-top:8px"><select id="aMember"></select><button onclick="makeAdmin()" data-i="makeAdmin"></button></div><p id="aaMsg" class="msg"></p></div>
+  <div class="admin hidden noprint"><h3 data-i="absentH"></h3><div class="notice" id="absentTxt"></div><button class="gold" id="absentBtn" style="margin-top:8px" onclick="toggleAbsent()" data-i="toggleAbsent"></button></div>
+   <h3 data-i="manage"></h3>
+  <div class="tw"><table><thead><tr><th data-i="name"></th><th data-i="mobileShort"></th><th data-i="role"></th><th data-i="status"></th><th></th></tr></thead><tbody id="uRows"></tbody></table></div>
+ </section>
+
+ <section id="v-settings" class="panel view hidden"><h2 data-i="tSettings"></h2>
+  <h3 data-i="setKantu"></h3><p class="mut" id="kNow"></p>
+  <div class="fg"><div><label data-i="newKantu"></label><input id="kAmt" type="number" min="1"></div><div><label data-i="effMonth"></label><select id="kMonth"></select></div><div><label data-i="year"></label><input id="kYear" type="number"></div></div>
+  <button style="margin-top:10px" onclick="applyKantu()" data-i="applyAll"></button><p id="kMsg" class="msg"></p>
+  <div class="tw"><table><thead><tr><th data-i="effFrom"></th><th class="n" data-i="amount"></th></tr></thead><tbody id="kHist"></tbody></table></div>
+  <h3 data-i="grpProf"></h3><div class="fg"><div><label data-i="gNameKn"></label><input id="gnKn"></div><div><label data-i="gNameEn"></label><input id="gnEn"></div></div><button style="margin-top:10px" onclick="saveGroupProfile()" data-i="save"></button><p id="grpMsg" class="msg"></p><h3 data-i="logoT"></h3><div class="row"><img class="logo big" alt="logo" style="flex:0 0 auto;min-width:0"><input type="file" accept="image/*" onchange="setLogo(this)"><button class="alt" onclick="delete DB.logo;save();showLogo()" data-i="logoReset"></button></div><h3 data-i="setRates"></h3>
+  <div class="fg"><div><label data-i="regRate"></label><input id="sRate" type="number" step="0.01" min="0"></div><div><label data-i="emiCount"></label><input id="sEmiN" type="number" min="1"></div><div><label data-i="emiRate"></label><input id="sEmiR" type="number" step="0.01" min="0"></div><div><label data-i="ifMaxLbl"></label><input id="sIfMax" type="number" min="0"></div></div>
+  <button style="margin-top:10px" onclick="saveRates()" data-i="save"></button><p id="rtMsg" class="msg"></p>
+ </section>
+
+ <section id="v-audit" class="panel view hidden"><h2 data-i="tb_audit"></h2><p class="mut" data-i="auditNote"></p>
+  <div class="tw"><table><thead><tr><th data-i="auWhen"></th><th data-i="auWho"></th><th data-i="auRole"></th><th data-i="auAct"></th><th data-i="auWhat"></th></tr></thead><tbody id="auRows"></tbody></table></div></section>
+<section id="v-account" class="panel view hidden"><h2 data-i="tAccount"></h2>
+  <label data-i="curPin"></label><input id="oPin" type="password" inputmode="numeric" maxlength="6">
+  <label data-i="newPin"></label><input id="nPin" type="password" inputmode="numeric" maxlength="6">
+  <label data-i="confPin"></label><input id="cPin" type="password" inputmode="numeric" maxlength="6">
+  <button style="margin-top:10px" onclick="changePin()" data-i="changePin"></button><p id="aMsg" class="msg"></p>
+  <hr style="border:0;border-top:1px solid var(--line)"><h3 data-i="recTitle"></h3><p class="mut" data-i="recNote"></p>
+  <input id="myRec" maxlength="16" autocomplete="off"><button class="alt" style="margin-top:10px" onclick="saveRec()" data-i="saveRec"></button><p id="recMsg" class="msg"></p>
+ </section>
+
+ <section id="v-backup" class="panel view hidden"><h2 data-i="tBackup"></h2>
+  <div class="notice" data-i="backupNote"></div>
+  <div class="row" style="margin-top:10px"><button class="backupAccess hidden" onclick="exportJson()" data-i="dl"></button><label class="alt backupAccess hidden" style="border:1px solid #cfd4dc;color:var(--g);padding:11px 14px;border-radius:9px;margin:0;cursor:pointer;text-align:center;flex:0 0 auto;font-weight:700"><span data-i="restore"></span><input type="file" accept=".json" style="display:none" onchange="importJson(this)"></label></div>
+  <div class="notice" style="margin-top:12px;border-color:#9bc7e8;background:#eef7ff;color:#183b55">
+   <b>Real-time Sync</b>
+   <p>ಬದಲಾವಣೆಗಳು ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತಲುಪುತ್ತವೆ. ಯಾವುದೇ URL ಅಥವಾ Key ನಮೂದಿಸುವ ಅಗತ್ಯವಿಲ್ಲ; ಬದಲಾವಣೆ ಉಳಿಸಲು Super Admin, ಖಜಾಂಚಿ ಮತ್ತು Admin ಗಳಿಗೆ ಮಾತ್ರ ಅನುಮತಿ ಇದೆ.</p>
+   <p id="rtSyncStatus" class="msg" aria-live="polite">Sync ಸ್ಥಿತಿ: ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…</p>
+   <button class="alt admin hidden" type="button" onclick="downloadConflictDraft()">Conflict Draft ಡೌನ್‌ಲೋಡ್</button>
+  </div>
+  <div class="notice backupAccess" style="margin-top:12px">
+   <b>Google Drive Backup / Restore</b>
+   <p>Cloud Sync ಯಶಸ್ವಿಯಾದ ಪ್ರತಿಯೊಂದು Save ನಂತರ Google Driveನ Latest Backup ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸಲಾಗುತ್ತದೆ. ದಿನಕ್ಕೆ ಒಂದು Archive ಪ್ರತಿ ಉಳಿಯುತ್ತದೆ (ಕೊನೆಯ 30 ಮಾತ್ರ; ಹಳೆಯವು ತಾನೇ Drive Bin ಗೆ ಹೋಗುತ್ತವೆ). ತಿಂಗಳಿಗೊಂದು MONTH ಫೈಲ್ ಶಾಶ್ವತ. ಈ ವಿಭಾಗ Super Admin ಒಬ್ಬರಿಗೆ ಮಾತ್ರ.</p>
+   <div class="row" style="margin-top:8px"><button onclick="sendCloudBackup(true)">ಈಗಲೇ Drive Backup ಮಾಡಿ</button><button class="warn" onclick="restoreDriveBackup()">Drive Backupನಿಂದ Restore ಮಾಡಿ</button></div>
+   <p id="cloudBackupStatus" class="msg" aria-live="polite">Drive Backup ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ.</p>
+   <p class="mut">Restore ಮಾಡಿದರೆ ಈಗಿನ Cloud ಡೇಟಾ Backup‌ನ ಡೇಟಾದಿಂದ ಬದಲಾಗುತ್ತದೆ ಮತ್ತು ಎಲ್ಲ ಸಾಧನಗಳಿಗೂ Push ಆಗುತ್ತದೆ. Restore ಮಾಡುವ ಮೊದಲು ಪ್ರಸ್ತುತ JSON Backup ಡೌನ್‌ಲೋಡ್ ಮಾಡಿಕೊಳ್ಳಿ.</p>
+   <p><a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Google Drive ತೆರೆಯಿರಿ</a></p>
+  </div>
+  <div class="owner owner-danger hidden"><b>Owner only — ಸಂಪೂರ್ಣ ಗುಂಪಿನ ಡೇಟಾ ಅಳಿಸಿ ಹೊಸ ಗುಂಪು ಪ್ರಾರಂಭಿಸಿ</b><p class="mut">ಸದಸ್ಯರು, ಪಾವತಿಗಳು, ಸಾಲಗಳು, Ledger, ವರದಿಗಳು ಮತ್ತು ಎಲ್ಲಾ ದಾಖಲೆಗಳು ಅಳಿಯುತ್ತವೆ. Owner login ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p><button class="warn" onclick="ownerWipeAll()">ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಿ ಹೊಸದಾಗಿ ಪ್ರಾರಂಭಿಸಿ</button></div>
+  <p id="bMsg" class="msg"></p>
+ </section>
+</section>
+</main>
+
+<div id="memberEditModal" class="member-modal hidden" role="dialog" aria-modal="true" aria-labelledby="memberEditTitle">
+ <div class="member-modal-card">
+  <div class="row"><h2 id="memberEditTitle">ಸದಸ್ಯರ ವಿವರ ತಿದ್ದುಪಡಿ</h2><button class="alt sm" type="button" onclick="closeMemberDialog()">✕</button></div>
+  <input id="meId" type="hidden">
+  <div class="fg">
+   <div><label>ಹೆಸರು (ಕನ್ನಡ)</label><input id="meNameKn"></div>
+   <div><label>Name (English)</label><input id="meNameEn"></div>
+   <div><label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label><input id="meMobile" inputmode="numeric" maxlength="10"></div>
+   <div><label>ವಿಳಾಸ</label><input id="meAddress"></div>
+   <div><label>ಜನ್ಮ ದಿನಾಂಕ</label><input id="meDob" type="date" max="2026-12-04"></div>
+   <div><label>ಇಮೇಲ್</label><input id="meEmail" type="email"></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button type="button" onclick="saveMemberDialog()">ಉಳಿಸಿ</button><button type="button" class="alt" onclick="closeMemberDialog()">ರದ್ದು</button></div>
+  <p id="meMsg" class="msg"></p>
+ </div>
+</div>
+
+<div id="pinModal" class="member-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+ <div class="member-modal-card" style="max-width:420px">
+  <div class="row"><h2 id="pinModalTitle">ಸದಸ್ಯರ PIN ರಚಿಸಿ / ಮರುಹೊಂದಿಸಿ</h2><button class="alt sm" type="button" onclick="closePinDialog()">✕</button></div>
+  <input id="pinMemberId" type="hidden">
+  <label>ಸದಸ್ಯರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label><input id="pinMemberMobile" readonly>
+  <label>ಹೊಸ 6 ಅಂಕಿಯ PIN</label><input id="pinMemberValue" type="password" inputmode="numeric" maxlength="6">
+  <label>PIN ಮತ್ತೆ ನಮೂದಿಸಿ</label><input id="pinMemberConfirm" type="password" inputmode="numeric" maxlength="6">
+  <div class="row" style="margin-top:14px"><button type="button" onclick="saveMemberPin()">PIN ಉಳಿಸಿ</button><button type="button" class="alt" onclick="closePinDialog()">ರದ್ದು</button></div>
+  <p id="pinMemberMsg" class="msg"></p>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.PDF_LIB_FAIL=1"></script>
+<script>
+/* ---------- tiny SHA-256 (works on file:// and any browser) ---------- */
+function sha256(s){
+ const K=[],H=[];let p=0;const isP=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+ const f=n=>((n-Math.floor(n))*4294967296)|0;
+ for(let c=2;p<64;c++)if(isP(c)){K[p]=f(Math.cbrt(c));if(p<8)H[p]=f(Math.sqrt(c));p++}
+ const b=unescape(encodeURIComponent(s)),l=b.length*8,w=[];
+ for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
+ w[l>>5]|=0x80<<(24-l%32);w[(((l+64)>>9)<<4)+15]=l;
+ const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+ for(let o=0;o<w.length;o+=16){
+  const x=new Array(64);let [a,b2,c,d,e,f2,g,h]=H;
+  for(let i=0;i<64;i++){
+   if(i<16)x[i]=w[o+i]|0;else{const s0=rr(x[i-15],7)^rr(x[i-15],18)^(x[i-15]>>>3),s1=rr(x[i-2],17)^rr(x[i-2],19)^(x[i-2]>>>10);x[i]=(x[i-16]+s0+x[i-7]+s1)|0}
+   const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f2)^(~e&g),t1=(h+S1+ch+K[i]+x[i])|0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b2)^(a&c)^(b2&c),t2=(S0+mj)|0;
+   h=g;g=f2;f2=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0}
+  H[0]=(H[0]+a)|0;H[1]=(H[1]+b2)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f2)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+ return H.map(v=>('00000000'+(v>>>0).toString(16)).slice(-8)).join('');
+}
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const hp=(pin,salt)=>sha256(salt+'|'+pin);
+
+/* ---------- translations ---------- */
+const I18={
+kn:{appName:'ಸ್ನೇಹ ಸಿಂಚನ',tagline:'SNEHA SINCHANA GROUP · ಮಾಸಿಕ ಸದಸ್ಯರ ಲೆಕ್ಕ',loginSub:'ಸದಸ್ಯರು ಮತ್ತು ನಿರ್ವಾಹಕರ ಲಾಗಿನ್',mobile:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ / ಯೂಸರ್ ಐಡಿ',mobileShort:'ಮೊಬೈಲ್',mobilePh:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ Super Admin',pin:'ಪಾಸ್‌ವರ್ಡ್ / PIN (6 ಅಂಕಿ)',pinPh:'6 ಅಂಕಿಯ PIN',login:'ಲಾಗಿನ್',logout:'ಲಾಗೌಟ್',forgot:'PIN ಮರೆತಿರಾ? Recovery Code ಬಳಸಿ',recCode:'Recovery Code',newPin:'ಹೊಸ 6 ಅಂಕಿಯ PIN',resetPin:'PIN ಬದಲಾಯಿಸಿ',loginNote:'ಹೊಸ ಖಾತೆಯನ್ನು Admin ಮಾತ್ರ ರಚಿಸಬಹುದು.',
+sMembers:'ಸದಸ್ಯರ ಸಂಖ್ಯೆ',sMonth:'ಈ ತಿಂಗಳ ಪಾವತಿ',sTotal:'ಒಟ್ಟು ಪಾವತಿ',sEntries:'ದಾಖಲೆಗಳು',
+tDashboard:'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',tMembers:'ಸದಸ್ಯರು',tPayments:'ಪಾವತಿಗಳು',tMonthly:'ತಿಂಗಳವಾರು ವರದಿ',tYearly:'ವಾರ್ಷಿಕ ವರದಿ',tUsers:'ಬಳಕೆದಾರರ ನಿರ್ವಹಣೆ',tAccount:'ನನ್ನ ಖಾತೆ',tBackup:'ಬ್ಯಾಕಪ್',
+pdf:'PDF ರಫ್ತು',name:'ಹೆಸರು',address:'ವಿಳಾಸ',paidTotal:'ಒಟ್ಟು ಪಾವತಿ',status:'ಸ್ಥಿತಿ',member:'ಸದಸ್ಯರು',month:'ತಿಂಗಳು',year:'ವರ್ಷ',amount:'ಮೊತ್ತ ₹',date:'ದಿನಾಂಕ',mode:'ವಿಧಾನ',note:'ಟಿಪ್ಪಣಿ',save:'ಉಳಿಸಿ',cancel:'ರದ್ದು',search:'ಹುಡುಕಿ…',allYears:'ಎಲ್ಲಾ ವರ್ಷ',
+addPay:'ಹೊಸ ಪಾವತಿ ಸೇರಿಸಿ',editPay:'ಪಾವತಿ ತಿದ್ದುಪಡಿ',del:'ಅಳಿಸಿ',edit:'ತಿದ್ದು',noData:'ದಾಖಲೆ ಇಲ್ಲ',
+memberGrid:'ಸದಸ್ಯ × ತಿಂಗಳು ಪಟ್ಟಿ',lowHint:'ಹಳದಿ ಬಣ್ಣ = ನಿಗದಿತ ಮಾಸಿಕ ಮೊತ್ತಕ್ಕಿಂತ ಕಡಿಮೆ ಪಾವತಿ.',total:'ಒಟ್ಟು',monthlyChart:'ತಿಂಗಳವಾರು ಪಾವತಿ',yearlyChart:'ವರ್ಷವಾರು ಪಾವತಿ',yearSummary:'ವರ್ಷದ ಸಾರಾಂಶ',entries:'ದಾಖಲೆ',avgMonth:'ತಿಂಗಳ ಸರಾಸರಿ',memberYear:'ಸದಸ್ಯರ ವಾರ್ಷಿಕ ಒಟ್ಟು',
+userNote:'ಸದಸ್ಯರ ಯೂಸರ್ ಐಡಿ = ಮೊಬೈಲ್ ಸಂಖ್ಯೆ. ತಾತ್ಕಾಲಿಕ PIN ಅನ್ನು ಖಾಸಗಿಯಾಗಿ ನೀಡಿ; ಮೊದಲ ಲಾಗಿನ್ ನಂತರ ಬದಲಾಯಿಸಲು ತಿಳಿಸಿ.',addMember:'ಹೊಸ ಸದಸ್ಯ + ಲಾಗಿನ್',tempPin:'ತಾತ್ಕಾಲಿಕ 6 ಅಂಕಿಯ PIN',createAcc:'ಖಾತೆ ರಚಿಸಿ',resetUser:'ಬಳಕೆದಾರರ PIN ರೀಸೆಟ್',manage:'ಎಲ್ಲಾ ಖಾತೆಗಳು',role:'ಪಾತ್ರ',
+curPin:'ಈಗಿನ PIN',confPin:'ಹೊಸ PIN ಮತ್ತೆ ನಮೂದಿಸಿ',changePin:'PIN ಬದಲಾಯಿಸಿ',recTitle:'ನನ್ನ Recovery Code',recNote:'6–16 ಅಕ್ಷರ/ಸಂಖ್ಯೆಗಳ ಗುಪ್ತ ಕೋಡ್. PIN ಮರೆತಾಗ ಇದರಿಂದ ಹೊಸ PIN ಹೊಂದಿಸಬಹುದು.',saveRec:'Recovery Code ಉಳಿಸಿ',
+backupNote:'ಎಲ್ಲಾ ಡೇಟಾ Owner ಅವರ Google Sheet ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿದೆ ಮತ್ತು ಪ್ರತಿ ಬದಲಾವಣೆಯ ನಂತರ Google Drive ಗೆ ಸ್ವಯಂ Backup ಆಗುತ್ತದೆ. Backup / Restore ಅನುಮತಿ Super Admin, ಖಜಾಂಚಿ ಮತ್ತು ಪ್ರಸ್ತುತ ನಿರ್ದೇಶಕರಿಗೆ ಮಾತ್ರ (ಸರ್ವರ್ ಪರಿಶೀಲಿಸುತ್ತದೆ).',dl:'ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ (.json)',restore:'ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ',
+hello:'ನಮಸ್ಕಾರ, ',admin:'ನಿರ್ವಾಹಕ (Admin)',memberRole:'ಸದಸ್ಯ',active:'ಸಕ್ರಿಯ',inactive:'ನಿಷ್ಕ್ರಿಯ',deact:'ನಿಷ್ಕ್ರಿಯ',act:'ಸಕ್ರಿಯ',
+checking:'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',badLogin:'ತಪ್ಪಾದ ಮೊಬೈಲ್ ಅಥವಾ PIN.',pin6:'PIN ನಿಖರವಾಗಿ 6 ಅಂಕಿ ಇರಬೇಕು.',locked:'ಹಲವು ತಪ್ಪು ಪ್ರಯತ್ನ. 10 ನಿಮಿಷ ಕಾಯಿರಿ.',saved:'ಉಳಿಸಲಾಗಿದೆ.',created:'ಖಾತೆ ರಚಿಸಲಾಗಿದೆ.',needName:'ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಮೂದಿಸಿ.',dupMobile:'ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ಇದೆ.',badPay:'ಸರಿಯಾದ ಸದಸ್ಯ, ತಿಂಗಳು, ವರ್ಷ ಮತ್ತು ಮೊತ್ತ ನಮೂದಿಸಿ.',confirmDel:'ಈ ದಾಖಲೆಯನ್ನು ಅಳಿಸಬೇಕೆ?',mismatch:'ಹೊಸ PIN ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',wrongCur:'ಈಗಿನ PIN ತಪ್ಪಾಗಿದೆ.',pinChanged:'PIN ಬದಲಾಯಿತು.',recBad:'Recovery Code 6–16 ಅಕ್ಷರ/ಸಂಖ್ಯೆ ಇರಬೇಕು.',recSaved:'Recovery Code ಉಳಿಸಲಾಗಿದೆ.',recWrong:'ಮೊಬೈಲ್ ಅಥವಾ Recovery Code ತಪ್ಪು.',resetDone:'PIN ಬದಲಾಯಿತು. ಈಗ ಲಾಗಿನ್ ಮಾಡಿ.',noUser:'ಬಳಕೆದಾರ ಸಿಗಲಿಲ್ಲ.',restored:'ಮರುಸ್ಥಾಪನೆ ಯಶಸ್ವಿ. ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.',badFile:'ಈ ಫೈಲ್ ಸರಿಯಿಲ್ಲ.',confirmRestore:'ಈಗಿನ ಎಲ್ಲಾ ಡೇಟಾ ಬದಲಾಗುತ್ತದೆ. ಮುಂದುವರಿಯುವುದೇ?',
+months:['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'],short:['ಜನ','ಫೆಬ್','ಮಾರ್','ಏಪ್ರಿ','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗ','ಸೆಪ್','ಅಕ್ಟೋ','ನವೆ','ಡಿಸೆ'],
+printed:'ಮುದ್ರಣ ದಿನಾಂಕ: ',forYear:'ವರ್ಷ: ',tLedger:'ಮಾಸಿಕ ಲೆಕ್ಕ (ಶೀಟ್)',slNo:'ಕ್ರ.ಸಂ',chitTotal:'ಕಂತಿನ ಒಟ್ಟು ಹಣ',instMonthly:'ಮಾಸಿಕ ಕಂತು',loanPrin:'ಸಾಲದ ಅಸಲು',loanInt:'ಸಾಲದ ಬಡ್ಡಿ',tourMoney:'ಪ್ರವಾಸದ ಹಣ',totalCol:'ಒಟ್ಟು',remLoan:'ಉಳಿದ ಸಾಲ',loanAdded:'ಹೊಸದಾಗಿ ಸೇರಿದ ಸಾಲ (+)',verify:'ಪರಿಶೀಲನೆ: ಶೀಟ್‌ನಲ್ಲಿ ಮುದ್ರಿತವಾದದ್ದು vs ಲೆಕ್ಕ ಹಾಕಿದ್ದು',vItem:'ವಿವರ',vPrinted:'ಶೀಟ್‌ನಲ್ಲಿ',vCalc:'ಲೆಕ್ಕ ಹಾಕಿದ್ದು',sCollected:'ಈ ತಿಂಗಳ ಸಂಗ್ರಹವಾದ ಒಟ್ಟು ಹಣ',sCashPrev:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ (ಸಂಗ್ರಹಕ್ಕೆ ಮೊದಲು)',sAvail:'ಸಾಲಕ್ಕೆ ಲಭ್ಯವಿರುವ ಹಣ',sLoans:'ಈ ತಿಂಗಳು ನೀಡಿದ ಸಾಲ',sOther:'ಇತರೆ ವೆಚ್ಚ',sCashLeft:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ',sBalTotal:'ಒಟ್ಟು ಉಳಿದ ಸಾಲ',rowDiff:'ಸಾಲು',loanGivenTo:'ಸಾಲ ನೀಡಿದ ವಿವರ: ',notesT:'ಟಿಪ್ಪಣಿಗಳು',genMonth:'ಹಿಂದಿನ ತಿಂಗಳಿಂದ ಹೊಸ ತಿಂಗಳು ರಚಿಸಿ',lgExists:'ಈ ತಿಂಗಳ ಲೆಕ್ಕ ಈಗಾಗಲೇ ಇದೆ.',lgNoPrev:'ಹಿಂದಿನ ತಿಂಗಳ ಲೆಕ್ಕ ಇಲ್ಲ.',lgGenConfirm:'ಹಿಂದಿನ ತಿಂಗಳ ಉಳಿದ ಸಾಲದ ಮೇಲೆ 1.5% ಬಡ್ಡಿ ಲೆಕ್ಕ ಹಾಕಿ ಹೊಸ ತಿಂಗಳು ರಚಿಸಲಾಗುವುದು. EMI ಸಾಲಗಳು ತಮ್ಮ EMI ಪ್ರಕಾರ ಮುಂದುವರಿಯುತ್ತವೆ. ಸಾಮಾನ್ಯ ಸಾಲಗಳ ಅಸಲು ಪಾವತಿ/ಹೊಸ ಸಾಲವನ್ನು ನೀವು ತಿದ್ದಬೇಕು. ಮುಂದುವರಿಯುವುದೇ?',ledgerLocked:'ಈ ಪಾವತಿ ಮಾಸಿಕ ಲೆಕ್ಕದಿಂದ ಬಂದದ್ದು. ಅಲ್ಲಿಯೇ ತಿದ್ದಿ.',nameKn:'ಹೆಸರು (ಕನ್ನಡ)',nameEn:'ಹೆಸರು (English)',addLogin:'ಲಾಗಿನ್ ಸೇರಿಸಿ',promptMobile:'ಸದಸ್ಯರ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',tSettings:'ಸೆಟ್ಟಿಂಗ್ಸ್',setKantu:'ಮಾಸಿಕ ಕಂತು (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಒಂದೇ)',kNowT:'ಈಗಿನ ಮಾಸಿಕ ಕಂತು: ',newKantu:'ಹೊಸ ಮಾಸಿಕ ಕಂತು ₹',effMonth:'ಜಾರಿಯಾಗುವ ತಿಂಗಳು',applyAll:'ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಅನ್ವಯಿಸಿ',effFrom:'ಜಾರಿ (ತಿಂಗಳಿನಿಂದ)',kConfirm:'ಮಾಸಿಕ ಕಂತು {a} ಆಗುತ್ತದೆ (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ). ಆಯ್ದ ತಿಂಗಳಿನಿಂದ ಈಗಾಗಲೇ ಇರುವ {n} ಸಾಲುಗಳು ಬದಲಾಗುತ್ತವೆ; ಹಿಂದಿನ ತಿಂಗಳುಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. ಮುಂದುವರಿಯುವುದೇ?',kApplied:'ಅನ್ವಯಿಸಲಾಗಿದೆ.',setRates:'ಬಡ್ಡಿ ದರಗಳು',regRate:'ಸಾಮಾನ್ಯ ಸಾಲದ ಬಡ್ಡಿ % (ತಿಂಗಳಿಗೆ)',emiCount:'ಪೂರ್ವನಿಯೋಜಿತ EMI ತಿಂಗಳುಗಳು (EMI ಸೂಚಿಸಲು ಮಾತ್ರ)',emiRate:'ಪೂರ್ವನಿಯೋಜಿತ EMI ಬಡ್ಡಿ % ಫ್ಲಾಟ್ (EMI ಸೂಚಿಸಲು ಮಾತ್ರ)',loanType:'ಸಾಲದ ವಿಧ',typeReg:'ಸಾಮಾನ್ಯ (ಉಳಿದ ಸಾಲದ ಮೇಲೆ ತಿಂಗಳ ಬಡ್ಡಿ)',typeEmi:'EMI (ಫ್ಲಾಟ್ ಬಡ್ಡಿ)',eLoan:'EMI ಸಾಲದ ಮೊತ್ತ',eCount:'EMI ಗಳ ಸಂಖ್ಯೆ',eRate:'ಒಟ್ಟು ಬಡ್ಡಿ % (ಫ್ಲಾಟ್)',ePaid:'ಈ ತಿಂಗಳು ಸೇರಿ ಪಾವತಿಸಿದ EMI ಗಳು',autoFill:'ಸ್ವಯಂ ಲೆಕ್ಕ ಹಾಕಿ',emiAmt:'ತಿಂಗಳ EMI ಮೊತ್ತ',emiCheck:'EMI ಪರಿಶೀಲನೆ',ownerOnly:'ಮುಖ್ಯ ನಿರ್ವಾಹಕರು (Owner) ಮಾತ್ರ ಇದನ್ನು ಮಾಡಬಹುದು.',adminsT:'ಹೆಚ್ಚುವರಿ ನಿರ್ವಾಹಕರು (Admins)',adminsNote:'ನೀವು (Owner) ಗರಿಷ್ಠ 2 ಹೆಚ್ಚುವರಿ Admin ಗಳನ್ನು ರಚಿಸಬಹುದು. ಬೇರೆ Admin ಗಳು Admin ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',createAdmin:'Admin ರಚಿಸಿ',adminLimit:'ಈಗಾಗಲೇ 2 ಹೆಚ್ಚುವರಿ Admin ಇದ್ದಾರೆ. ಮೊದಲು ಒಬ್ಬರನ್ನು ತೆಗೆಯಿರಿ.',adminCreated:'Admin ರಚಿಸಲಾಗಿದೆ.',ownerRole:'ಮುಖ್ಯ ನಿರ್ವಾಹಕ (Owner)',removeAdmin:'ತೆಗೆಯಿರಿ',confirmRemoveAdmin:'ಈ Admin ಖಾತೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?',noteT:'ವರದಿಗೆ ಸಣ್ಣ ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)',noteHint:'ಇದು PDF ನಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ / CSV ಗೆ ಸೇರುತ್ತದೆ (ಗರಿಷ್ಠ 300 ಅಕ್ಷರ).',exportGo:'ರಫ್ತು ಮಾಡಿ',noteLabel:'ಟಿಪ್ಪಣಿ: ',tIf:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ (ಆರೋಗ್ಯ)',ifNote:'ತೀವ್ರತರ ಅನಾರೋಗ್ಯಕ್ಕೆ ನೀಡುವ ಬಡ್ಡಿ ರಹಿತ ಸಾಲ. ನೀಡಿದ ಮೊತ್ತ ಆ ತಿಂಗಳ ಕೈಯಲ್ಲಿರುವ ಹಣದಿಂದ ಕಳೆಯಲ್ಪಡುತ್ತದೆ; ಮರುಪಾವತಿ ಬಂದಾಗ ಸೇರುತ್ತದೆ.',ifBorrower:'ಪಡೆದವರು',ifOtherOpt:'ಬೇರೆ ವ್ಯಕ್ತಿ (ಹೆಸರು ಬರೆಯಿರಿ)',ifOtherName:'ಬೇರೆ ವ್ಯಕ್ತಿಯ ಹೆಸರು',ifAmount:'ಸಾಲದ ಮೊತ್ತ ₹',ifReason:'ಕಾರಣ',ifReasonDef:'ತೀವ್ರತರ ಅನಾರೋಗ್ಯ',ifAdd:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಸೇರಿಸಿ',ifGiven:'ನೀಡಿದ ತಿಂಗಳು',ifRepaid:'ಮರುಪಾವತಿ ₹',ifBal:'ಬಾಕಿ ₹',ifRepay:'ಮರುಪಾವತಿ ಸೇರಿಸಿ',ifRepayT:'ಮರುಪಾವತಿ ದಾಖಲಿಸಿ',ifLoanSel:'ಸಾಲ',ifTG:'ಒಟ್ಟು ನೀಡಿದ',ifTR:'ಒಟ್ಟು ಮರುಪಾವತಿ',ifTB:'ಒಟ್ಟು ಬಾಕಿ',ifWarn:'ಈ ಮೊತ್ತ ಮಾರ್ಗಸೂಚಿ ಗರಿಷ್ಠ {m} ಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ. ಆದರೂ ಸೇರಿಸಬೇಕೆ?',ifOver:'ಮರುಪಾವತಿ ಬಾಕಿಗಿಂತ ಹೆಚ್ಚಿದೆ.',ifNeed:'ಪಡೆದವರು ಮತ್ತು ಮೊತ್ತ ನಮೂದಿಸಿ.',ifDel:'ಈ ಸಾಲ ಮತ್ತು ಅದರ ಮರುಪಾವತಿಗಳನ್ನು ಅಳಿಸಬೇಕೆ?',ifMaxLbl:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಮಾರ್ಗಸೂಚಿ ಗರಿಷ್ಠ ₹ (ಎಚ್ಚರಿಕೆ ಮಾತ್ರ)',ifNoOpen:'ಬಾಕಿ ಇರುವ ಸಾಲ ಇಲ್ಲ',sIfRepaid:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಮರುಪಾವತಿ (ಬಂದದ್ದು)',cashFormT:'ಈ ತಿಂಗಳ ಹಣದ ಸಾಲುಗಳ ತಿದ್ದುಪಡಿ',cashOver:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ (ಹಿಂದಿನದು) — ಖಾಲಿ ಬಿಟ್ಟರೆ ಸ್ವಯಂ',sOtherIn:'ಇತರೆ ವೆಚ್ಚ ₹',eEmi:'ತಿಂಗಳ EMI ಮೊತ್ತ ₹',emiSuggest:'ಪೂರ್ವನಿಯೋಜಿತ ದರದಿಂದ EMI ಸೂಚಿಸಿ',emiInterest:'ಒಟ್ಟು ಬಡ್ಡಿ',emiBad:'EMI ವಿವರ ಪರಿಶೀಲಿಸಿ (ಸಾಲ, EMI, ತಿಂಗಳು; EMI × ತಿಂಗಳು ≥ ಸಾಲ).'},
+en:{appName:'Sneha Sinchana',tagline:'SNEHA SINCHANA GROUP · Monthly member accounts',loginSub:'Member & Admin login',mobile:'Mobile number / User ID',mobileShort:'Mobile',mobilePh:'Mobile number or Super Admin',pin:'Password / PIN (6 digits)',pinPh:'6-digit PIN',login:'Login',logout:'Logout',forgot:'Forgot PIN? Use Recovery Code',recCode:'Recovery Code',newPin:'New 6-digit PIN',resetPin:'Reset PIN',loginNote:'Only the Admin can create new accounts.',
+sMembers:'Members',sMonth:'This month collected',sTotal:'Total collected',sEntries:'Entries',
+tDashboard:'Dashboard',tMembers:'Members',tPayments:'Payments',tMonthly:'Month-wise Report',tYearly:'Yearly Report',tUsers:'User Management',tAccount:'My Account',tBackup:'Backup',
+pdf:'Export PDF',name:'Name',address:'Address',paidTotal:'Total paid',status:'Status',member:'Member',month:'Month',year:'Year',amount:'Amount ₹',date:'Date',mode:'Mode',note:'Note',save:'Save',cancel:'Cancel',search:'Search…',allYears:'All years',
+addPay:'Add payment',editPay:'Edit payment',del:'Delete',edit:'Edit',noData:'No records',
+memberGrid:'Member × Month grid',lowHint:'Yellow = paid less than the monthly amount.',total:'Total',monthlyChart:'Monthly collection',yearlyChart:'Yearly collection',yearSummary:'Year summary',entries:'Entries',avgMonth:'Monthly average',memberYear:'Member-wise yearly totals',
+userNote:'Member user ID = mobile number. Give the temporary PIN privately and ask them to change it after first login.',addMember:'Add member + login',tempPin:'Temporary 6-digit PIN',createAcc:'Create account',resetUser:'Reset a user\'s PIN',manage:'All accounts',role:'Role',
+curPin:'Current PIN',confPin:'Confirm new PIN',changePin:'Change PIN',recTitle:'My Recovery Code',recNote:'A secret code of 6–16 letters/numbers. If you forget your PIN you can set a new one with it.',saveRec:'Save Recovery Code',
+backupNote:'All data is kept safely in the Owner\'s Google Sheet and backed up to Google Drive after every change. Backup / Restore is allowed only for the Super Admin, the Kajanji and the current Director (checked on the server).',dl:'Download backup (.json)',restore:'Restore backup',
+hello:'Hello, ',admin:'Admin',memberRole:'Member',active:'Active',inactive:'Inactive',deact:'Deactivate',act:'Activate',
+checking:'Checking…',badLogin:'Wrong mobile number or PIN.',pin6:'PIN must be exactly 6 digits.',locked:'Too many wrong attempts. Wait 10 minutes.',saved:'Saved.',created:'Account created.',needName:'Enter a name and a 10-digit mobile number.',dupMobile:'This mobile number already exists.',badPay:'Choose a member, month, year and a valid amount.',confirmDel:'Delete this record?',mismatch:'New PINs do not match.',wrongCur:'Current PIN is wrong.',pinChanged:'PIN changed.',recBad:'Recovery code must be 6–16 letters/numbers.',recSaved:'Recovery code saved.',recWrong:'Wrong mobile number or recovery code.',resetDone:'PIN changed. You can log in now.',noUser:'User not found.',restored:'Restore complete. Please log in again.',badFile:'This file is not valid.',confirmRestore:'All current data will be replaced. Continue?',
+months:['January','February','March','April','May','June','July','August','September','October','November','December'],short:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+printed:'Printed: ',forYear:'Year: ',tLedger:'Monthly Ledger (Sheet)',slNo:'Sl.No',chitTotal:'Total chit amount',instMonthly:'Monthly installment',loanPrin:'Loan principal paid',loanInt:'Loan interest',tourMoney:'Tour money',totalCol:'Total',remLoan:'Remaining loan',loanAdded:'New loan added (+)',verify:'Verification: printed on sheet vs calculated',vItem:'Item',vPrinted:'On sheet',vCalc:'Calculated',sCollected:'Total collected this month',sCashPrev:'Cash in hand (before collection)',sAvail:'Money available for loans',sLoans:'Loans given this month',sOther:'Other expenses',sCashLeft:'Cash in hand remaining',sBalTotal:'Total remaining loan',rowDiff:'Row',loanGivenTo:'Loan details: ',notesT:'Notes',genMonth:'Create month from previous',lgExists:'This month already has a ledger.',lgNoPrev:'No ledger for the previous month.',lgGenConfirm:'A new month will be created with 1.5% interest on last month\'s remaining loan. EMI loans continue on their EMI schedule. For regular loans you must then edit principal repayments / new loans. Continue?',ledgerLocked:'This payment comes from the Monthly Ledger. Edit it there.',nameKn:'Name (Kannada)',nameEn:'Name (English)',addLogin:'Add login',promptMobile:'Member 10-digit mobile number',tSettings:'Settings',setKantu:'Monthly installment (same for all members)',kNowT:'Current monthly installment: ',newKantu:'New monthly installment ₹',effMonth:'Effective from month',applyAll:'Apply to all members',effFrom:'Effective from',kConfirm:'Monthly installment will become {a} for ALL members. {n} existing ledger rows from the chosen month onward will change; earlier months stay unchanged. Continue?',kApplied:'Applied.',setRates:'Interest rates',regRate:'Regular loan interest % per month',emiCount:'Default EMI months (only used to suggest an EMI)',emiRate:'Default EMI flat interest % (only used to suggest an EMI)',loanType:'Loan type',typeReg:'Regular (monthly interest on remaining loan)',typeEmi:'EMI (flat interest)',eLoan:'EMI loan amount',eCount:'Number of EMIs',eRate:'Total interest % (flat)',ePaid:'EMIs paid (including this month)',autoFill:'Auto-calculate',emiAmt:'Monthly EMI amount',emiCheck:'EMI check',ownerOnly:'Only the Owner can do this.',adminsT:'Additional admins',adminsNote:'You (the Owner) can create up to 2 extra admins. Other admins cannot create admins.',createAdmin:'Create admin',adminLimit:'You already have 2 extra admins. Remove one first.',adminCreated:'Admin created.',ownerRole:'Owner (Main Admin)',removeAdmin:'Remove',confirmRemoveAdmin:'Remove this admin account?',noteT:'Short note for this export (optional)',noteHint:'Printed on the PDF / added to the CSV (max 300 characters).',exportGo:'Export',noteLabel:'Note: ',tIf:'Interest-free loans (Medical)',ifNote:'Interest-free loans given for serious illness. The amount given is deducted from that month\'s cash; repayments are added back.',ifBorrower:'Borrower',ifOtherOpt:'Other person (type name)',ifOtherName:'Other person\'s name',ifAmount:'Loan amount ₹',ifReason:'Reason',ifReasonDef:'Serious illness',ifAdd:'Add interest-free loan',ifGiven:'Given in',ifRepaid:'Repaid ₹',ifBal:'Balance ₹',ifRepay:'Add repayment',ifRepayT:'Record a repayment',ifLoanSel:'Loan',ifTG:'Total given',ifTR:'Total repaid',ifTB:'Total balance',ifWarn:'This amount is above the guideline maximum of {m}. Add anyway?',ifOver:'Repayment is more than the balance.',ifNeed:'Choose the borrower and enter an amount.',ifDel:'Delete this loan and its repayments?',ifMaxLbl:'Interest-free loan guideline maximum ₹ (warning only)',ifNoOpen:'No open loans',sIfRepaid:'Interest-free loan repayments received',cashFormT:'Adjust this month\'s cash lines',cashOver:'Cash in hand before (leave blank = automatic)',sOtherIn:'Other expenses ₹',eEmi:'Monthly EMI amount ₹',emiSuggest:'Suggest EMI from default rate',emiInterest:'Total interest',emiBad:'Check EMI details (loan, EMI, months; EMI × months must be at least the loan).'}
+};
+
+Object.assign(I18.kn,{
+tb_dashboard:'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',tb_members:'ಸದಸ್ಯರು',tb_ledger:'ಮಾಸಿಕ ಶೀಟ್',tb_payments:'ಪಾವತಿ',tb_expenses:'ಇತರೆ ವೆಚ್ಚ',tb_iloans:'ಆರೋಗ್ಯ ಸಾಲ',tb_monthly:'ತಿಂಗಳ ವರದಿ',tb_yearly:'ವಾರ್ಷಿಕ',tb_posts:'ಪದಾಧಿಕಾರಿಗಳು',tb_committees:'ಸಮಿತಿ',tb_meetings:'ಸಭೆಗಳು',tb_rules:'ನಿಯಮಗಳು',tb_users:'ಬಳಕೆದಾರರು',tb_settings:'ಸೆಟ್ಟಿಂಗ್ಸ್',tb_account:'ನನ್ನ ಖಾತೆ',tb_backup:'ಬ್ಯಾಕಪ್',
+sMembers:'ಸದಸ್ಯರು',sMonth:'ಈ ತಿಂಗಳು',sTotal:'ಒಟ್ಟು ಸಂಗ್ರಹ',sEntries:'ದಾಖಲೆಗಳು',myPaid:'ನನ್ನ ಒಟ್ಟು ಪಾವತಿ',myLoan:'ನನ್ನ ಉಳಿದ ಸಾಲ',
+mobile:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಲಾಗಿನ್ ಐಡಿ)',loginNote:'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೇ ಲಾಗಿನ್ ಐಡಿ. ಹೊಸ ಖಾತೆಯನ್ನು Admin ಮಾತ್ರ ರಚಿಸಬಹುದು.',
+userNote:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೇ ಲಾಗಿನ್ ಐಡಿ. ತಾತ್ಕಾಲಿಕ PIN ಅನ್ನು ಖಾಸಗಿಯಾಗಿ ನೀಡಿ; ಮೊದಲ ಲಾಗಿನ್ ನಂತರ ಬದಲಾಯಿಸಲು ತಿಳಿಸಿ.',
+adminsT:'Admin ಮಾಡುವುದು',adminsNote:'ಪ್ರಾರಂಭಿಕ Admin (Owner) ಮಾತ್ರ ಯಾವುದೇ ಸದಸ್ಯರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ Admin ಮಾಡಬಹುದು (ಗರಿಷ್ಠ 2 ಹೆಚ್ಚುವರಿ). ಬೇರೆ Admin ಗಳು Admin ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.',makeAdmin:'Admin ಮಾಡಿ',chooseMember:'ಸದಸ್ಯರನ್ನು ಆಯ್ಕೆಮಾಡಿ.',adminMade:'ಸದಸ್ಯರನ್ನು Admin ಮಾಡಲಾಗಿದೆ.',removeAdmin:'Admin ತೆಗೆಯಿರಿ',confirmRemoveAdmin:'ಈ Admin ಅನ್ನು ಸಾಮಾನ್ಯ ಸದಸ್ಯರನ್ನಾಗಿ ಮಾಡಬೇಕೆ?',
+setupT:'ಮೊದಲ ಬಾರಿ ಸೆಟಪ್ — ಪ್ರಾರಂಭಿಕ Admin',setupNote:'ಗುಂಪಿನ ಹೆಸರು ಮತ್ತು ಮೊದಲ Admin ಅನ್ನು ಇಲ್ಲಿ ರಚಿಸಿ. ನಂತರ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ, ಅವರಲ್ಲಿ ಬೇಕಾದವರನ್ನು Admin ಮಾಡಬಹುದು.',gNameKn:'ಗುಂಪಿನ ಹೆಸರು (ಕನ್ನಡ)',gNameEn:'ಗುಂಪಿನ ಹೆಸರು (English)',setupGo:'ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ',setupBad:'ಗುಂಪಿನ ಹೆಸರು, ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಮೂದಿಸಿ.',setupDone:'ಸೆಟಪ್ ಆಯಿತು. ಈಗ ಲಾಗಿನ್ ಮಾಡಿ.',restoreSetup:'ಅಥವಾ ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ',
+grpProf:'ಗುಂಪಿನ ಹೆಸರು (ಎರಡೂ ಭಾಷೆಯಲ್ಲಿ)',grpSaved:'ಗುಂಪಿನ ಹೆಸರು ಉಳಿಸಲಾಗಿದೆ.',
+tLedger:'ಮಾಸಿಕ ಲೆಕ್ಕ ಶೀಟ್',ledHint:'ಎಲ್ಲಾ ಸದಸ್ಯರ ಮೊತ್ತವನ್ನು ಒಂದೇ ಶೀಟ್‌ನಲ್ಲಿ ಒಂದರ ಕೆಳಗೆ ಒಂದರಂತೆ ನಮೂದಿಸಿ (Enter = ಕೆಳಗಿನ ಸಾಲು, Tab = ಪಕ್ಕದ ಕಾಲಮ್). ಕೊನೆಯಲ್ಲಿ "ಎಲ್ಲವನ್ನೂ ಉಳಿಸಿ" ಒತ್ತಿ.',saveAll:'ಎಲ್ಲವನ್ನೂ ಉಳಿಸಿ',autoInt:'ಬಡ್ಡಿ ಸ್ವಯಂ ಲೆಕ್ಕ',ledSaved:'ಶೀಟ್ ಉಳಿಸಲಾಗಿದೆ',genMonth:'ಹೊಸ ತಿಂಗಳ ಶೀಟ್ ರಚಿಸಿ',lgBlank:'ಹಿಂದಿನ ತಿಂಗಳ ಲೆಕ್ಕ ಇಲ್ಲ. ಎಲ್ಲಾ ಸಕ್ರಿಯ ಸದಸ್ಯರಿಗೆ ಖಾಲಿ ಶೀಟ್ ರಚಿಸಬೇಕೆ?',lgAddMissing:'ಶೀಟ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಸಕ್ರಿಯ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಬೇಕೆ?',
+tExp:'ಇತರೆ ವೆಚ್ಚ',expNote:'ಪ್ರವಾಸ ಅಥವಾ ಇತರೆ ಯಾವುದೇ ವೆಚ್ಚವನ್ನು ಕಾರಣದೊಂದಿಗೆ ಇಲ್ಲಿ ಸೇರಿಸಿ. ಇದು ಆ ತಿಂಗಳ ಕೈಯಲ್ಲಿರುವ ಹಣದಿಂದ ಕಳೆಯಲ್ಪಡುತ್ತದೆ.',expAdd:'ವೆಚ್ಚ ಸೇರಿಸಿ',expAmt:'ವೆಚ್ಚದ ಮೊತ್ತ ₹',expReason:'ಕಾರಣ (ಪ್ರವಾಸ, ಸಭೆ, ಇತರೆ…)',expNeed:'ಮೊತ್ತ ಮತ್ತು ಕಾರಣ ನಮೂದಿಸಿ.',expTotal:'ಒಟ್ಟು ವೆಚ್ಚ',expDel:'ಈ ವೆಚ್ಚವನ್ನು ಅಳಿಸಬೇಕೆ?',
+payEntry:'ಪಾವತಿ ನಮೂದು (ಎಲ್ಲಾ ಸದಸ್ಯರು ಒಂದೇ ಶೀಟ್‌ನಲ್ಲಿ)',payNone:'ಯಾವುದೇ ಮೊತ್ತ ನಮೂದಿಸಿಲ್ಲ.',payHist:'ಪಾವತಿ ದಾಖಲೆಗಳು',editAmt:'ಹೊಸ ಮೊತ್ತ ₹',
+photo:'ಫೋಟೋ',share:'ಹಂಚಿಕೊಳ್ಳಿ',print:'ಮುದ್ರಿಸಿ',remove:'ತೆಗೆಯಿರಿ',ongoing:'ಮುಂದುವರಿದಿದೆ',emailLbl:'ಇಮೇಲ್',aadhaarLbl:'ಆಧಾರ್ ಸಂಖ್ಯೆ (Admin ಮಾತ್ರ)',
+tPosts:'ಪದಾಧಿಕಾರಿಗಳು',assignPost:'ಹುದ್ದೆ ನೀಡಿ',designation:'ಹುದ್ದೆ',customKn:'ಬೇರೆ ಹುದ್ದೆ (ಕನ್ನಡ)',customEn:'ಬೇರೆ ಹುದ್ದೆ (English)',termStart:'ಅವಧಿ ಪ್ರಾರಂಭ',termEnd:'ಅವಧಿ ಮುಕ್ತಾಯ',addPost:'ಹುದ್ದೆ ಸೇರಿಸಿ',postNeed:'ಸದಸ್ಯರನ್ನು ಆಯ್ಕೆಮಾಡಿ.',noPosts:'ಯಾವುದೇ ಪದಾಧಿಕಾರಿ ನೇಮಕವಾಗಿಲ್ಲ.',confirmPost:'ಈ ಹುದ್ದೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?',
+po_President:'ಅಧ್ಯಕ್ಷರು',po_VicePresident:'ಉಪಾಧ್ಯಕ್ಷರು',po_Secretary:'ಕಾರ್ಯದರ್ಶಿ',po_JointSecretary:'ಸಹ ಕಾರ್ಯದರ್ಶಿ',po_Treasurer:'ಖಜಾಂಚಿ',po_Director:'ನಿರ್ದೇಶಕರು',po_ExecMember:'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',po_CommChair:'ಸಮಿತಿ ಅಧ್ಯಕ್ಷರು',po_CommConvener:'ಸಮಿತಿ ಸಂಚಾಲಕರು',po_CommSecretary:'ಸಮಿತಿ ಕಾರ್ಯದರ್ಶಿ',po_TourMember:'ಪ್ರವಾಸ ಸಮಿತಿ ಸದಸ್ಯರು',po_CulturalMember:'ಸಾಂಸ್ಕೃತಿಕ ಸಮಿತಿ ಸದಸ್ಯರು',po_Auditor:'ಲೆಕ್ಕಪರಿಶೋಧಕರು',po_Advisor:'ಸಲಹೆಗಾರರು',po_Member:'ಸದಸ್ಯರು',
+tRules:'ಗುಂಪಿನ ನಿಯಮಗಳು',rulesPh:'ನಿಯಮಗಳನ್ನು ಕನ್ನಡ ಅಥವಾ English ನಲ್ಲಿ ಬರೆಯಿರಿ',noRules:'ಇನ್ನೂ ನಿಯಮಗಳನ್ನು ಪ್ರಕಟಿಸಿಲ್ಲ.',
+tMeet:'ಸಭೆಗಳು ಮತ್ತು ವರದಿಗಳು',meetNew:'ಸಭೆಯ ವರದಿ ರಚಿಸಿ',meetType:'ಸಭೆಯ ವಿಧ',meetTitle:'ಶೀರ್ಷಿಕೆ',meetVenue:'ಸ್ಥಳ',meetBody:'ಕಾರ್ಯಸೂಚಿ, ಚರ್ಚೆ, ನಿರ್ಣಯಗಳು ಮತ್ತು ವರದಿ',meetSave:'ವರದಿ ಉಳಿಸಿ',meetNeed:'ದಿನಾಂಕ ಮತ್ತು ವರದಿ ನಮೂದಿಸಿ.',noMeet:'ಯಾವುದೇ ಸಭೆಯ ವರದಿ ಇಲ್ಲ.',confirmMeet:'ಈ ಸಭೆಯ ವರದಿಯನ್ನು ಅಳಿಸಬೇಕೆ?',mt_annual:'ವಾರ್ಷಿಕ ಸಭೆ',mt_quarterly:'ತ್ರೈಮಾಸಿಕ ಸಭೆ',mt_monthly:'ಮಾಸಿಕ ಸಭೆ',mt_special:'ವಿಶೇಷ ಸಭೆ',mt_committee:'ಸಮಿತಿ ಸಭೆ',
+tCom:'ಸಮಿತಿಗಳು',comNew:'ಸಮಿತಿ ರಚಿಸಿ',comName:'ಸಮಿತಿಯ ಹೆಸರು',comStart:'ಪ್ರಾರಂಭ ದಿನಾಂಕ',comEnd:'ಮುಕ್ತಾಯ ದಿನಾಂಕ',comMembersL:'ಸದಸ್ಯರು (ಹಲವರನ್ನು ಆಯ್ಕೆಮಾಡಬಹುದು)',comCreate:'ಸಮಿತಿ ರಚಿಸಿ',comNeed:'ಸಮಿತಿಯ ಹೆಸರು ನಮೂದಿಸಿ.',comActive:'ಸಕ್ರಿಯ',comPast:'ಹಿಂದಿನ ಸಮಿತಿ',comReport:'ಸಮಿತಿ ವರದಿ / ನಿರ್ಣಯಗಳು',comAdd:'ಸಮಿತಿ ಸದಸ್ಯರ ವರದಿ / ಅಭಿಪ್ರಾಯ ಸೇರಿಸಿ',comAddPh:'ಪ್ರವಾಸ ವರದಿ, ಅಭಿಪ್ರಾಯ, ನಿರ್ಣಯಗಳನ್ನು ಬರೆಯಿರಿ…',addReport:'ವರದಿ ಸೇರಿಸಿ',noCom:'ಯಾವುದೇ ಸಮಿತಿ ಇಲ್ಲ.',confirmCom:'ಈ ಸಮಿತಿಯನ್ನು ಅಳಿಸಬೇಕೆ?'});
+Object.assign(I18.en,{
+tb_dashboard:'Dashboard',tb_members:'Members',tb_ledger:'Monthly Sheet',tb_payments:'Payments',tb_expenses:'Expenses',tb_iloans:'Health Loans',tb_monthly:'Monthly Report',tb_yearly:'Yearly',tb_posts:'Office Bearers',tb_committees:'Committees',tb_meetings:'Meetings',tb_rules:'Rules',tb_users:'Users',tb_settings:'Settings',tb_account:'My Account',tb_backup:'Backup',
+sMembers:'Members',sMonth:'This month',sTotal:'Total collected',sEntries:'Entries',myPaid:'My total paid',myLoan:'My remaining loan',
+mobile:'Mobile number (login ID)',loginNote:'Your mobile number is your login ID. Only an Admin can create new accounts.',
+userNote:'Mobile number is the login ID. Give the temporary PIN privately and ask them to change it after the first login.',
+adminsT:'Make an Admin',adminsNote:'Only the starting Admin (Owner) can choose a member and make them an Admin (maximum 2 extra). Other admins cannot make admins.',makeAdmin:'Make Admin',chooseMember:'Choose a member.',adminMade:'Member is now an Admin.',removeAdmin:'Remove Admin',confirmRemoveAdmin:'Make this Admin an ordinary member again?',
+setupT:'First-time setup — Starting Admin',setupNote:'Create the group name and the first Admin here. Then add members and make any of them Admin.',gNameKn:'Group name (Kannada)',gNameEn:'Group name (English)',setupGo:'Finish setup',setupBad:'Enter the group name, your name and a 10-digit mobile number.',setupDone:'Setup complete. Please log in.',restoreSetup:'or restore from a backup file',
+grpProf:'Group name (both languages)',grpSaved:'Group name saved.',
+tLedger:'Monthly Ledger Sheet',ledHint:'Enter every member\'s amounts in this one sheet, row by row (Enter = next row, Tab = next column). Press "Save all" at the end.',saveAll:'Save all',autoInt:'Auto-calculate interest',ledSaved:'Sheet saved',genMonth:'Create new month sheet',lgBlank:'There is no ledger for the previous month. Create a blank sheet for all active members?',lgAddMissing:'Add active members who are missing from this sheet?',
+tExp:'Other Expenses',expNote:'Add tour or any other expense here with its reason. It is deducted from that month\'s cash in hand.',expAdd:'Add expense',expAmt:'Expense amount ₹',expReason:'Reason (Tour, Meeting, Other…)',expNeed:'Enter an amount and a reason.',expTotal:'Total expenses',expDel:'Delete this expense?',
+payEntry:'Payment entry (all members in one sheet)',payNone:'No amount entered.',payHist:'Payment records',editAmt:'New amount ₹',
+photo:'Photo',share:'Share',print:'Print',remove:'Remove',ongoing:'Ongoing',emailLbl:'Email',aadhaarLbl:'Aadhaar number (Admin only)',
+tPosts:'Office Bearers',assignPost:'Assign a post',designation:'Designation',customKn:'Other designation (Kannada)',customEn:'Other designation (English)',termStart:'Term starts',termEnd:'Term ends',addPost:'Add post',postNeed:'Choose a member.',noPosts:'No office-bearers assigned.',confirmPost:'Remove this post?',
+po_President:'President',po_VicePresident:'Vice President',po_Secretary:'Secretary',po_JointSecretary:'Joint Secretary',po_Treasurer:'Treasurer',po_Director:'Director',po_ExecMember:'Executive Committee Member',po_CommChair:'Committee Chairperson',po_CommConvener:'Committee Convener',po_CommSecretary:'Committee Secretary',po_TourMember:'Tour Committee Member',po_CulturalMember:'Cultural Committee Member',po_Auditor:'Auditor',po_Advisor:'Advisor',po_Member:'Member',
+tRules:'Group Rules',rulesPh:'Write the rules in Kannada or English',noRules:'No rules have been published yet.',
+tMeet:'Meetings & Reports',meetNew:'Create meeting report',meetType:'Meeting type',meetTitle:'Title',meetVenue:'Venue',meetBody:'Agenda, discussion, decisions and report',meetSave:'Save report',meetNeed:'Enter the date and the report.',noMeet:'No meeting reports.',confirmMeet:'Delete this meeting report?',mt_annual:'Annual Meeting',mt_quarterly:'Quarterly Meeting',mt_monthly:'Monthly Meeting',mt_special:'Special Meeting',mt_committee:'Committee Meeting',
+tCom:'Committees',comNew:'Create committee',comName:'Committee name',comStart:'Start date',comEnd:'End date',comMembersL:'Members (select several)',comCreate:'Create committee',comNeed:'Enter the committee name.',comActive:'Active',comPast:'Past committee',comReport:'Committee report / decisions',comAdd:'Add committee member report / opinion',comAddPh:'Write the tour report, opinions, decisions…',addReport:'Add report',noCom:'No committees created.',confirmCom:'Delete this committee?'});
+let LANG=(()=>{try{return localStorage.getItem('sbm_lang')||'kn'}catch(e){return 'kn'}})();
+const t=k=>I18N()[k];function I18N(){return I18[LANG]}
+const $=id=>document.getElementById(id);
+
+Object.assign(I18.kn,{"txTitle": "ಸಾಲ ನಮೂದು (ಈ ತಿಂಗಳು)", "txKind": "ವಿಧ", "txReg": "ಹೊಸ ಸಾಮಾನ್ಯ ಸಾಲ", "txEmi": "ಹೊಸ EMI ಸಾಲ", "txPay": "ಸಾಲದ ಅಸಲು ಮರುಪಾವತಿ", "txRate": "ತಿಂಗಳ ಬಡ್ಡಿ %", "txEmiRate": "ಒಟ್ಟು EMI ಬಡ್ಡಿ %", "txAddBtn": "ಸೇರಿಸಿ", "txHist": "ಈ ತಿಂಗಳ ಸಾಲ ನಮೂದುಗಳು", "curBal": "ಈಗಿನ ಸಾಲ", "nextMonth": "ಮುಂದಿನ ತಿಂಗಳಿಂದ", "newTag": "ಹೊಸ ಸಾಲ", "prinTag": "ಅಸಲು", "txNoSheet": "ಮೊದಲು ಈ ತಿಂಗಳ ಶೀಟ್ ರಚಿಸಿ.", "txOld": "ಮುಂದಿನ ತಿಂಗಳ ಶೀಟ್ ಈಗಾಗಲೇ ಇದೆ. ಇತ್ತೀಚಿನ ತಿಂಗಳಲ್ಲಿ ಮಾತ್ರ ಬದಲಾಯಿಸಿ.", "txEmiBusy": "ಈ ಸದಸ್ಯರ EMI ಇನ್ನೂ ನಡೆಯುತ್ತಿದೆ.", "txEmiHasBal": "ಹಳೆಯ ಸಾಲ ಬಾಕಿ ಇರುವಾಗ EMI ಸಾಲ ಸೇರಿಸಲಾಗದು.", "txOver": "ಮರುಪಾವತಿ ಉಳಿದ ಸಾಲಕ್ಕಿಂತ ಹೆಚ್ಚಾಗಿದೆ.", "sLoanOut": "ಒಟ್ಟು ಉಳಿದ ಸಾಲ", "sCashNow": "ಕೈಯಲ್ಲಿರುವ ಹಣ", "ledHint": "ಮಾಸಿಕ ಕಂತು, ಉಳಿದ ಸಾಲ ಮತ್ತು ಬಡ್ಡಿ % ನಮೂದಿಸಿ. ಬಡ್ಡಿ ಮತ್ತು ಒಟ್ಟು ತಾನಾಗಿಯೇ ಲೆಕ್ಕವಾಗುತ್ತದೆ. ಕೊನೆಯಲ್ಲಿ \"ಎಲ್ಲವನ್ನೂ ಉಳಿಸಿ\" ಒತ್ತಿ.", "lgGenConfirm": "ಹಿಂದಿನ ತಿಂಗಳ ಉಳಿದ ಸಾಲ ಮತ್ತು ಪ್ರತಿ ಸದಸ್ಯರ ಬಡ್ಡಿ ದರದಂತೆ ಹೊಸ ತಿಂಗಳು ರಚಿಸಲಾಗುವುದು. ಮುಂದುವರಿಯುವುದೇ?", "regRate": "ಸಾಮಾನ್ಯ ತಿಂಗಳ ಬಡ್ಡಿ % (ಡೀಫಾಲ್ಟ್)"});
+Object.assign(I18.en,{"txTitle": "Loan entry (this month)", "txKind": "Type", "txReg": "New normal loan", "txEmi": "New EMI loan", "txPay": "Principal repayment", "txRate": "Monthly interest %", "txEmiRate": "Total EMI interest %", "txAddBtn": "Add", "txHist": "Loan entries this month", "curBal": "Current loan", "nextMonth": "from next month", "newTag": "new loan", "prinTag": "Principal", "txNoSheet": "Create this month’s sheet first.", "txOld": "A later month sheet exists. Make changes in the latest month only.", "txEmiBusy": "This member has an EMI still running.", "txEmiHasBal": "An EMI loan cannot be added while an old loan is outstanding.", "txOver": "Repayment is more than the remaining loan.", "sLoanOut": "Total loan outstanding", "sCashNow": "Cash in hand", "ledHint": "Enter installment, remaining loan and interest %. Interest and total are calculated automatically. Press \"Save all\" at the end.", "lgGenConfirm": "Create the new month from last month’s remaining loans, using each member’s interest rate?", "regRate": "Default monthly interest %"});
+
+Object.assign(I18.kn,{"view": "PDF ವೀಕ್ಷಿಸಿ", "close": "ಮುಚ್ಚಿ", "commonRate": "ಸಾಲದ ಬಡ್ಡಿ % (ಎಲ್ಲರಿಗೂ)", "logoT": "ಲೋಗೋ", "logoReset": "ಮೂಲ ಲೋಗೋ", "txEmiBusy": "ಈ ಸದಸ್ಯರ ಹಿಂದಿನ EMI ಮುಗಿದ ನಂತರ ಹೊಸ EMI ಸೇರಿಸಬಹುದು.", "ledHint": "ಬಡ್ಡಿ % ಮೇಲೆ ಒಮ್ಮೆ ನಮೂದಿಸಿ. ಕೊನೆಯಲ್ಲಿ \"ಎಲ್ಲವನ್ನೂ ಉಳಿಸಿ\" ಒತ್ತಿ.", "adminsNote": "Admin ಗಳಿಗೆ ಎಲ್ಲಾ ಹಕ್ಕುಗಳಿವೆ (ಗರಿಷ್ಠ 2 ಹೆಚ್ಚುವರಿ). Owner ಖಾತೆಯನ್ನು ಬದಲಾಯಿಸಲು ಆಗುವುದಿಲ್ಲ."});
+Object.assign(I18.en,{"view": "View PDF", "close": "Close", "commonRate": "Loan interest % (for all)", "logoT": "Logo", "logoReset": "Default logo", "txEmiBusy": "A new EMI can be added after this member’s current EMI finishes.", "ledHint": "Enter the interest % once at the top. Press \"Save all\" at the end.", "adminsNote": "Admins have full rights (maximum 2 extra). The Owner account cannot be changed by them."});
+Object.assign(I18.kn,{"mdEntry": "✎ ನಮೂದು", "mdView": "👁 ವೀಕ್ಷಣೆ", "oldMonth": "ಇದು ಹಳೆಯ ತಿಂಗಳು — ವೀಕ್ಷಣೆ ಮಾತ್ರ.", "commonKantu": "ಮಾಸಿಕ ಕಂತು (ಎಲ್ಲರಿಗೂ)", "delMonth": "ಇತ್ತೀಚಿನ ತಿಂಗಳ ಶೀಟ್ ಅಳಿಸಿ", "delMonthQ": "ಈ ತಿಂಗಳ ಶೀಟ್ ಅಳಿಸಬೇಕೆ?", "noDel": "ಈ ತಿಂಗಳನ್ನು ಅಳಿಸಲಾಗದು.", "txClose": "EMI ಪೂರ್ಣ ಮುಕ್ತಾಯ", "noEmi": "ಮುಕ್ತಾಯಗೊಳಿಸಲು EMI ಇಲ್ಲ.", "tb_exit": "ಸದಸ್ಯ ನಿರ್ಗಮನ", "exNote": "ಇತ್ತೀಚಿನ ತಿಂಗಳ ಲೆಕ್ಕದ ಆಧಾರ. ಆ ತಿಂಗಳ ಎಲ್ಲಾ ಸಂಗ್ರಹ ಬಂದ ನಂತರ ಬಳಸಿ.", "exIfAll": "ಬಾಕಿ ಇರುವ ಬಡ್ಡಿ ರಹಿತ ಸಾಲ", "exFund": "ಗುಂಪಿನ ಒಟ್ಟು ನಿಧಿ", "exCount": "ಸಕ್ರಿಯ ಸದಸ್ಯರು", "exShare": "ಒಬ್ಬರ ಪಾಲು", "exReg": "ಅವರ ಸಾಮಾನ್ಯ ಸಾಲ", "exEmi": "ಅವರ EMI ಅಸಲು ಬಾಕಿ", "exIf": "ಅವರ ಬಡ್ಡಿ ರಹಿತ ಸಾಲ", "exGive": "ಸದಸ್ಯರಿಗೆ ಕೊಡಬೇಕಾದ ಹಣ", "exTake": "ಸದಸ್ಯರು ಕಟ್ಟಬೇಕಾದ ಹಣ", "exDo": "ನಿರ್ಗಮನ ದಾಖಲಿಸಿ", "exQ": "ದಾಖಲಿಸಬೇಕೆ? (ಇದನ್ನು ಹಿಂತೆಗೆಯಲಾಗದು. ಮೊದಲು ಬ್ಯಾಕಪ್ ತೆಗೆದುಕೊಳ್ಳಿ.)", "exNoCash": "ಕೈಯಲ್ಲಿ ಸಾಕಷ್ಟು ಹಣ ಇಲ್ಲ."});
+Object.assign(I18.en,{"mdEntry": "✎ Entry", "mdView": "👁 View", "oldMonth": "This is an older month — view only.", "commonKantu": "Monthly installment (for all)", "delMonth": "Delete latest month sheet", "delMonthQ": "Delete this month sheet?", "noDel": "This month cannot be deleted.", "txClose": "Close EMI fully", "noEmi": "No running EMI to close.", "tb_exit": "Member Exit", "exNote": "Based on the latest month. Use after that month’s collection is complete.", "exIfAll": "Interest-free loans outstanding", "exFund": "Total group fund", "exCount": "Active members", "exShare": "Share per member", "exReg": "Member’s normal loan", "exEmi": "Member’s EMI principal due", "exIf": "Member’s interest-free loan", "exGive": "Amount to give the member", "exTake": "Amount the member must pay", "exDo": "Record exit", "exQ": "Record this? (It cannot be undone. Take a backup first.)", "exNoCash": "Not enough cash in hand."});
+Object.assign(I18.kn,{"fixT": "ತಪ್ಪು ನಮೂದು ತಿದ್ದುಪಡಿ", "fixField": "ಯಾವುದನ್ನು ತಿದ್ದಬೇಕು", "fixNew": "ಸರಿಯಾದ ಮೊತ್ತ ₹", "fixWhy": "ಕಾರಣ", "fixBtn": "ತಿದ್ದುಪಡಿ ಉಳಿಸಿ", "fixOld": "ಈಗಿನ ಮೊತ್ತ", "fixPublic": "ಹಳೆಯ ತಿಂಗಳು: ಈ ತಿದ್ದುಪಡಿ ಮತ್ತು ಕಾರಣ ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೂ ಕಾಣುತ್ತದೆ.", "fixSilent": "ಈ / ಹಿಂದಿನ ತಿಂಗಳು: ಸದಸ್ಯರಿಗೆ ಸೂಚನೆ ತೋರಿಸುವುದಿಲ್ಲ.", "fixNeedWhy": "ಕಾರಣ ಬರೆಯಿರಿ.", "fixSame": "ಮೊತ್ತ ಬದಲಾಗಿಲ್ಲ.", "fixEmi": "EMI ಅಥವಾ ನಿರ್ಗಮನ ಇರುವ ಸದಸ್ಯರ ಸಾಲವನ್ನು ಇಲ್ಲಿ ತಿದ್ದಲಾಗದು.", "fixNeg": "ಈ ಮೊತ್ತದಿಂದ ಸಾಲ ಮೈನಸ್ ಆಗುತ್ತದೆ.", "editCopy": "ತಿದ್ದಿದ ಪ್ರತಿ (PDF)", "editCount": "ಈ ತಿಂಗಳಲ್ಲಿ {n} ತಿದ್ದುಪಡಿ ಆಗಿದೆ.", "editList": "ತಿದ್ದುಪಡಿ ವಿವರ"});
+Object.assign(I18.en,{"fixT": "Correct a wrong entry", "fixField": "What to correct", "fixNew": "Correct amount ₹", "fixWhy": "Reason", "fixBtn": "Save correction", "fixOld": "Current amount", "fixPublic": "Older month: this correction and its reason will be visible to all members.", "fixSilent": "This / last month: no notice is shown to members.", "fixNeedWhy": "Enter a reason.", "fixSame": "The amount has not changed.", "fixEmi": "Loan figures of a member with an EMI or exit cannot be corrected here.", "fixNeg": "This amount would make a loan negative.", "editCopy": "Corrected copy (PDF)", "editCount": "{n} correction(s) made in this month.", "editList": "Correction details"});
+/* ---------- storage ---------- */
+/* ---------- data (nothing is stored on the device: the Google backend is the only database) ---------- */
+let DB=null,ME=null,TAB='dashboard',EDIT=null;
+const BLANK=()=>({users:[],members:[],entries:[],settings:{monthly:1000,rate:1.5}});
+function load(){DB=BLANK();normDB();fillRates()}
+function normDB(){if(!DB.users)DB.users=[];if(!DB.members)DB.members=[];if(!DB.entries)DB.entries=[];if(!DB.audit)DB.audit=[];delete DB.recycleBin;if(!DB.expenses)DB.expenses=[];if(!DB.loanTx)DB.loanTx=[];if(!DB.rates)DB.rates={};if(!DB.exits)DB.exits=[];if(!DB.edits)DB.edits=[];(DB.members||[]).forEach(m=>{delete m.aadhaar});(DB.members||[]).forEach(m=>{delete m.username});
+ if(DB.groupNameKn===undefined&&DB.groupNameEn===undefined){const g=DB.groupName||'Sneha Sinchana';DB.groupNameEn=g;DB.groupNameKn=g==='Sneha Sinchana'?'ಸ್ನೇಹ ಸಿಂಚನ':''}
+ if(!DB.settings)DB.settings={monthly:1000};if(!DB.settings.rate)DB.settings.rate=1.5;if(!DB.settings.emiCount)DB.settings.emiCount=10;if(!DB.settings.emiRate)DB.settings.emiRate=10;if(!DB.settings.monthlyHistory)DB.settings.monthlyHistory=[{from:'2000-01',amount:DB.settings.monthly||1000}];
+ if(!DB.recovery)DB.recovery={};if(!DB.ledger)DB.ledger=[];if(!DB.summary)DB.summary={};if(!DB.seeds)DB.seeds={};if(!DB.ifLoans)DB.ifLoans=[];if(!DB.meetings)DB.meetings=[];if(!DB.committees)DB.committees=[];if(!DB.posts)DB.posts=[];if(!DB.rules)DB.rules='';if(DB.settings.ifMax===undefined)DB.settings.ifMax=100000;
+ DB.ledger.forEach(r=>{if(r.emi&&r.emi.emi===undefined){r.emi.emi=Math.round((r.emi.loan/r.emi.count+r.emi.loan*(r.emi.rate||0)/r.emi.count/100)*100)/100;delete r.emi.rate}});
+ for(const k in DB.summary){const sm=DB.summary[k];if(sm&&sm.loans){const [y,m]=k.split('-').map(Number);sm.loans.forEach((l,i)=>{const id='IF-'+k+'-'+i;if(!DB.ifLoans.some(x=>x.id===id))DB.ifLoans.push({id,memberId:l.memberId||'',other:'',month:m,year:y,amount:l.amount,reasonKn:l.kn,reasonEn:l.en,repayments:[]})});delete sm.loans}}
+ for(const k in DB.summary){const sm=DB.summary[k];if(sm&&Number(sm.otherExpenses)>0){const [y,m]=k.split('-').map(Number);DB.expenses.push({id:'EXM-'+k,month:m,year:y,amount:Number(sm.otherExpenses),reason:'ಇತರೆ / Other'});sm.otherExpenses=0}}
+}
+function fillRates(){DB.ledger.forEach(r=>{if(r.rate===undefined){const b=(Number(r.balance)||0)+(Number(r.principal)||0);r.rate=(b>0&&r.loanType!=='EMI')?Math.round((Number(r.interest)||0)/b*10000)/100:Number(DB.settings.rate)||0}})}
+function save(){fillRates();scheduleRealtimeCommit()}
+/* ---------- backend (Google Apps Script). The URL is set ONCE here by the owner. NO key is ever typed in the app. ---------- */
+const BACKEND_URL='https://script.google.com/macros/s/AKfycby0Ca5EYo9lyAwRNR2B4wjxrz4enHgzO-8Q0l8DODJAej06v1Vwp_TI3rLD7BO551qs/exec';
+const TOKEN_KEY='ss_session_v2',DRAFT_KEY='ss_conflict_draft_v2',DEV_KEY='ss_device_v2';
+let TOKEN='';
+const backendReady=()=>/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(BACKEND_URL);
+async function api(action,payload){
+ if(!backendReady())return {ok:false,error:'config'};
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
+ try{const r=await fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:TOKEN},payload||{})),signal:ctl.signal});return await r.json()}
+ catch(e){return {ok:false,error:'network',message:String(e&&e.message||e)}}finally{clearTimeout(tm)}}
+const WEAK_PIN=p=>{p=String(p);if(!/^\d{6}$/.test(p))return false;const d=[...p].map(Number);let up=1,dn=1,sm=1;for(let i=1;i<6;i++){if(d[i]!==d[i-1])sm=0;if(d[i]!==(d[i-1]+1)%10)up=0;if(d[i]!==(d[i-1]+9)%10)dn=0}return !!(sm||up||dn)||p.slice(0,2)===p.slice(2,4)&&p.slice(2,4)===p.slice(4)||p.slice(0,3)===p.slice(3)||p.slice(0,3)===[...p.slice(3)].reverse().join('')||['112233','159753','147258','258369','123789','789456','987123','100000','000001','102030','121314','520520','143143','007007','696969','786786','112211','223344'].includes(p)};
+const pinOk=p=>/^\d{6}$/.test(p)&&!WEAK_PIN(p);
+const pinMsg=p=>/^\d{6}$/.test(p)?'ಈ PIN ತುಂಬಾ ಸುಲಭ (ಉದಾ: 111111, 123456, 000000, 121212). ಬೇರೆ 6 ಅಂಕಿಯ PIN ಆರಿಸಿ.':t('pin6');
+function errText(r){r=r||{};const m={weakpin:'ಈ PIN ತುಂಬಾ ಸುಲಭ. ಬೇರೆ 6 ಅಂಕಿಯ PIN ಆರಿಸಿ.',forbidden:'ಈ ಕೆಲಸಕ್ಕೆ ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ.',badlogin:t('badLogin'),locked:t('locked'),network:'ಇಂಟರ್ನೆಟ್ ಅಥವಾ Google Apps Script ಸಂಪರ್ಕ ವಿಫಲವಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',config:'Backend URL ಹೊಂದಿಸಿಲ್ಲ (index.html ನಲ್ಲಿ BACKEND_URL).',auth:'ಸೆಶನ್ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.',wrongcur:t('wrongCur'),badpin:t('pin6'),recwrong:t('recWrong'),badcode:t('recBad'),conflict:'ಇನ್ನೊಬ್ಬರ ಬದಲಾವಣೆಯಿಂದ Conflict ಉಂಟಾಯಿತು; ಹೊಸ ಡೇಟಾ ಲೋಡ್ ಆಗಿದೆ. ಮತ್ತೆ ದಾಖಲಿಸಿ.',offline:'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ.',nobackup:'Drive ನಲ್ಲಿ Backup ಸಿಗಲಿಲ್ಲ.'};return m[r.error]||r.message||('Error: '+(r.error||'unknown'))}
+const meFrom=m=>({mobile:m.mobile,name:m.name,role:m.role,owner:!!m.owner,kajanji:!!m.kajanji,memberId:m.memberId||'',canBackup:!!m.canBackup});
+
+let rtRevision=0,rtClient=null,rtChannel=null,rtTimer=null,rtBusy=false,rtApplying=false,rtPending=false,rtPulling=false,ablyUp=false,rtTick=0,rtPollTimer=null;
+function rtDeviceId(){let x='';try{x=sessionStorage.getItem(DEV_KEY)||''}catch(e){}if(!x){x='dev-'+rid();try{sessionStorage.setItem(DEV_KEY,x)}catch(e){}}return x}
+/* ---- auto re-merge when two people save at the same time (3-way merge: base / mine / theirs) ---- */
+let rtBase=null,rtConflictTries=0;
+function normOf(data){const keep=DB;let out=null;try{DB=JSON.parse(JSON.stringify(data));normDB();fillRates();out=JSON.stringify(DB)}catch(e){out=null}finally{DB=keep}return out}
+const m3eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+const m3obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const m3key=x=>x&&typeof x==='object'?(x.id!==undefined?'i:'+x.id:(x.mobile!==undefined?'m:'+x.mobile:null)):null;
+function m3(b,a,t){ // returns {v} or null when the same thing was changed differently by both
+ if(m3eq(a,b))return {v:t};
+ if(m3eq(t,b)||m3eq(a,t))return {v:a};
+ if(Array.isArray(a)&&Array.isArray(t)&&Array.isArray(b)){
+  if([...a,...t,...b].some(x=>m3key(x)===null))return null;
+  const mb=new Map(b.map(x=>[m3key(x),x])),ma=new Map(a.map(x=>[m3key(x),x])),mt=new Map(t.map(x=>[m3key(x),x]));
+  const keys=[...new Set([...t.map(m3key),...a.map(m3key)])],out=[];
+  for(const k of keys){
+   const iB=mb.has(k),iA=ma.has(k),iT=mt.has(k);
+   if(!iB){if(iA&&iT){const r=m3(undefined,ma.get(k),mt.get(k));if(!r)return null;out.push(r.v)}else out.push(iA?ma.get(k):mt.get(k));continue}
+   if(!iA){if(iT&&m3eq(mt.get(k),mb.get(k)))continue;return null}
+   if(!iT){if(m3eq(ma.get(k),mb.get(k)))continue;return null}
+   const r=m3(mb.get(k),ma.get(k),mt.get(k));if(!r)return null;out.push(r.v)}
+  return {v:out}}
+ if(m3obj(a)&&m3obj(t)&&(m3obj(b)||b===undefined)){
+  const bb=m3obj(b)?b:{},out={};
+  for(const k of new Set([...Object.keys(a),...Object.keys(t),...Object.keys(bb)])){const r=m3(bb[k],a[k],t[k]);if(!r)return null;if(r.v!==undefined)out[k]=r.v}
+  return {v:out}}
+ return null}
+function mergeThree(baseJson,mine,theirsJson){
+ try{if(!baseJson||!theirsJson)return null;const r=m3(JSON.parse(baseJson),mine,JSON.parse(theirsJson));return r?r.v:null}catch(e){return null}}
+function rtSaveDraft(reason,snapshot){try{const d=JSON.parse(JSON.stringify(snapshot||DB));(d.users||[]).forEach(u=>{delete u.setPin});localStorage.setItem(DRAFT_KEY,JSON.stringify({at:new Date().toISOString(),baseRevision:rtRevision,reason:reason||'Conflict',data:d}))}catch(e){}}
+function downloadConflictDraft(){let x=null;try{x=localStorage.getItem(DRAFT_KEY)}catch(e){}if(!x)return alert('Conflict Draft ಇಲ್ಲ.');let a=document.createElement('a'),u=URL.createObjectURL(new Blob([x],{type:'application/json'}));a.href=u;a.download='Sneha_Sinchana_Conflict_Draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+// show server data in the app
+function applyServer(p,silent){
+ rtBase=normOf(p.baseData||p.data);rtApplying=true;
+ try{DB=p.data;normDB();fillRates();rtRevision=Number(p.revision)||0;rtPending=false;clearTimeout(rtTimer);
+  if(p.me)ME=meFrom(p.me);
+  if(!silent&&ME){if(!DB.users.some(x=>x.mobile===ME.mobile&&x.status==='ACTIVE')){hardLogout();return}renderAll()}
+ }finally{rtApplying=false}}
+const sigOf=d=>{const x=Object.assign({},d),us=(x.users||[]).map(u=>[u.mobile,u.name,u.role,u.status,u.memberId||'',!!u.kajanji,!!u.owner,!!u.setPin]);delete x.users;return JSON.stringify([x,us])};
+function adoptIfDifferent(r){const keep=DB;let same=false;DB=JSON.parse(JSON.stringify(r.data));try{normDB();fillRates();same=sigOf(DB)===sigOf(keep)}finally{DB=keep}if(!same)applyServer(r);else if(r.me)ME=meFrom(r.me)}
+function scheduleRealtimeCommit(){if(!ME||!DB||rtApplying||!isAdmin())return;rtPending=true;clearTimeout(rtTimer);rtTimer=setTimeout(rtCommit,650)}
+async function rtCommit(){
+ if(rtBusy||rtApplying||!ME||!isAdmin()||!rtPending)return {ok:true,skipped:true};
+ if(!navigator.onLine){say('rtSyncStatus','ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ಬಂದಾಗ ಸ್ವಯಂ ಉಳಿಸಲಾಗುತ್ತದೆ.','err');return {ok:false,error:'offline'}}
+ rtBusy=true;rtPending=false;
+ const expected=rtRevision,snapshot=JSON.parse(JSON.stringify(DB)),commitId='C'+rid();let res={ok:false,error:'network'},mg=null;
+ try{
+  const r=await api('commit',{expectedRevision:expected,commitId,deviceId:rtDeviceId(),data:snapshot});res=r;
+  if(r.ok){
+   rtRevision=r.revision;rtConflictTries=0;rtBase=normOf(r.data);
+   if(r.moneyBlocked){say('rtSyncStatus','ಖಜಾಂಚಿ ಇರುವಾಗ ಹಣಕಾಸಿನ ಬದಲಾವಣೆ ಸರ್ವರ್ ತಿರಸ್ಕರಿಸಿದೆ.','err');alert('ಖಜಾಂಚಿ ಇರುವಾಗ Admin ಹಣಕಾಸಿನ (ಲೆಕ್ಕ/ಪಾವತಿ) ಬದಲಾವಣೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಆ ಬದಲಾವಣೆ ಉಳಿದಿಲ್ಲ; ಸರ್ವರ್‌ನ ಡೇಟಾ ತೋರಿಸಲಾಗಿದೆ.')}
+   DB.users.forEach(u=>{if(u.setPin){const o=snapshot.users.find(x=>x.mobile===u.mobile);if(o&&o.setPin===u.setPin)delete u.setPin}});
+   if(!rtPending)adoptIfDifferent(r);
+   say('rtSyncStatus','ಉಳಿಸಲಾಗಿದೆ · ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ · Revision '+rtRevision+(r.backupOk===false?' · (Drive Backup ವಿಫಲ)':''),'ok');
+  }else if(r.conflict&&rtConflictTries<3&&(mg=mergeThree(rtBase,snapshot,normOf(r.data)))){
+   rtConflictTries++;applyServer({data:mg,baseData:r.data,revision:r.revision,me:r.me});rtPending=true;
+   say('rtSyncStatus','ಇನ್ನೊಬ್ಬರ ಬದಲಾವಣೆಯೊಂದಿಗೆ ಸ್ವಯಂ ಜೋಡಿಸಲಾಗಿದೆ; ಮತ್ತೆ ಉಳಿಸಲಾಗುತ್ತಿದೆ…','ok')
+  }else if(r.conflict){
+   rtSaveDraft('Conflict',snapshot);applyServer(r);say('rtSyncStatus','Conflict: ನಿಮ್ಮ ಬದಲಾವಣೆ Draft ಆಗಿ ಉಳಿದಿದೆ; ಹೊಸ ಡೇಟಾ ಲೋಡ್ ಆಗಿದೆ.','err');
+   alert('ಒಂದೇ ಸಮಯದಲ್ಲಿ ಮತ್ತೊಬ್ಬರು ಬದಲಾವಣೆ ಮಾಡಿದ್ದಾರೆ. ನಿಮ್ಮ ಬದಲಾವಣೆ Draft ಆಗಿ ಉಳಿಸಲಾಗಿದೆ (Backup tab). ಹೊಸ ಡೇಟಾ ಲೋಡ್ ಆಗಿದೆ; ನಿಮ್ಮ ಬದಲಾವಣೆಯನ್ನು ಮತ್ತೆ ದಾಖಲಿಸಿ.');
+  }else if(r.error==='auth'){forceLogout()}
+  else if(r.error==='network'||r.error==='busy'){rtPending=true;say('rtSyncStatus',errText(r)+' (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ)','err')}
+  else{rtSaveDraft('Rejected: '+r.error,snapshot);say('rtSyncStatus',errText(r),'err');const p=await api('state',{});if(p.ok&&p.data)applyServer(p);alert(errText(r))}
+ }catch(e){rtPending=true;res={ok:false,error:'network'};say('rtSyncStatus','Sync ವಿಫಲ: '+e.message,'err')}
+ finally{rtBusy=false;if(rtPending&&!rtApplying){clearTimeout(rtTimer);rtTimer=setTimeout(rtCommit,res&&(res.error==='network'||res.error==='busy')?8000:700)}}
+ return res}
+async function pushNow(){clearTimeout(rtTimer);rtPending=true;let g=0;while(rtBusy&&g++<80)await new Promise(r=>setTimeout(r,250));const r=await rtCommit();return r&&r.ok?{ok:true}:(r||{ok:false,error:'network'})}
+async function rtPull(){
+ if(!ME||!TOKEN||rtBusy||rtPulling||rtApplying)return;rtPulling=true;
+ try{const r=await api('state',{since:rtRevision});
+  if(r.error==='auth'){forceLogout();return}
+  if(r.ok&&r.unchanged){if(r.me){const o=ME.canBackup;ME=meFrom(r.me);if(o!==ME.canBackup)buildTabs()}return}
+  if(r.ok&&r.data&&Number(r.revision)>rtRevision){if(rtPending)rtSaveDraft('Remote update while unsaved');applyServer(r);say('rtSyncStatus','ಹೊಸ ಬದಲಾವಣೆ ಬಂದಿದೆ · Revision '+rtRevision,'ok')}
+ }finally{rtPulling=false}}
+function rtChanged(m){const d=m&&m.data;if(!d||Number(d.revision)<=rtRevision)return;rtPull()}
+async function startAbly(){
+ try{
+  if(!window.Ably)await new Promise((res,rej)=>{const x=document.createElement('script');x.src='https://cdn.ably.com/lib/ably.min-2.js';x.onload=res;x.onerror=()=>rej(Error('Ably SDK'));document.head.appendChild(x)});
+  const probe=await api('ablyToken',{});
+  if(!probe.ok){say('rtSyncStatus','Real-time Push ಇಲ್ಲ; ಪ್ರತಿ 30 ಸೆಕೆಂಡ್‌ಗೆ ಸ್ವಯಂ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.','');return}
+  let first=probe.tokenRequest;
+  if(!rtClient){rtClient=new Ably.Realtime({authCallback:(params,cb)=>{if(first){const x=first;first=null;return cb(null,x)}api('ablyToken',{}).then(x=>x.ok?cb(null,x.tokenRequest):cb(new Error(x.error||'token'))).catch(e=>cb(e))}});
+   rtClient.connection.on('connected',()=>{ablyUp=true;say('rtSyncStatus','Real-time ಸಂಪರ್ಕಗೊಂಡಿದೆ ✔','ok');rtPull()});
+   rtClient.connection.on('disconnected',()=>{ablyUp=false});
+   rtClient.connection.on('failed',()=>{ablyUp=false;say('rtSyncStatus','Push ವಿಫಲ; ಪ್ರತಿ 30 ಸೆಕೆಂಡ್‌ಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.','')})}
+  rtChannel=rtClient.channels.get('sneha-default');rtChannel.subscribe('changed',rtChanged);
+ }catch(e){ablyUp=false;say('rtSyncStatus','Push ಆರಂಭ ವಿಫಲ; ಪ್ರತಿ 30 ಸೆಕೆಂಡ್‌ಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.','')}}
+function startRealtimeSync(){
+ if(!ME||!TOKEN)return;startAbly();
+ if(!rtPollTimer)rtPollTimer=setInterval(()=>{if(document.visibilityState!=='visible'||!ME)return;rtTick++;if(!ablyUp||rtTick%4===0)rtPull()},30000)}
+function stopRealtimeSync(){clearInterval(rtPollTimer);rtPollTimer=null;try{rtClient&&rtClient.close()}catch(e){}rtClient=null;rtChannel=null;ablyUp=false}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ME)rtPull()});
+window.addEventListener('online',()=>{if(ME){if(rtPending)scheduleRealtimeCommit();rtPull()}});
+
+/* ---------- Drive backup / restore (permission is checked by the server) ---------- */
+async function sendCloudBackup(){say('cloudBackupStatus',t('checking'),'');const r=await api('backup',{});
+ if(r.ok)say('cloudBackupStatus','Drive Backup ಯಶಸ್ವಿ: '+new Date(r.backup.modifiedTime).toLocaleString('en-IN'),'ok');else say('cloudBackupStatus',errText(r),'err')}
+async function checkBackupStatus(){const r=await api('backupStatus',{});if(r.ok)say('cloudBackupStatus',r.exists?'Drive ನಲ್ಲಿ ಕೊನೆಯ Backup: '+new Date(r.modifiedTime).toLocaleString('en-IN'):'Drive Backup ಇನ್ನೂ ಇಲ್ಲ.','');else if(r.error==='auth')forceLogout()}
+async function restoreDriveBackup(){
+ if(!confirm('Google Driveನ ಕೊನೆಯ Backup ಅನ್ನು Restore ಮಾಡಬೇಕೇ? ಈಗಿನ ಎಲ್ಲಾ ಡೇಟಾ ಬದಲಾಗುತ್ತದೆ (ಬದಲಾಗುವ ಮೊದಲಿನ ಪ್ರತಿ Driveನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ).'))return;
+ say('cloudBackupStatus',t('checking'),'');const r=await api('restoreDrive',{deviceId:rtDeviceId()});
+ if(r.ok){applyServer(r,true);say('cloudBackupStatus',t('restored'),'ok');setTimeout(hardLogout,1500)}else say('cloudBackupStatus',errText(r),'err')}
+
+
+const clean=v=>String(v||'').replace(/\D/g,'').slice(-10);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(id,m,k)=>{const e=$(id);e.textContent=m;e.className='msg'+(k?' '+k:'')};
+const isAdmin=()=>ME&&ME.role==='ADMIN';
+const isOwner=()=>!!(ME&&ME.owner);
+const isKajanji=()=>!!(ME&&ME.kajanji&&ME.role==='ADMIN');
+const hasKajanji=()=>DB.users.some(u=>u.kajanji&&u.role==='ADMIN'&&u.status==='ACTIVE');
+/* Backup access is limited to exactly: Super Admin, the appointed Kajanji,
+   and the single current Director (latest active Director appointment). */
+function isDirector(){
+ if(!ME||!ME.memberId)return false;
+ const today=todayStr();
+ const active=(DB.posts||[]).filter(p=>{
+  const title=[p.key||'',p.title||'',p.titleKn||'',p.titleEn||''].join(' ');
+  const director=(p.key==='Director'||/director|ನಿರ್ದೇಶಕ/i.test(title));
+  return director&&(!p.start||p.start<=today)&&(!p.end||p.end>=today);
+ }).sort((a,b)=>(b.start||'').localeCompare(a.start||''));
+ return !!(active[0]&&active[0].memberId===ME.memberId);
+}
+const canBackup=()=>!!(ME&&ME.owner&&ME.canBackup!==false);   // Backup / Restore: Super Admin only
+
+const canTxn=()=>isOwner()||isKajanji()||(isAdmin()&&(!!DB.settings.kajanjiAbsent||!hasKajanji()));
+const dispName=m=>!m?'?':((LANG==='kn'?(m.nameKn||m.nameEn||m.name):(m.nameEn||m.nameKn||m.name))||'');
+const memName=id=>dispName(DB.members.find(x=>x.id===id));
+
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.lang=LANG;$('langBtn').textContent=LANG==='kn'?'English':'ಕನ್ನಡ';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ setNames();
+ if(ME)renderAll();
+}
+function toggleLang(){LANG=LANG==='kn'?'en':'kn';try{localStorage.setItem('sbm_lang',LANG)}catch(e){}applyLang()}
+
+/* ---------- auth ---------- */
+function doLogin(){return doLoginAsync()}
+async function doLoginAsync(){
+ const raw=$('lm').value.trim(),p=$('lp').value.trim();
+ if(!raw||!p){say('lmsg',t('pin6'),'err');return}
+ say('lmsg',t('checking'),'');
+ const r=await api('login',{id:raw,pin:p});
+ if(!r.ok){say('lmsg',errText(r),'err');return}
+ TOKEN=r.token;try{sessionStorage.setItem(TOKEN_KEY,TOKEN)}catch(e){}
+ applyServer(r,true);enter();
+}
+function enter(){$('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('lp').value='';say('lmsg','');
+ const y=new Date().getFullYear();$('pYear').value=y;$('pDate').value=todayStr();$('pDate').max=todayStr();
+ buildTabs();show('dashboard');renderAll()}
+function hardLogout(){stopRealtimeSync();TOKEN='';try{sessionStorage.removeItem(TOKEN_KEY)}catch(e){}ME=null;rtPending=false;clearTimeout(rtTimer);rtRevision=0;DB=BLANK();normDB();$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');setNames()}
+async function doLogout(){if(rtPending&&ME&&isAdmin()){try{await rtCommit()}catch(e){}}hardLogout()}
+function forceLogout(){if(!ME)return;hardLogout();say('lmsg',errText({error:'auth'}),'err')}
+async function doForgot(){
+ const id=$('fm').value.trim(),c=$('fc').value.trim(),n=$('fn').value.trim();
+ if(!id){say('fmsg',t('badLogin'),'err');return}
+ if(!pinOk(n)){say('fmsg',pinMsg(n),'err');return}
+ say('fmsg',t('checking'),'');const r=await api('forgot',{id,code:c,newPin:n});
+ if(r.ok){$('fc').value='';$('fn').value='';say('fmsg',t('resetDone'),'ok')}else say('fmsg',errText(r),'err')}
+async function changePin(){
+ const o=$('oPin').value,n=$('nPin').value;
+ if(!pinOk(n)){say('aMsg',pinMsg(n),'err');return}
+ if(n!==$('cPin').value){say('aMsg',t('mismatch'),'err');return}
+ say('aMsg',t('checking'),'');const r=await api('changePin',{oldPin:o,newPin:n});
+ if(r.ok){TOKEN=r.token;try{sessionStorage.setItem(TOKEN_KEY,TOKEN)}catch(e){}['oPin','nPin','cPin'].forEach(i=>$(i).value='');say('aMsg',t('pinChanged'),'ok')}else say('aMsg',errText(r),'err')}
+async function saveRec(){
+ const c=$('myRec').value.trim().toUpperCase();
+ if(!/^[A-Z0-9]{6,16}$/.test(c)){say('recMsg',t('recBad'),'err');return}
+ const r=await api('setRecovery',{code:c});
+ if(r.ok){$('myRec').value='';say('recMsg',t('recSaved'),'ok')}else say('recMsg',errText(r),'err')}
+
+/* ---------- tabs ---------- */
+function buildTabs(){
+ const tabs=['dashboard',...(isAdmin()?['members']:[]),'ledger','expenses','iloans','monthly','yearly','posts','committees','meetings','rules'];
+ if(isAdmin())tabs.push('exit','users','settings','audit');tabs.push('account');tabs.push('backup');
+ $('tabs').innerHTML=tabs.map(k=>`<button data-tab="${k}" data-l="tb_${k}" onclick="show('${k}')"></button>`).join('');
+ document.querySelectorAll('.admin').forEach(e=>e.classList.toggle('hidden',!isAdmin()));
+ document.querySelectorAll('.owner').forEach(e=>e.classList.toggle('hidden',!isOwner()));
+ document.querySelectorAll('.backupAccess').forEach(e=>e.classList.toggle('hidden',!canBackup()));
+}
+function show(k){TAB=k;if($('phNote'))$('phNote').textContent='';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!=='v-'+k));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k))}
+
+/* ---------- data helpers ---------- */
+const years=()=>{const s=new Set(DB.entries.map(e=>e.year));s.add(new Date().getFullYear());return [...s].sort((a,b)=>b-a)};
+const sum=a=>a.reduce((s,e)=>s+e.amount,0);
+function fillYearSel(id,all){const el=$(id),cur=el.value;el.innerHTML=(all?`<option value="">${t('allYears')}</option>`:'')+years().map(y=>`<option>${y}</option>`).join('');
+ if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;else if(!all)el.value=String(new Date().getFullYear())}
+
+/* ---------- charts (inline SVG, no libraries) ---------- */
+function barChart(labels,vals,color){
+ const W=700,H=300,L=62,R=12,T=18,B=34,max=Math.max(...vals,1);
+ const step=niceStep(max/5),top=Math.ceil(max/step)*step||1;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let v=0;v<=top;v+=step){const y=T+(H-T-B)*(1-v/top);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#dbe4dc"/><text x="${L-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#66736b">${compact(v)}</text>`}
+ const bw=(W-L-R)/labels.length;
+ labels.forEach((lb,i)=>{const h=(H-T-B)*vals[i]/top,x=L+i*bw+bw*.18,w=bw*.64,y=H-B-h;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h,0)}" rx="3" fill="${(color&&color!=='mix')?color:'#14508a'}"><title>${esc(lb)}: ${money(vals[i])}</title></rect>`;
+  if(vals[i]>0&&labels.length<=12)s+=`<text x="${x+w/2}" y="${y-4}" font-size="10" text-anchor="middle" fill="#17251d">${compact(vals[i])}</text>`;
+  s+=`<text x="${x+w/2}" y="${H-B+16}" font-size="11" text-anchor="middle" fill="#17251d">${esc(lb)}</text>`});
+ return s+'</svg>'}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function compact(v){return v>=10000000?(v/10000000).toFixed(1).replace('.0','')+'Cr':v>=100000?(v/100000).toFixed(1).replace('.0','')+'L':v>=1000?(v/1000).toFixed(1).replace('.0','')+'k':String(v)}
+const monthVals=y=>{const a=Array(12).fill(0);DB.entries.filter(e=>e.year===y).forEach(e=>a[e.month-1]+=e.amount);return a};
+
+/* ---------- renders ---------- */
+function renderAll(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.textContent=t(b.dataset.l));
+ setNames();
+ if(isAdmin())renderExit();
+ $('welcome').textContent=t('hello')+(isOwner()?'Super Admin':ME.name);$('roleTxt').textContent=ME.owner?t('ownerRole'):isAdmin()?t('admin'):t('memberRole');
+ const now=new Date(),act=DB.members.filter(m=>m.status==='ACTIVE');
+ $('stM').textContent=act.length;$('stT').textContent=money(sum(DB.entries));$('stE').textContent=DB.entries.length;
+ $('stMo').textContent=money(sum(DB.entries.filter(e=>e.month===now.getMonth()+1&&e.year===now.getFullYear())));
+ const mine=ME.memberId;$('myStats').classList.toggle('hidden',!mine);
+ if(mine){$('stMy').textContent=money(sum(DB.entries.filter(e=>e.memberId===mine)));const lr=DB.ledger.filter(r=>r.memberId===mine).sort((a,b)=>b.year-a.year||b.month-a.month)[0];$('stLoan').textContent=money(lr?n0(lr.balance)+n0(lr.extra):0)}
+ ['dYear','moYear'].forEach(i=>fillYearSel(i,false));fillYearSel('pYearF',true);fillYearSel('eYearF',true);
+ renderGroupUI();renderDashboard();renderMembers();renderPaySheet();renderPayments();renderMonthly();renderYearly();renderUsers();renderLedger();renderExpenses();renderSettings();renderIf();renderPosts();renderRules();renderMeetings();renderCommittees();
+}
+function renderDashboard(){const L=DB.ledger.slice().sort((a,b)=>b.year-a.year||b.month-a.month)[0];
+ $('stOut').textContent=money(L?r2(ledRows(L.month,L.year).reduce((a,r)=>a+n0(r.balance)+n0(r.extra),0)):0);
+ $('stCash').textContent=money(L?cashFor(L.year,L.month).left:0);const y=Number($('dYear').value)||new Date().getFullYear();
+ $('dChartT').textContent=t('monthlyChart')+' — '+y;$('dChart').innerHTML=barChart(t('short'),monthVals(y),'mix')}
+function renderMembers(){const q=($('mSearch').value||'').toLowerCase();
+ const rows=DB.members.filter(m=>!q||[m.name,m.nameKn,m.nameEn].some(x=>(x||'').toLowerCase().includes(q))||(m.mobile||'').includes(q));
+ $('mRows').innerHTML=rows.map((m,i)=>{const other=LANG==='kn'?m.nameEn:m.nameKn;
+  return `<tr><td>${m.photo?`<img class="profile-photo" src="${m.photo}" alt="">`:'<span class="profile-photo" style="display:inline-block;text-align:center;line-height:50px">👤</span>'}</td><td>${m.sl||i+1}</td><td>${esc(dispName(m))}${other?`<small class="k">${esc(other)}</small>`:''}</td><td>${m.mobile?esc(m.mobile):'—'}${m.email?`<small class="k">${esc(m.email)}</small>`:''}</td><td>${esc(m.address||'')}</td><td>${dobTxt(m)}</td><td class="n">${money(sum(DB.entries.filter(e=>e.memberId===m.id)))}</td><td>${m.status==='ACTIVE'?t('active'):t('inactive')}</td><td class="owner noprint ${isOwner()?'':'hidden'}"><button class="alt sm" onclick="editMember('${m.id}')">${t('edit')}</button> <button class="alt sm" onclick="setDob('${m.id}')" title="${esc(t('dobH'))}">🎂</button> <button class="alt sm" onclick="changePhoto('${m.id}')">📷</button>${(!DB.users.some(u=>u.memberId===m.id))?` <button class="gold sm" onclick="addLogin('${m.id}')">PIN ರಚಿಸಿ</button>`:` <button class="gold sm" onclick="addLogin('${m.id}')">PIN ಮರುಹೊಂದಿಸಿ</button>`}${canDeleteMember(m.id)?` <button class="warn sm" onclick="deleteMember('${m.id}')">${t('del')}</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="8">${t('noData')}</td></tr>`}
+function filteredPayments(){const q=($('pSearch').value||'').toLowerCase(),y=$('pYearF').value;
+ return DB.entries.filter(e=>(!q||memName(e.memberId).toLowerCase().includes(q))&&(!y||String(e.year)===y)).sort((a,b)=>b.year-a.year||b.month-a.month||(b.date||'').localeCompare(a.date||''))}
+function renderPayments(){const a=filteredPayments();
+ $('pRows').innerHTML=a.map(e=>`<tr><td>${esc(memName(e.memberId))}</td><td>${t('months')[e.month-1]}</td><td>${e.year}</td><td class="n">${money(e.amount)}</td><td>${esc(e.date||'')}</td><td>${esc(e.mode)}</td><td class="admin noprint ${isAdmin()?'':'hidden'}"><button class="alt sm" onclick="editPay('${e.id}')">${t('edit')}</button> <button class="warn sm" onclick="delPay('${e.id}')">${t('del')}</button></td></tr>`).join('')||`<tr><td colspan="7">${t('noData')}</td></tr>`}
+function matrix(y){const act=DB.members.filter(m=>m.status==='ACTIVE'||DB.entries.some(e=>e.memberId===m.id&&e.year===y));
+ return act.map(m=>{const a=Array(12).fill(0);DB.entries.filter(e=>e.memberId===m.id&&e.year===y).forEach(e=>a[e.month-1]+=e.amount);return {m,a,tot:a.reduce((s,v)=>s+v,0)}})}
+function renderMonthly(){const y=Number($('moYear').value)||new Date().getFullYear(),mo=DB.settings.monthly||0,cur=new Date();
+ $('moYT').textContent=t('forYear')+y;$('moChart').innerHTML=barChart(t('short'),monthVals(y),'mix');
+ $('moHead').innerHTML='<tr><th>#</th><th>'+t('name')+'</th>'+t('short').map(m=>`<th class="n">${m}</th>`).join('')+`<th class="n">${t('total')}</th></tr>`;
+ const M=matrix(y),colTot=Array(12).fill(0);
+ let h=M.map((r,i)=>{r.a.forEach((v,j)=>colTot[j]+=v);
+  const mh=monthVals(y);const due=(j)=>mh[j]>0&&(y<cur.getFullYear()||(y===cur.getFullYear()&&j<=cur.getMonth()));
+  return `<tr><td>${i+1}</td><td>${esc(dispName(r.m))}</td>${r.a.map((v,j)=>`<td class="n ${v===0?'zero':''} ${due(j)&&v<monthlyFor(y,j+1)?'low':''}">${v?money(v).slice(1):'–'}</td>`).join('')}<td class="n"><b>${money(r.tot)}</b></td></tr>`}).join('');
+ h+=`<tr class="tot"><td></td><td>${t('total')}</td>${colTot.map(v=>`<td class="n">${v?money(v).slice(1):'–'}</td>`).join('')}<td class="n">${money(colTot.reduce((s,v)=>s+v,0))}</td></tr>`;
+ $('moRows').innerHTML=M.length?h:`<tr><td colspan="15">${t('noData')}</td></tr>`}
+function renderYearly(){const ys=[...new Set(DB.entries.map(e=>e.year))].sort((a,b)=>a-b);
+ $('yrChart').innerHTML=barChart((ys.length?ys:[new Date().getFullYear()]).map(String),(ys.length?ys:[0]).map(y=>sum(DB.entries.filter(e=>e.year===y))),'#f97316');
+ $('yrRows').innerHTML=[...ys].reverse().map(y=>{const a=DB.entries.filter(e=>e.year===y),tt=sum(a),mc=new Set(a.map(e=>e.month)).size||1;return `<tr><td>${y}</td><td class="n">${a.length}</td><td class="n">${money(tt)}</td><td class="n">${money(tt/mc)}</td></tr>`}).join('')||`<tr><td colspan="4">${t('noData')}</td></tr>`;
+ $('myHead').innerHTML='<tr><th>#</th><th>'+t('name')+'</th>'+ys.map(y=>`<th class="n">${y}</th>`).join('')+`<th class="n">${t('total')}</th></tr>`;
+ let h=DB.members.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(dispName(m))}</td>${ys.map(y=>`<td class="n">${money(sum(DB.entries.filter(e=>e.memberId===m.id&&e.year===y))).slice(1)}</td>`).join('')}<td class="n"><b>${money(sum(DB.entries.filter(e=>e.memberId===m.id)))}</b></td></tr>`).join('');
+ if(DB.members.length)h+=`<tr class="tot"><td></td><td>${t('total')}</td>${ys.map(y=>`<td class="n">${money(sum(DB.entries.filter(e=>e.year===y))).slice(1)}</td>`).join('')}<td class="n">${money(sum(DB.entries))}</td></tr>`;
+ $('myRows').innerHTML=h||`<tr><td colspan="${ys.length+3}">${t('noData')}</td></tr>`}
+function renderUsers(){if(!isAdmin())return;
+ $('uRows').innerHTML=DB.users.map(u=>{const adm=u.role==='ADMIN',can=!u.owner&&(!adm||isOwner());
+  return `<tr><td>${esc(u.owner?'Super Admin':u.name)}</td><td>${u.owner?'—':esc(u.mobile)}</td><td>${u.owner?t('ownerRole'):adm?t('admin'):t('memberRole')}</td><td>${u.status==='ACTIVE'?t('active'):t('inactive')}</td><td>${can?`<button class="alt sm" onclick="toggleUser('${u.mobile}')">${u.status==='ACTIVE'?t('deact'):t('act')}</button>`:''}${adm&&!u.owner&&isOwner()?` <button class="warn sm" onclick="removeAdmin('${u.mobile}')">${t('removeAdmin')}</button>`:''}</td></tr>`}).join('');
+ const am=$('aMember');if(am){const v=am.value,ids=DB.users.filter(u=>u.role==='ADMIN').map(u=>u.memberId).filter(Boolean);
+  am.innerHTML=DB.members.filter(m=>m.status==='ACTIVE'&&!ids.includes(m.id)).map(m=>`<option value="${m.id}">${esc(dispName(m))}</option>`).join('');if(v)am.value=v}}
+
+/* ---------- admin actions ---------- */
+function shrinkPhoto(f,cb){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.onerror=()=>cb('');im.src=fr.result};fr.onerror=()=>cb('');fr.readAsDataURL(f)}
+function addMember(){
+ const kn=$('uName').value.trim(),en=$('uNameEn').value.trim(),mob=clean($('uMobile').value),pin=$('uPin').value.trim();
+ if(!(kn||en)||mob.length!==10){say('uMsg',t('needName'),'err');return}if(!pinOk(pin)){say('uMsg',pinMsg(pin),'err');return}
+ if(DB.users.some(u=>u.mobile===mob)||DB.members.some(m=>m.mobile===mob)){say('uMsg',t('dupMobile'),'err');return}
+ const id='M'+rid(),salt=rid(),photoFile=$('uPhoto').files[0],sl=DB.members.reduce((a,m)=>Math.max(a,m.sl||0),0)+1;
+ const finish=async photo=>{DB.members.push({id,name:kn||en,nameKn:kn,nameEn:en,sl,mobile:mob,address:$('uAddr').value.trim(),dob:$('uDob').value||'',email:$('uEmail').value.trim(),photo:photo||'',status:'ACTIVE',joinedAt:todayStr()});DB.users.push({mobile:mob,name:kn||en,role:'MEMBER',setPin:pin,status:'ACTIVE',memberId:id});save();{const r=await pushNow();if(!r.ok){say('uMsg',errText(r),'err');return}}['uName','uNameEn','uMobile','uAddr','uEmail','uPin','uDob'].forEach(i=>$(i).value='');$('uPhoto').value='';say('uMsg',t('created'),'ok');renderAll()};
+ if(photoFile)shrinkPhoto(photoFile,finish);else finish('');
+}
+function addLogin(id){
+ if(!isOwner()){alert(t('ownerOnly'));return}
+ const m=DB.members.find(x=>x.id===id);if(!m)return;
+ if(!m.mobile){const mob=clean(prompt(t('promptMobile'))||'');if(mob.length!==10){alert(t('needName'));return}
+  if(DB.users.some(u=>u.mobile===mob)||DB.members.some(x=>x.id!==id&&x.mobile===mob)){alert(t('dupMobile'));return}m.mobile=mob}
+ const u=DB.users.find(x=>x.memberId===id);
+ if(u&&u.mobile!==m.mobile){alert('ಸದಸ್ಯರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು Login ಮೊಬೈಲ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ. ಮೊದಲು ಸದಸ್ಯರ ವಿವರ ತಿದ್ದುಪಡಿ ಮಾಡಿ.');return}
+ $('pinMemberId').value=id;$('pinMemberMobile').value=m.mobile;$('pinMemberValue').value='';$('pinMemberConfirm').value='';$('pinMemberMsg').textContent='';
+ $('pinModal').classList.remove('hidden');$('pinMemberValue').focus()
+}
+function closePinDialog(){$('pinModal').classList.add('hidden')}
+async function saveMemberPin(){
+ if(!isOwner())return;
+ const id=$('pinMemberId').value,m=DB.members.find(x=>x.id===id),mob=clean($('pinMemberMobile').value),pin=$('pinMemberValue').value.trim();
+ if(!m||mob.length!==10){say('pinMemberMsg',t('needName'),'err');return}
+ if(!pinOk(pin)){say('pinMemberMsg',pinMsg(pin),'err');return}
+ if(pin!==$('pinMemberConfirm').value.trim()){say('pinMemberMsg',t('mismatch'),'err');return}
+ if(DB.users.some(x=>x.mobile===mob&&x.memberId!==id)){say('pinMemberMsg',t('dupMobile'),'err');return}
+ let u=DB.users.find(x=>x.memberId===id);
+ if(!u){u={mobile:mob,name:dispName(m),role:'MEMBER',setPin:pin,status:'ACTIVE',memberId:id};DB.users.push(u)}
+ else{u.mobile=mob;u.name=dispName(m);u.setPin=pin;u.status='ACTIVE'}
+ m.mobile=mob;m.status='ACTIVE';save();
+ say('pinMemberMsg',t('checking'),'');
+ const r=await pushNow();if(!r.ok){say('pinMemberMsg',errText(r),'err');return}
+ closePinDialog();renderAll();alert('ಸದಸ್ಯರ PIN ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ.')
+}
+async function adminReset(){
+ const m=clean($('rMobile').value)||($('rMobile').value.trim().toLowerCase().replace(/\s+/g,'')==='superadmin'?'SUPERADMIN':''),p=$('rPin').value.trim();
+ if(!pinOk(p)){say('rMsg',pinMsg(p),'err');return}
+ const u=DB.users.find(x=>x.mobile===m);if(!u){say('rMsg',t('noUser'),'err');return}
+ if(!isOwner()){say('rMsg',t('ownerOnly'),'err');return}
+ u.setPin=p;save();say('rMsg',t('checking'),'');
+ const r=await pushNow();if(!r.ok){say('rMsg',errText(r),'err');return}
+ $('rPin').value='';say('rMsg',t('saved'),'ok')}
+function toggleUser(m){const u=DB.users.find(x=>x.mobile===m),mem=DB.members.find(x=>x.mobile===m);if(u.owner||(u.role==='ADMIN'&&!isOwner())){alert(t('ownerOnly'));return}
+ u.status=u.status==='ACTIVE'?'INACTIVE':'ACTIVE';if(mem)mem.status=u.status;save();renderAll()}
+function renderPaySheet(){const now=new Date(),pm=$('pMonth'),mv=pm.value;
+ pm.innerHTML=t('months').map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');pm.value=mv||String(now.getMonth()+1);
+ if(!$('pYear').value)$('pYear').value=now.getFullYear();if(!$('pDate').value)$('pDate').value=todayStr();
+ if(!isAdmin())return;
+ $('psRows').innerHTML=DB.members.filter(m=>m.status==='ACTIVE').map((m,i)=>`<tr><td>${m.sl||i+1}</td><td>${esc(dispName(m))}</td><td><input type="number" min="0" step="0.01" data-c="a" data-m="${m.id}"></td><td><input data-c="n" data-m="${m.id}" style="width:150px;text-align:left"></td></tr>`).join('')||`<tr><td colspan="4">${t('noData')}</td></tr>`}
+function savePaySheet(){const mo=Number($('pMonth').value),yr=Number($('pYear').value);
+ if(!(yr>=2000&&yr<=2100)){say('pMsg',t('badPay'),'err');return}
+ if(!monthAllowed(mo,yr)){say('pMsg',monthError,'err');return}
+ const pd=$('pDate').value;if(!pd||pd>todayStr()||pd.slice(0,7)!==yr+'-'+String(mo).padStart(2,'0')){say('pMsg','ಪಾವತಿ ದಿನಾಂಕ ಆಯ್ದ ತಿಂಗಳಿಗೆ ಸೇರಿರಬೇಕು ಮತ್ತು ಭವಿಷ್ಯದ ದಿನಾಂಕವಾಗಿರಬಾರದು.','err');return}
+ const notes={};document.querySelectorAll('#psRows input[data-c="n"]').forEach(i=>notes[i.dataset.m]=i.value.trim());
+ let c=0;document.querySelectorAll('#psRows input[data-c="a"]').forEach(i=>{const a=Number(i.value);if(a>0&&isFinite(a)){DB.entries.push({id:'P'+rid(),memberId:i.dataset.m,month:mo,year:yr,amount:a,date:$('pDate').value,mode:$('pMode').value,note:notes[i.dataset.m]||''});c++}});
+ if(!c){say('pMsg',t('payNone'),'err');return}
+ save();say('pMsg',t('saved')+' ('+c+')','ok');renderAll()}
+function editPay(id){const e=DB.entries.find(x=>x.id===id);if(!e)return;if(e.src==='ledger'){alert(t('ledgerLocked'));return}
+ const v=prompt(t('editAmt'),e.amount);if(v===null)return;const a=Number(v);if(!(a>0)||!isFinite(a)){alert(t('badPay'));return}e.amount=a;save();renderAll()}
+function deleteRecord(type,id){
+ if(!isAdmin())return false;
+ const arr=DB[type];if(!Array.isArray(arr))return false;
+ const index=arr.findIndex(x=>String(x.id)===String(id));if(index<0)return false;
+ arr.splice(index,1);return true;
+}
+
+function delPay(id){const e0=DB.entries.find(x=>x.id===id);if(e0&&e0.src==='ledger'){alert(t('ledgerLocked'));return}if(!confirm(t('confirmDel')))return;if(!deleteRecord('entries',id))return;save();renderAll()}
+
+/* ---------- export ---------- */
+function reportClone(view){
+ const clone=view.cloneNode(true);
+ clone.classList.remove('hidden','view');
+ const src=[...view.querySelectorAll('input,select,textarea')];
+ const dst=[...clone.querySelectorAll('input,select,textarea')];
+ dst.forEach((el,i)=>{
+  const original=src[i];if(!original)return;
+  let value=original.type==='checkbox'?(original.checked?'✓':''):original.value;
+  if(original.tagName==='SELECT')value=original.selectedOptions[0]?.textContent||value;
+  if(el.closest('td')||el.closest('th')){
+   const span=document.createElement('span');span.textContent=value??'';el.replaceWith(span);
+  }else{
+   const span=document.createElement('span');span.textContent=value??'';el.replaceWith(span);
+  }
+ });
+ clone.querySelectorAll('.noprint,.admin,.owner,button,label,details,.msg,.ratebar,.txnStat').forEach(e=>e.remove());
+ clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+ clone.querySelectorAll('.hidden').forEach(e=>e.remove());
+ return clone;
+}
+async function exportPdf(){
+ const view=document.querySelector('.view:not(.hidden)');
+ if(!view){alert('ವರದಿ ಕಂಡುಬಂದಿಲ್ಲ.');return}
+ const names={expenses:'tExp',iloans:'tIf',ledger:'tLedger',dashboard:'tDashboard',members:'tMembers',payments:'tPayments',monthly:'tMonthly',yearly:'tYearly'};
+ const title=t(names[TAB]||'tDashboard')+(TAB==='monthly'?' — '+t('forYear')+$('moYear').value:TAB==='ledger'?' — '+$('lgTitle').textContent:'');
+ const clone=reportClone(view);
+ clone.classList.remove('hidden');
+ const wrap=document.createElement('div');
+ wrap.style.cssText='width:100%;max-width:100%;background:#fff;color:#111;font-family:"Noto Sans Kannada","Nirmala UI",Arial,sans-serif;font-size:8px;';
+ const head=document.createElement('div');
+ head.style.cssText='display:flex;align-items:center;gap:10px;border-bottom:2px solid #1f3a5f;padding:0 0 5px;margin:0 0 7px;';
+ const logo=document.createElement('img');logo.src=DB.logo||LOGO;logo.style.cssText='width:34px;height:34px;object-fit:contain';
+ const ht=document.createElement('div');
+ const h=document.createElement('h1');h.textContent=gName();h.style.cssText='font-size:15px;margin:0;color:#1f3a5f';
+ const meta=document.createElement('div');meta.textContent=title+' · '+t('printed')+new Date().toLocaleDateString('en-IN');meta.style.cssText='font-size:8px;color:#555;margin-top:2px';
+ ht.append(h,meta);head.append(logo,ht);wrap.append(head,clone);
+ const foot=document.createElement('div');foot.textContent=gName()+' · '+title+' · '+new Date().toLocaleDateString('en-IN');foot.style.cssText='border-top:1px solid #bbb;margin-top:8px;padding-top:4px;text-align:center;font-size:7px;color:#555';wrap.append(foot);
+ const style=document.createElement('style');style.textContent=`
+   .ss-pdf-wrap *{box-sizing:border-box!important}
+   .ss-pdf-wrap .panel,.ss-pdf-wrap .view,.ss-pdf-wrap .tw,.ss-pdf-wrap .sheet{display:block!important;position:static!important;overflow:visible!important;max-height:none!important;height:auto!important;min-height:0!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
+   .ss-pdf-wrap table{width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;font-size:7.2px!important}
+   .ss-pdf-wrap th,.ss-pdf-wrap td{font-size:7.2px!important;line-height:1.15!important;padding:2px 2px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;border:1px solid #d5d9df!important}
+   .ss-pdf-wrap th{background:#eaf0f6!important;color:#1f3a5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   .ss-pdf-wrap thead{display:table-header-group}
+   .ss-pdf-wrap tr{break-inside:avoid!important;page-break-inside:avoid!important}
+   .ss-pdf-wrap .noprint,.ss-pdf-wrap .admin,.ss-pdf-wrap .owner,.ss-pdf-wrap button,.ss-pdf-wrap input,.ss-pdf-wrap select,.ss-pdf-wrap textarea,.ss-pdf-wrap label,.ss-pdf-wrap details,.ss-pdf-wrap .msg,.ss-pdf-wrap .ratebar{display:none!important}
+   .ss-pdf-wrap .chart svg,.ss-pdf-wrap img{max-width:100%!important}
+ `;
+ wrap.classList.add('ss-pdf-wrap');document.head.appendChild(style);document.body.appendChild(wrap);
+ try{
+  if(window.html2pdf){
+   await html2pdf().set({margin:[7,7,9,7],filename:'Sneha_Sinchana_'+TAB+'_'+todayStr()+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollY:0,windowWidth:794},pagebreak:{mode:['css','legacy'],avoid:['tr','img','thead']},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(wrap).save();
+  }else{
+   const oldTitle=document.title;document.title='Sneha_Sinchana_'+TAB+'_'+todayStr();
+   const stage=document.createElement('section');stage.id='printStage';stage.appendChild(wrap.cloneNode(true));document.body.appendChild(stage);document.body.classList.add('print-report');
+   const cleanup=()=>{stage.remove();document.body.classList.remove('print-report');document.title=oldTitle;window.removeEventListener('afterprint',cleanup)};
+   window.addEventListener('afterprint',cleanup,{once:true});window.print();
+  }
+ }catch(e){console.error(e);alert('PDF ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: '+(e.message||e));}
+ finally{wrap.remove();style.remove()}
+}
+async function shareCurrentPdf(){
+ const txt=gName()+' '+TAB+' report · '+new Date().toLocaleDateString('en-IN');
+ const view=document.querySelector('.view:not(.hidden)');
+ if(window.html2pdf&&view){
+  const clone=view.cloneNode(true);clone.classList.remove('hidden');
+  const srcFields=[...view.querySelectorAll('input,select,textarea')],dstFields=[...clone.querySelectorAll('input,select,textarea')];
+  dstFields.forEach((el,i)=>{const src=srcFields[i];if(!src)return;const value=src.type==='checkbox'?src.checked:src.value;
+   if(el.tagName==='SELECT'){[...el.options].forEach(o=>o.selected=o.value===value)}
+   else if(el.tagName==='TEXTAREA')el.textContent=value;
+   else if(el.type==='checkbox')el.checked=value;
+   else el.setAttribute('value',value??'');
+   if(el.closest('td'))el.replaceWith(document.createTextNode(String(value??'')));
+  });
+  clone.querySelectorAll('button,.noprint,.admin,.ratebar,.msg,details').forEach(e=>e.remove());
+  clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:0;top:0;width:1000px;max-width:100%;z-index:-1;background:#fff;padding:24px;color:#17263c;opacity:1;pointer-events:none';
+  wrap.innerHTML='<h1>'+esc(gName())+'</h1><p>'+esc(txt)+'</p>';
+  wrap.appendChild(clone);document.body.appendChild(wrap);
+  try{
+   const blob=await html2pdf().set({margin:[10,10,12,10],filename:'group_report.pdf',image:{type:'jpeg',quality:.96},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:794},
+    pagebreak:{mode:['css','legacy'],avoid:['tr','img','thead']},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(wrap).outputPdf('blob');
+   if(!blob||blob.size<1000)throw new Error('PDF content is empty');
+   const file=new File([blob],'group_report.pdf',{type:'application/pdf'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Group report',text:txt})}
+   else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='group_report.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);alert('PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು.')}
+  }catch(e){console.error(e);alert('PDF ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು PDF Export / Print ಬಳಸಿ.')}
+  finally{wrap.remove()}
+  return
+ }
+ alert('PDF ಲೈಬ್ರರಿ ಲಭ್ಯವಿಲ್ಲ. Export PDF / Print ಬಳಸಿ.')
+}
+function dl(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const csv=rows=>{if(EXPNOTE)rows=rows.concat([[],['Note',EXPNOTE]]);return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')};
+function csvMembers(){dl('members.csv',csv([['#','Name (Kannada)','Name (English)','Mobile','Address','Total paid','Status']].concat(DB.members.map((m,i)=>[m.sl||i+1,m.nameKn||m.name,m.nameEn||'',m.mobile,m.address,sum(DB.entries.filter(e=>e.memberId===m.id)),m.status]))),'text/csv')}
+function csvPayments(){dl('payments.csv',csv([['Member','Month','Year','Amount','Date','Mode','Note']].concat(filteredPayments().map(e=>[memName(e.memberId),e.month,e.year,e.amount,e.date,e.mode,e.note]))),'text/csv')}
+function csvMonthly(){const y=Number($('moYear').value);dl('monthly_'+y+'.csv',csv([['Name (Kannada)','Name (English)'].concat(I18.en.short,['Total'])].concat(matrix(y).map(r=>[r.m.nameKn||r.m.name,r.m.nameEn||''].concat(r.a,[r.tot])))),'text/csv')}
+function csvYearly(){const ys=[...new Set(DB.entries.map(e=>e.year))].sort();dl('yearly.csv',csv([['Name (Kannada)','Name (English)'].concat(ys,['Total'])].concat(DB.members.map(m=>[m.nameKn||m.name,m.nameEn||''].concat(ys.map(y=>sum(DB.entries.filter(e=>e.memberId===m.id&&e.year===y))),[sum(DB.entries.filter(e=>e.memberId===m.id))])))),'text/csv')}
+async function ownerWipeAll(){
+ if(!isOwner())return;
+ const phrase=prompt('ಎಲ್ಲಾ ದಾಖಲೆಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲು NEW GROUP ಎಂದು ಟೈಪ್ ಮಾಡಿ:');
+ if(phrase!=='NEW GROUP')return;
+ if(!confirm('ಕೊನೆಯ ದೃಢೀಕರಣ: ಈ ಗುಂಪಿನ ಎಲ್ಲಾ ಸದಸ್ಯರು, ಪಾವತಿಗಳು, ಸಾಲಗಳು, Ledger ಮತ್ತು ವರದಿಗಳು ಅಳಿಯುತ್ತವೆ. Owner login ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಮುಂದುವರಿಸಬೇಕೆ?'))return;
+ const owner=DB.users.find(u=>u.owner&&u.mobile===ME.mobile);
+ if(!owner){alert('Owner account ಪತ್ತೆಯಾಗಲಿಲ್ಲ.');return}
+ DB={users:[{...owner,role:'ADMIN',owner:true,status:'ACTIVE',memberId:''}],members:[],entries:[],
+  settings:{monthly:1000,rate:1.5,emiCount:10,emiRate:10,monthlyHistory:[{from:'2000-01',amount:1000}]},
+  audit:[],expenses:[],loanTx:[],rates:{},exits:[],edits:[],recovery:{},ledger:[],summary:{},ifLoans:[],posts:[],meetings:[],committees:[],rules:'',
+  groupNameKn:'ಸ್ನೇಹ ಸಿಂಚನ',groupNameEn:'Sneha Sinchana'};
+ save();renderAll();const r=await pushNow();
+ if(r.ok)say('bMsg','ಎಲ್ಲಾ ಗುಂಪಿನ ದಾಖಲೆಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ. Owner account ಉಳಿಸಲಾಗಿದೆ.','ok');else say('bMsg',errText(r),'err')}
+async function exportJson(){
+ const r=await api('export',{});if(!r.ok){alert(errText(r));return}
+ dl('Sneha_Sinchana_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(r.data),'application/json');
+ say('bMsg',t('saved')+(r.full?' (ಲಾಗಿನ್ ಮಾಹಿತಿ ಸೇರಿದೆ — ಈ ಫೈಲ್ ಅನ್ನು ಗೌಪ್ಯವಾಗಿಡಿ)':''),'ok')}
+function importJson(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=async()=>{try{const d0=JSON.parse(rd.result),d=(d0&&d0.data&&d0.data.members)?d0.data:d0;if(!d.members||!d.entries)throw 0;if(!confirm(t('confirmRestore'))){inp.value='';return}
+  say('bMsg',t('checking'),'');const r=await api('restoreData',{data:d,deviceId:rtDeviceId()});
+  if(r.ok){applyServer(r,true);say('bMsg',t('restored'),'ok');setTimeout(hardLogout,1500)}else say('bMsg',errText(r),'err')}catch(e){say('bMsg',t('badFile'),'err')}inp.value=''};rd.readAsText(f)}
+
+
+/* ---------- monthly ledger ---------- */
+let LEDIT=null,LGINIT=false;
+const slOf=id=>{const m=DB.members.find(x=>x.id===id);return m&&m.sl?m.sl:999};
+const n0=v=>Number(v)||0;
+const fm=v=>money(v).slice(1);
+function syncLedger(r){
+ r.total=Math.round((n0(r.installment)+n0(r.principal)+n0(r.interest)+n0(r.tour))*100)/100;
+ const eid='LE-'+r.id;DB.entries=DB.entries.filter(e=>e.id!==eid);
+ if(r.total>0)DB.entries.push({id:eid,memberId:r.memberId,month:r.month,year:r.year,amount:r.total,date:'',mode:'',note:'Ledger',src:'ledger'});
+}
+function fillLedgerSel(){
+ const mo=$('lgMonth'),yr=$('lgYear');
+ if(!mo.options.length){mo.innerHTML=t('months').map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');mo.value=String(new Date().getMonth()+1)}
+ else [...mo.options].forEach((o,i)=>o.textContent=t('months')[i]);
+ const ys=[...new Set(DB.ledger.map(r=>r.year).concat(years()))].sort((a,b)=>b-a),cur=yr.value;
+ yr.innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+ if(cur&&ys.map(String).includes(cur))yr.value=cur;
+ if(!LGINIT){const last=DB.ledger.slice().sort((a,b)=>b.year-a.year||b.month-a.month)[0];if(last){yr.value=String(last.year);mo.value=String(last.month);LGINIT=true}}
+}
+function ledRows(mo,yr){return DB.ledger.filter(r=>r.month===mo&&r.year===yr).sort((a,b)=>slOf(a.memberId)-slOf(b.memberId))}
+let LMODE='entry';
+function setMode(m){if(m==='view'&&LMODE==='entry'&&canEdit()&&ledSaveAll(true)===false)return;LMODE=m;renderAll()}
+const latest=()=>DB.ledger.slice().sort((a,b)=>b.year-a.year||b.month-a.month)[0];
+function canEdit(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);return isAdmin()&&LMODE==='entry'&&monthAllowed(mo,yr)&&hasLedger(yr,mo)&&!laterSheet(mo,yr)}
+function chain(){DB.ledger.slice().sort((a,b)=>a.year*12+a.month-b.year*12-b.month).forEach(r=>{if(!r.auto)return;const k=r.year*12+r.month;
+ const p=DB.ledger.filter(x=>x.memberId===r.memberId&&x.year*12+x.month<k).sort((a,b)=>b.year*12+b.month-a.year*12-a.month)[0];
+ r.chit=r2(n0(p&&p.chit)+n0(r.installment))})}
+function delMonth(){const L=latest();if(!L||!isAdmin())return;const m=L.month,y=L.year;
+ if(m===11&&y===2026||!DB.ledger.some(r=>r.year*12+r.month<y*12+m)){alert(t('noDel'));return}
+ if(DB.exits.some(x=>x.month===m&&x.year===y)){alert(t('noDel'));return}
+ if(!confirm(t('delMonthQ')+' '+t('months')[m-1]+' '+y))return;
+ const ids=ledRows(m,y).map(r=>'LE-'+r.id);DB.entries=DB.entries.filter(e=>!ids.includes(e.id));DB.ledger=DB.ledger.filter(r=>!(r.month===m&&r.year===y));
+ DB.loanTx=DB.loanTx.filter(x=>!(x.month===m&&x.year===y));delete DB.rates[rateKey(y,m)];LGINIT=false;save();renderAll()}
+function renderLedger(){
+ fillRates();chain();
+ fillLedgerSel();
+ const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rows=ledRows(mo,yr),adm=canEdit();
+ document.querySelectorAll('#v-ledger .loanbox,#v-ledger .ent,#v-ledger [onclick="ledSaveAll()"]').forEach(e=>e.classList.toggle('hidden',!adm));
+ $('mdEntry').className=LMODE==='entry'?'':'alt';$('mdView').className=LMODE==='view'?'':'alt';
+ $('lgOld').classList.toggle('hidden',!(isAdmin()&&LMODE==='entry'&&rows.length&&laterSheet(mo,yr)));
+ if(!adm)ledCancel();
+ $('lgTitle').textContent=t('months')[mo-1]+' '+yr;
+ $('lgHead').innerHTML=`<tr><th>${t('slNo')}</th><th>${t('name')}</th><th class="n">${t('chitTotal')}</th><th class="n">${t('instMonthly')}</th><th class="n">${t('remLoan')}</th><th class="n">${t('loanInt')}</th><th class="n">${t('totalCol')}</th></tr>`;
+ const S={chit:0,inst:0,prin:0,int:0,tot:0,bal:0};
+ const inp=(r,k,v)=>`<input type="number" min="0" step="0.01" inputmode="decimal" aria-label="${k}" data-c="${k}" data-r="${r.id}" value="${v}" oninput="this.dataset.touched=1;ledCalc()">`;
+ const rb=$('lgRate');if(document.activeElement!==rb){rb.value=rateOf(yr,mo);delete rb.dataset.touched}rb.disabled=!adm;const kb=$('lgKantu');if(document.activeElement!==kb){kb.value=rows.length?monthlyFor(yr,mo):'';delete kb.dataset.touched}kb.disabled=!adm;
+ let h=rows.map(r=>{const m=DB.members.find(x=>x.id===r.memberId),other=LANG==='kn'?(m&&m.nameEn):(m&&m.nameKn);
+  S.chit+=n0(r.chit);S.inst+=n0(r.installment);S.prin+=n0(r.principal);S.int+=n0(r.interest);S.tot+=n0(r.total);S.bal+=n0(r.balance)+n0(r.extra);
+  const mm=r.printedTotal!==undefined&&r.printedTotal!==r.total;
+  const tag=r.emi?`<small class="k">${adm?`<a onclick="ledEdit('${r.id}')">`:'<span>'}EMI ${r.emi.paid}/${r.emi.count} · ${fm(r.emi.emi)}${adm?'</a>':'</span>'}</small>`:'';
+  const bal=(adm?inp(r,'bal',r.balance||''):(r.balance?fm(r.balance):''))+(r.extra?`<small class="k">+${fm(r.extra)}</small>`:'');
+  return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${bal}</td><td class="n"><span id="li_${r.id}">${r.interest?fm(r.interest):''}</span>${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b><small class="k">${r.principal?t('prinTag')+' '+fm(r.principal):''}</small></td></tr>`}).join('');
+ if(rows.length)h+=`<tr class="tot"><td></td><td>${t('totalCol')}</td><td class="n">${fm(S.chit)}</td><td class="n" id="ls_inst">${fm(S.inst)}</td><td class="n" id="ls_bal">${fm(S.bal)}</td><td class="n" id="ls_int">${fm(S.int)}</td><td class="n"><span id="ls_tot">${fm(S.tot)}</span>${S.prin?`<small class="k">${t('prinTag')} ${fm(S.prin)}</small>`:''}</td></tr>`;
+ $('lgRows').innerHTML=h||`<tr><td colspan="7">${t('noData')}</td></tr>`;
+ renderTx(mo,yr,rows);renderFix();
+ // verification
+ const key=yr+'-'+String(mo).padStart(2,'0'),sm=DB.summary[key]||{},P=sm.printed,V=[],ck=(a,b)=>Math.abs(a-b)<0.005?'<span class="ok">✔</span>':'<span class="bad">✘</span>';
+ const add=(lab,p,c)=>V.push(`<tr><td>${lab}</td><td class="n">${p===null?'—':fm(p)}</td><td class="n">${fm(c)}</td><td>${p===null?'':ck(p,c)}</td></tr>`);
+ if(rows.length){const C=cashFor(yr,mo);
+  if(P){add(t('chitTotal'),P.chit,S.chit);add(t('instMonthly'),P.installment,S.inst);add(t('loanPrin'),P.principal,S.prin);add(t('loanInt'),P.interest,S.int);add(t('totalCol'),P.total,S.tot);add(t('remLoan'),P.balance,S.bal)}
+  add(t('sCollected'),sm.collected!==undefined?sm.collected:null,S.tot);
+  add(t('sCashPrev'),null,C.prev);
+  if(C.repaid)add(t('sIfRepaid'),null,C.repaid);
+  add(t('sAvail'),sm.available!==undefined?sm.available:null,C.avail);
+  add(t('sLoans'),P&&P.loans!==undefined?P.loans:null,C.given);
+  add(t('sOther'),null,C.other);
+  add(t('sCashLeft'),sm.cashRemaining!==undefined?sm.cashRemaining:null,C.left);
+  $('cashOver').value=(sm.cashInHand!==undefined&&sm.cashInHand!==null)?sm.cashInHand:''}
+ rows.filter(r=>r.printedTotal!==undefined&&r.printedTotal!==r.total).forEach(r=>{const m=DB.members.find(x=>x.id===r.memberId);V.push(`<tr><td>${t('rowDiff')} ${m.sl}: ${esc(dispName(m))} — ${t('totalCol')}</td><td class="n">${fm(r.printedTotal)}</td><td class="n">${fm(r.total)}</td><td><span class="bad">✘</span></td></tr>`)});
+ rows.filter(r=>r.emi&&r.emi.paid>0&&!r.closed).forEach(r=>{const e=n0(r.emi.emi),got=ePr(r)+eInt(r);if(Math.abs(e-got)>0.005)V.push(`<tr><td>${t('emiCheck')}: ${esc(memName(r.memberId))} (${t('emiAmt')})</td><td class="n">${fm(got)}</td><td class="n">${fm(e)}</td><td><span class="bad">✘</span></td></tr>`)});
+ $('lgVer').innerHTML=V.join('')||`<tr><td colspan="4">${t('noData')}</td></tr>`;
+ const given=DB.ifLoans.filter(l=>l.year===yr&&l.month===mo);
+ $('lgLoans').innerHTML=given.map(l=>`${t('loanGivenTo')}<b>${esc(ifName(l))}</b> — ${money(l.amount)} (${esc(ifReason(l))})`).join('<br>');
+ const notes=sm.notes||[];
+ $('lgNotes').innerHTML=notes.length?`<b>${t('notesT')}</b><br>`+notes.map(x=>'• '+esc(x[LANG])).join('<br>'):'';
+ $('lgNotes').classList.add('hidden');
+}
+function hasLedger(y,m){return DB.ledger.some(r=>r.year===y&&r.month===m)}
+function cashFor(y,m,depth){depth=depth||0;
+ const key=y+'-'+String(m).padStart(2,'0'),sm=DB.summary[key]||{},coll=ledRows(m,y).reduce((a,r)=>a+n0(r.total),0);
+ let prev=0;
+ if(sm.cashInHand!==undefined&&sm.cashInHand!==null)prev=sm.cashInHand;
+ else{const pm=m===1?12:m-1,py=m===1?y-1:y;if(depth<80&&hasLedger(py,pm))prev=cashFor(py,pm,depth+1).left}
+ const repaid=DB.ifLoans.reduce((a,l)=>a+(l.repayments||[]).filter(r=>r.year===y&&r.month===m).reduce((x,r)=>x+r.amount,0),0);
+ const given=DB.ifLoans.filter(l=>l.year===y&&l.month===m).reduce((a,l)=>a+l.amount,0)+DB.loanTx.filter(x=>x.year===y&&x.month===m&&x.kind!=='PAY').reduce((a,x)=>a+x.amount,0)+DB.exits.filter(x=>x.year===y&&x.month===m).reduce((a,x)=>a+x.out,0),other=expSum(y,m),avail=coll+prev+repaid;
+ return {prev,coll,repaid,avail,given,other,left:Math.round((avail-given-other)*100)/100}}
+function saveCash(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),key=yr+'-'+String(mo).padStart(2,'0');
+ const sm=DB.summary[key]||(DB.summary[key]={notes:[]}),ov=$('cashOver').value.trim();
+ if(ov==='')delete sm.cashInHand;else sm.cashInHand=Number(ov);save();renderAll()}
+/* ---------- interest-free (medical) loans ---------- */
+const ifPaid=l=>(l.repayments||[]).reduce((a,r)=>a+r.amount,0);
+function ifName(l){if(l.memberId)return memName(l.memberId);return l.other||'?'}
+function ifName2(l){const m=l.memberId&&DB.members.find(x=>x.id===l.memberId);return m?(LANG==='kn'?m.nameEn:m.nameKn)||'':''}
+function ifReason(l){return (LANG==='kn'?(l.reasonKn||l.reason):(l.reasonEn||l.reason))||''}
+function ifOtherChg(){$('ifOtherBox').classList.toggle('hidden',$('ifBorrower').value!=='')}
+function renderIf(){
+ const now=new Date(),bv=$('ifBorrower').value;
+ $('ifBorrower').innerHTML=DB.members.map(m=>`<option value="${m.id}">${esc(dispName(m))}</option>`).join('')+`<option value="">${t('ifOtherOpt')}</option>`;
+ if([...$('ifBorrower').options].some(o=>o.value===bv))$('ifBorrower').value=bv;
+ const mhtml=t('months').map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+ [['ifMonth','ifYear'],['rpMonth','rpYear']].forEach(([mi,yi])=>{const mv=$(mi).value;$(mi).innerHTML=mhtml;$(mi).value=mv||String(now.getMonth()+1);if(!$(yi).value)$(yi).value=now.getFullYear()});
+ if(!$('ifReason').value||$('ifReason').dataset.auto==='1'){$('ifReason').value=t('ifReasonDef');$('ifReason').dataset.auto='1'}
+ ifOtherChg();
+ const open=DB.ifLoans.filter(l=>l.amount-ifPaid(l)>0.005),rv=$('rpLoan').value;
+ $('rpLoan').innerHTML=open.map(l=>`<option value="${l.id}">${esc(ifName(l))} — ${t('months')[l.month-1]} ${l.year} — ${fm(l.amount-ifPaid(l))}</option>`).join('')||`<option value="">${t('ifNoOpen')}</option>`;
+ if(open.some(l=>l.id===rv))$('rpLoan').value=rv;
+ const L=DB.ifLoans.slice().sort((a,b)=>b.year-a.year||b.month-a.month);
+ $('ifRows').innerHTML=L.map((l,i)=>{const pd=ifPaid(l),o2=ifName2(l);
+  return `<tr><td>${i+1}</td><td>${esc(ifName(l))}${o2?`<small class="k">${esc(o2)}</small>`:''}</td><td>${t('months')[l.month-1]} ${l.year}</td><td class="n">${fm(l.amount)}</td><td class="n">${pd?fm(pd):''}${(l.repayments||[]).map(r=>`<small class="k">${t('months')[r.month-1]} ${r.year}: ${fm(r.amount)}</small>`).join('')}</td><td class="n"><b>${fm(l.amount-pd)}</b></td><td>${esc(ifReason(l))}</td><td class="admin noprint ${isAdmin()?'':'hidden'}"><button class="warn sm" onclick="delIf('${l.id}')">${t('del')}</button></td></tr>`}).join('')||`<tr><td colspan="8">${t('noData')}</td></tr>`;
+ const tg=DB.ifLoans.reduce((a,l)=>a+l.amount,0),tr=DB.ifLoans.reduce((a,l)=>a+ifPaid(l),0);
+ $('ifTotals').textContent=`${t('ifTG')}: ${money(tg)}   ·   ${t('ifTR')}: ${money(tr)}   ·   ${t('ifTB')}: ${money(tg-tr)}`}
+function addIf(){
+ const mem=$('ifBorrower').value,other=$('ifOther').value.trim(),amt=Number($('ifAmt').value),mo=Number($('ifMonth').value),yr=Number($('ifYear').value);
+ if((!mem&&!other)||!(amt>0)||!isFinite(amt)||!(yr>=2000&&yr<=2100)){say('ifMsg',t('ifNeed'),'err');return}if(!monthAllowed(mo,yr)){say('ifMsg',monthError,'err');return}
+ const mx=n0(DB.settings.ifMax);if(mx>0&&amt>mx&&!confirm(t('ifWarn').replace('{m}',money(mx))))return;
+ let rs=$('ifReason').value.trim()||I18.en.ifReasonDef,kn=rs,en=rs;
+ if(rs===I18.kn.ifReasonDef||rs===I18.en.ifReasonDef){kn=I18.kn.ifReasonDef;en=I18.en.ifReasonDef}
+ DB.ifLoans.push({id:'IF'+rid(),memberId:mem,other:mem?'':other,month:mo,year:yr,amount:amt,reasonKn:kn,reasonEn:en,repayments:[]});
+ save();$('ifAmt').value='';$('ifOther').value='';say('ifMsg',t('saved'),'ok');renderAll()}
+function delIf(id){if(!confirm(t('ifDel')))return;if(!deleteRecord('ifLoans',id))return;save();renderAll()}
+function addRepay(){const l=DB.ifLoans.find(x=>x.id===$('rpLoan').value),amt=Number($('rpAmt').value),mo=Number($('rpMonth').value),yr=Number($('rpYear').value);
+ if(!l||!(amt>0)||!isFinite(amt)||!(yr>=2000&&yr<=2100)){say('rpMsg',t('badPay'),'err');return}if(!monthAllowed(mo,yr)){say('rpMsg',monthError,'err');return}
+ if(amt>l.amount-ifPaid(l)+0.005){say('rpMsg',t('ifOver'),'err');return}
+ (l.repayments=l.repayments||[]).push({id:'R'+rid(),month:mo,year:yr,amount:amt});save();$('rpAmt').value='';say('rpMsg',t('saved'),'ok');renderAll()}
+function csvIf(){dl('interest_free_loans.csv',csv([['Borrower (Kannada)','Borrower (English)','Given month','Given year','Amount','Repaid','Balance','Reason (Kannada)','Reason (English)']].concat(DB.ifLoans.map(l=>{const m=l.memberId&&DB.members.find(x=>x.id===l.memberId);return [m?(m.nameKn||m.name):l.other,m?(m.nameEn||''):l.other,l.month,l.year,l.amount,ifPaid(l),l.amount-ifPaid(l),l.reasonKn||l.reason||'',l.reasonEn||l.reason||'']}))),'text/csv')}
+const emiAmt=e=>e?n0(e.emi):0;
+const r2=x=>Math.round(x*100)/100;
+const emiPrin=(e,k)=>r2(r2(e.loan*k/e.count)-r2(e.loan*(k-1)/e.count));
+const emiOut=e=>e?r2(e.loan-r2(e.loan*e.paid/e.count)):0;
+const emiOn=r=>!!(r.emi&&r.emi.paid<r.emi.count);
+const eInt=r=>r.eint!==undefined?n0(r.eint):r.emi&&r.emi.paid>0?n0(r.eint!==undefined?r.eint:r.interest):0;
+const ePr=r=>r.eprin!==undefined?n0(r.eprin):r.emi&&r.emi.paid>0?n0(r.eprin!==undefined?r.eprin:r.principal):0;
+const regBal=(r,bal)=>Math.max(0,r2(bal-(r.emi&&r.emi.paid>0?emiOut(r.emi):0)));
+const rateKey=(y,m)=>y+'-'+m;
+const rateOf=(y,m)=>{const v=(DB.rates||{})[rateKey(y,m)];if(v!==undefined)return v;const r=DB.ledger.find(x=>x.year===y&&x.month===m&&!x.emi&&x.interest>0);return r&&r.rate!==undefined?r.rate:n0(DB.settings.rate)};
+const emiTag=r=>(r.loanType==='EMI'&&r.emi)?`<small class="k">EMI ${r.emi.paid}/${r.emi.count} · ${fm(r.emi.emi)}</small>`:'';
+function monthlyFor(y,m){const k=y+'-'+String(m).padStart(2,'0');let a=DB.settings.monthly;(DB.settings.monthlyHistory||[]).slice().sort((x,z)=>x.from<z.from?-1:1).forEach(h=>{if(h.from<=k)a=h.amount});return a}
+function emiForm(){return {loan:n0($('lELoan').value),emi:n0($('lEEmi').value),count:n0($('lECount').value)||1,paid:n0($('lEPaid').value)}}
+function emiTxt(){if($('lType').value!=='EMI'){$('emiAmtTxt').textContent='';return}const e=emiForm(),tot=r2(e.emi*e.count),it=r2(tot-e.loan);
+ $('emiAmtTxt').textContent=`${t('emiAmt')}: ${money(e.emi)} × ${e.count} = ${money(tot)} · ${t('emiInterest')}: ${money(it)}${e.loan>0?' ('+(Math.round(it/e.loan*10000)/100)+'%)':''}`}
+function ledTypeChg(){$('emiBox').classList.toggle('hidden',$('lType').value!=='EMI');emiTxt()}
+function emiSuggest(){const loan=n0($('lELoan').value),n=n0($('lECount').value)||1;$('lEEmi').value=r2(loan*(1+n0(DB.settings.emiRate)/100)/n);emiTxt()}
+function ledAuto(){
+ if($('lType').value==='EMI'){const e=emiForm(),k=Math.min(Math.max(e.paid,1),e.count),p=emiPrin(e,k);
+  $('lPrin').value=p;$('lInt').value=r2(e.emi-p);$('lBal').value=Math.max(0,r2(e.loan-r2(e.loan*e.paid/e.count)));emiTxt()}
+ else{$('lInt').value=Math.round((n0($('lBal').value)+n0($('lPrin').value))*n0(DB.settings.rate))/100}}
+function ledVals(){const map={},kt=$('lgKantu'),rate=n0($('lgRate').value),rc=!!$('lgRate').dataset.touched;
+ document.querySelectorAll('#lgRows input[data-r]').forEach(i=>{const o=map[i.dataset.r]=map[i.dataset.r]||{};o[i.dataset.c]=i.value===''?0:Number(i.value);if(i.dataset.touched&&i.dataset.c==='bal')o.recalc=true});
+ for(const id in map){const r=DB.ledger.find(x=>x.id===id),v=map[id];v.rate=rate;v.inst=kt.dataset.touched?n0(kt.value):n0(r.installment);
+  v.int=(v.recalc||rc)?r2(eInt(r)+(regBal(r,v.bal)+Math.max(0,r2(n0(r.principal)-ePr(r)-n0(r.eclose))))*rate/100):n0(r.interest);v.tot=r2(v.inst+n0(r.principal)+v.int+n0(r.tour))}
+ return map}
+function ledCalc(){const map=ledVals(),S={inst:0,int:0,tot:0,bal:0};
+ for(const id in map){const v=map[id],r=DB.ledger.find(x=>x.id===id);$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';
+  S.inst+=v.inst;S.int+=v.int;S.tot+=v.tot;S.bal+=v.bal+n0(r.extra)}
+ for(const k in S)$('ls_'+k).textContent=fm(r2(S[k]))}
+function ledSaveAll(silent){const map=ledVals(),mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rate=Number($('lgRate').value);
+ if(!canEdit())return true;
+ if($('lgKantu').dataset.touched){const a=Number($('lgKantu').value);if(!(a>0)){say('lgSaveMsg',t('badPay'),'err');return false}
+  const from=yr+'-'+String(mo).padStart(2,'0');DB.settings.monthlyHistory=DB.settings.monthlyHistory.filter(h=>h.from!==from).concat([{from,amount:a}])}
+ if(!(rate>=0)){say('lgSaveMsg',t('badPay'),'err');return false}
+ for(const id in map){const v=map[id];if([v.inst,v.bal].some(x=>!isFinite(x)||x<0)){say('lgSaveMsg',t('badPay'),'err');return false}}
+ let ch=0;for(const id in map){const r=DB.ledger.find(x=>x.id===id);if(!r)continue;const v=map[id];
+  if(r.emi){r.eint=eInt(r);r.eprin=ePr(r)}
+  if(n0(r.installment)!==v.inst||n0(r.balance)!==v.bal||n0(r.interest)!==v.int){r.installment=v.inst;r.balance=v.bal;r.interest=v.int;delete r.printedTotal;r.edited=true;ch++}
+  r.rate=rate;syncLedger(r)}
+ delete $('lgKantu').dataset.touched;chain();
+ if($('lgRate').dataset.touched){DB.rates[rateKey(yr,mo)]=rate;if(!laterSheet(mo,yr))DB.settings.rate=rate;delete $('lgRate').dataset.touched}
+ save();if(silent!==true){renderAll();say('lgSaveMsg',t('ledSaved')+' ('+ch+')','ok')}return true}
+/* ---------- new loans / repayments ---------- */
+const laterSheet=(m,y)=>DB.ledger.some(r=>r.year*12+r.month>y*12+m);
+function txRow(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);return ledRows(mo,yr).find(r=>r.memberId===$('txMember').value)}
+function exitCalc(id){const L=latest();if(!L)return null;
+ const rows=ledRows(L.month,L.year),act=rows.filter(r=>DB.members.some(m=>m.id===r.memberId&&m.status==='ACTIVE')),r=act.find(x=>x.memberId===id);
+ const cash=cashFor(L.year,L.month).left,loans=r2(rows.reduce((a,x)=>a+n0(x.balance)+n0(x.extra),0)),ifl=r2(DB.ifLoans.reduce((a,l)=>a+l.amount-ifPaid(l),0));
+ const fund=r2(cash+loans+ifl),count=act.length,share=count?r2(fund/count):0;
+ const total=r?r2(n0(r.balance)+n0(r.extra)):0,emi=r&&r.emi&&emiOn(r)?Math.min(total,emiOut(r.emi)):0,reg=r2(total-emi);
+ const mine=r2(DB.ifLoans.filter(l=>l.memberId===id).reduce((a,l)=>a+l.amount-ifPaid(l),0));
+ return {L,r,act,cash,loans,ifl,fund,count,share,reg,emi,mine,net:r2(share-reg-emi-mine)}}
+function renderExit(){const c0=exitCalc('');if(!c0)return;const sel=$('exMember'),cur=sel.value;
+ sel.innerHTML=c0.act.map(r=>`<option value="${r.memberId}">${slOf(r.memberId)<999?slOf(r.memberId)+'. ':''}${esc(memName(r.memberId))}</option>`).join('');
+ if(c0.act.some(r=>r.memberId===cur))sel.value=cur;const c=exitCalc(sel.value);
+ const row=(k,v,b)=>`<tr${b?' class="tot"':''}><td>${t(k)}</td><td class="n">${v}</td></tr>`;
+ $('exRows').innerHTML=row('sCashNow',money(c.cash))+row('sLoanOut',money(c.loans))+row('exIfAll',money(c.ifl))+row('exFund',money(c.fund),1)+row('exCount',c.count)+row('exShare',money(c.share),1)+row('exReg','− '+money(c.reg))+row('exEmi','− '+money(c.emi))+row('exIf','− '+money(c.mine))+row(c.net>=0?'exGive':'exTake',money(Math.abs(c.net)),1);
+ $('exHist').innerHTML=DB.exits.map(x=>`<p>${esc(memName(x.memberId))} — ${t('months')[x.month-1]} ${x.year}: ${money(x.net)}</p>`).join('')}
+function doExit(){if(!isAdmin())return;const id=$('exMember').value,c=exitCalc(id),m=DB.members.find(x=>x.id===id);if(!c||!c.r||!m)return;
+ if(c.net>c.cash){alert(t('exNoCash'));return}
+ if(!confirm(memName(id)+': '+t(c.net>=0?'exGive':'exTake')+' '+money(Math.abs(c.net))+'. '+t('exQ')))return;
+ const {L,r}=c;DB.exits.push({memberId:id,month:L.month,year:L.year,share:c.share,net:c.net,out:r2(c.share-c.reg-c.emi)});
+ DB.ifLoans.filter(l=>l.memberId===id&&l.amount-ifPaid(l)>0).forEach(l=>(l.repayments=l.repayments||[]).push({id:'R'+rid(),month:L.month,year:L.year,amount:r2(l.amount-ifPaid(l))}));
+ r.balance=0;r.extra=0;delete r.emi;delete r.eint;delete r.eprin;delete r.eclose;r.loanType='REG';m.status='INACTIVE';
+ DB.users.forEach(u=>{if(u.memberId===id&&!u.owner)u.status='INACTIVE'});save();renderAll()}
+const age=(m,y)=>{const d=new Date();return d.getFullYear()*12+d.getMonth()+1-(y*12+m)};
+const curM=()=>[Number($('lgMonth').value),Number($('lgYear').value)];
+function renderFix(){const [mo,yr]=curM(),rows=ledRows(mo,yr),a=age(mo,yr),ok=isAdmin()&&LMODE==='entry'&&rows.length;
+ $('fixBox').classList.toggle('hidden',!ok);
+ const E=DB.edits.filter(e=>e.month===mo&&e.year===yr);$('editBar').classList.toggle('hidden',!E.length);$('editTxt').textContent=t('editCount').replace('{n}',E.length);
+ if(!ok)return;const sel=$('fxM'),cur=sel.value;sel.innerHTML=rows.map(r=>`<option value="${r.memberId}">${slOf(r.memberId)<999?slOf(r.memberId)+'. ':''}${esc(memName(r.memberId))}</option>`).join('');
+ if(rows.some(r=>r.memberId===cur))sel.value=cur;$('fixNote').textContent=t(a>=2?'fixPublic':'fixSilent');fixCur()}
+function fixCur(){const [mo,yr]=curM(),r=ledRows(mo,yr).find(x=>x.memberId===$('fxM').value);if(r)$('fxCur').textContent=t('fixOld')+': '+money(r[$('fxF').value])}
+function fixSave(){if(!isAdmin())return;const [mo,yr]=curM(),a=age(mo,yr),f=$('fxF').value,raw=$('fxV').value.trim(),v=Number(raw),why=$('fxR').value.trim(),err=m=>say('fxMsg',t(m),'err');
+ if(canEdit()&&ledSaveAll(true)===false)return;
+ const r=ledRows(mo,yr).find(x=>x.memberId===$('fxM').value);
+ if(!r||raw===''||!(v>=0)||!isFinite(v))return err('badPay');
+ if(a>=2&&!why)return err('fixNeedWhy');
+ const old=n0(r[f]),d=r2(v-old);if(!d)return err('fixSame');
+ const loanF=f==='principal'||f==='balance'||f==='extra',k=yr*12+mo;
+ const later=DB.ledger.filter(x=>x.memberId===r.memberId&&x.year*12+x.month>k).sort((p,q)=>p.year*12+p.month-q.year*12-q.month);
+ if(loanF&&[r,...later].some(x=>x.emi))return err('fixEmi');
+ if(loanF&&DB.exits.some(x=>x.memberId===r.memberId))return err('fixEmi');
+ const bd=f==='principal'?-d:d;
+ if(loanF){if(f==='principal'&&r2(n0(r.balance)-d)<0)return err('fixNeg');if(later.some(x=>r2(n0(x.balance)+bd)<0))return err('fixNeg')}
+ const calc=x=>r2(eInt(x)+(regBal(x,n0(x.balance))+Math.max(0,r2(n0(x.principal)-ePr(x)-n0(x.eclose))))*n0(x.rate)/100);
+ if(f==='installment'){const nx=later[0];if(nx){const key=nx.year+'-'+String(nx.month).padStart(2,'0'),keep=n0(nx.installment);if(!DB.settings.monthlyHistory.some(h=>h.from===key))DB.settings.monthlyHistory.push({from:key,amount:keep})}}
+ r[f]=v;if(f==='installment'&&!r.auto)r.chit=r2(n0(r.chit)+d);
+ if(f==='principal')r.balance=r2(n0(r.balance)-d);
+ if(f==='balance')r.interest=calc(r);
+ if(f==='extra')DB.loanTx.push({id:'T'+rid(),rowId:r.id,memberId:r.memberId,month:mo,year:yr,kind:'REG',amount:d,fix:true});
+ delete r.printedTotal;r.edited=true;syncLedger(r);
+ if(loanF)later.forEach(x=>{x.balance=r2(n0(x.balance)+bd);x.interest=calc(x);delete x.printedTotal;syncLedger(x)});
+ chain();
+ if(a>=2)DB.edits.push({id:'E'+rid(),month:mo,year:yr,memberId:r.memberId,field:f,old,val:v,reason:why,by:ME.name,date:todayStr()});
+ save();$('fxV').value='';$('fxR').value='';renderAll();say('fxMsg',t('saved'),'ok')}
+const FL={installment:'instMonthly',principal:'loanPrin',balance:'remLoan',extra:'newTag',interest:'loanInt'};
+function editedCopy(){const [mo,yr]=curM(),E=DB.edits.filter(e=>e.month===mo&&e.year===yr),rows=ledRows(mo,yr),ids=new Set(E.map(e=>e.memberId));
+ const body=rows.map(r=>`<tr${ids.has(r.memberId)?' class="chg"':''}><td>${slOf(r.memberId)<999?slOf(r.memberId):''}</td><td>${esc(memName(r.memberId))}${ids.has(r.memberId)?' *':''}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${fm(r.balance)}${r.extra?' +'+fm(r.extra):''}</td><td class="n">${fm(r.interest)}</td><td class="n">${fm(r.total)}</td></tr>`).join('');
+ const log=E.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(memName(e.memberId))}</td><td>${t(FL[e.field])}: ${fm(e.old)} → <b>${fm(e.val)}</b></td><td>${esc(e.reason)}</td><td>${esc(e.by)}</td></tr>`).join('');
+ const o=document.createElement('div');o.id='viewer';o.innerHTML=`<div class="vbar"><button onclick="printViewer()">${t('pdf')}</button> <button onclick="$('viewer').remove()">✕ ${t('close')}</button></div><div class="vpage"><h2>${esc(gName())} — ${t('editCopy')}: ${t('months')[mo-1]} ${yr}</h2><table><thead><tr><th>#</th><th>${t('name')}</th><th>${t('chitTotal')}</th><th>${t('instMonthly')}</th><th>${t('remLoan')}</th><th>${t('loanInt')}</th><th>${t('totalCol')}</th></tr></thead><tbody>${body}</tbody></table><h3>${t('editList')}</h3><table><thead><tr><th>${t('date')}</th><th>${t('member')}</th><th>${t('fixField')}</th><th>${t('fixWhy')}</th><th>Admin</th></tr></thead><tbody>${log}</tbody></table></div>`;
+ document.body.appendChild(o)}
+function printViewer(){document.body.classList.add('pv');window.print();document.body.classList.remove('pv')}
+function renderTx(mo,yr,rows){const sel=$('txMember'),cur=sel.value;
+ sel.innerHTML=rows.map(r=>`<option value="${r.memberId}">${slOf(r.memberId)<999?slOf(r.memberId)+'. ':''}${esc(memName(r.memberId))}</option>`).join('');
+ if(rows.some(r=>r.memberId===cur))sel.value=cur;
+ if(!$('txN').value){$('txN').value=DB.settings.emiCount;$('txERate').value=DB.settings.emiRate}
+ txChg();
+ const L=DB.loanTx.filter(x=>x.month===mo&&x.year===yr&&!x.fix),K={REG:'txReg',EMI:'txEmi',PAY:'txPay',CLOSE:'txClose'};
+ $('txList').innerHTML=L.length?`<h3>${t('txHist')}</h3><div class="tw"><table><thead><tr><th>${t('member')}</th><th>${t('txKind')}</th><th class="n">${t('amount')}</th><th class="admin noprint ${isAdmin()?'':'hidden'}"></th></tr></thead><tbody>`+L.map(x=>`<tr><td>${esc(memName(x.memberId))}</td><td>${t(K[x.kind])}${x.kind==='EMI'?`<small class="k">${fm(x.emi)} × ${x.count}</small>`:''}</td><td class="n">${fm(x.amount)}</td><td class="admin noprint ${isAdmin()?'':'hidden'}"><button class="alt sm ${canEdit()?'':'hidden'}" onclick="txDel('${x.id}')">${t('del')}</button></td></tr>`).join('')+'</tbody></table></div>':''}
+function emiPlan(){const a=n0($('txAmt').value),n=Math.floor(n0($('txN').value)),p=n0($('txERate').value);return {a,n,p,emi:n>=1?r2(a*(1+p/100)/n):0}}
+function txChg(){const k=$('txKind').value;document.querySelectorAll('.txE').forEach(e=>e.classList.toggle('hidden',k!=='EMI'));
+ const r=txRow(),a=n0($('txAmt').value);let h=r?`${t('curBal')}: ${money(n0(r.balance)+n0(r.extra))}`:t('txNoSheet');
+ $('txAmt').disabled=k==='CLOSE';if(k==='CLOSE'&&r)h+=r.emi&&r.emi.paid>0&&emiOn(r)?` · ${t('txClose')}: ${money(emiOut(r.emi))}`:' · '+t('noEmi');
+ if(r&&a>0&&k!=='CLOSE'){if(k==='EMI'){const e=emiPlan();if(e.n>=1){const pr=emiPrin({loan:a,count:e.n},1);h+=` · EMI ${money(e.emi)} × ${e.n} (${t('prinTag')} ${money(pr)} + ${t('loanInt')} ${money(r2(e.emi-pr))}) · ${t('emiInterest')} ${money(r2(a*e.p/100))} · ${t('nextMonth')}`}}
+  else if(k==='REG'){const b=n0(r.balance)+n0(r.extra)+a;h+=` → ${money(b)} · ${t('nextMonth')}`}
+  else h+=` → ${money(r2(n0(r.balance)-a))}`}
+ $('txPrev').textContent=h}
+function txAdd(){if(ledSaveAll(true)===false)return;
+ const r=txRow(),k=$('txKind').value;let a=n0($('txAmt').value);const err=m=>say('txMsg',t(m),'err');
+ if(!r)return err('txNoSheet');if(k==='CLOSE'){if(!(r.emi&&r.emi.paid>0&&emiOn(r)))return err('noEmi');a=emiOut(r.emi)}if(!(a>0)||!isFinite(a))return err('badPay');if(laterSheet(r.month,r.year))return err('txOld');
+ const x={id:'T'+rid(),rowId:r.id,memberId:r.memberId,month:r.month,year:r.year,kind:k,amount:a,prevRate:r.rate};
+ if(k==='CLOSE'){x.amount=a;x.prevPaid=r.emi.paid;r.eint=eInt(r);r.eprin=ePr(r);r.eclose=a;r.principal=r2(n0(r.principal)+a);r.balance=Math.max(0,r2(n0(r.balance)-a));r.emi={...r.emi,paid:r.emi.count};r.closed=true}
+ else if(k==='PAY'){if(a>regBal(r,n0(r.balance))+0.005)return err('txOver');r.principal=r2(n0(r.principal)+a);r.balance=r2(n0(r.balance)-a)}
+ else if(k==='REG')r.extra=r2(n0(r.extra)+a);
+ else{const e=emiPlan();if(emiOn(r))return err('txEmiBusy');if(!(e.n>=1)||!(e.p>=0))return err('badPay');
+  x.emi=e.emi;x.count=e.n;x.prevEmi=r.emi||null;x.prevType=r.loanType||'REG';
+  if(r.emi){r.eint=eInt(r);r.eprin=ePr(r)}
+  r.extra=r2(n0(r.extra)+a);r.loanType='EMI';r.emi={loan:a,emi:e.emi,count:e.n,paid:0};}
+ delete r.printedTotal;DB.loanTx.push(x);syncLedger(r);save();$('txAmt').value='';renderAll();say('txMsg',t('saved'),'ok')}
+function txDel(id){if(ledSaveAll(true)===false)return;const x=DB.loanTx.find(v=>v.id===id),r=x&&DB.ledger.find(v=>v.id===x.rowId);if(!x)return;
+ if(laterSheet(x.month,x.year)){alert(t('txOld'));return}if(!confirm(t('confirmDel')))return;
+ if(r){if(x.kind==='CLOSE'){r.principal=r2(n0(r.principal)-x.amount);r.balance=r2(n0(r.balance)+x.amount);r.emi={...r.emi,paid:x.prevPaid};delete r.eclose;delete r.closed}
+  else if(x.kind==='PAY'){r.principal=Math.max(0,r2(n0(r.principal)-x.amount));r.balance=r2(n0(r.balance)+x.amount)}
+  else{r.extra=Math.max(0,r2(n0(r.extra)-x.amount));if(x.kind==='EMI'){r.loanType=x.prevType;if(x.prevEmi)r.emi=x.prevEmi;else delete r.emi}}
+  syncLedger(r)}
+ DB.loanTx=DB.loanTx.filter(v=>v!==x);save();renderAll()}
+function ledEdit(id){if(ledSaveAll(true)===false)return;const r=DB.ledger.find(x=>x.id===id);LEDIT=id;
+ $('lgFName').textContent=memName(r.memberId);
+ $('lPrin').value=r.principal;$('lInt').value=r.interest;$('lBal').value=r.balance;$('lExtra').value=r.extra||0;
+ $('lType').value=r.loanType==='EMI'?'EMI':'REG';const e=r.emi||{loan:0,emi:0,count:DB.settings.emiCount,paid:0};
+ $('lELoan').value=e.loan;$('lEEmi').value=e.emi;$('lECount').value=e.count;$('lEPaid').value=e.paid;ledTypeChg();
+ $('lgForm').classList.remove('hidden');$('lgForm').scrollIntoView({behavior:'smooth',block:'center'})}
+function ledCancel(){LEDIT=null;$('lgForm').classList.add('hidden')}
+function ledSave(){const r=DB.ledger.find(x=>x.id===LEDIT);if(!r)return;
+ const v=['lPrin','lInt','lBal','lExtra'].map(i=>Number($(i).value||0));
+ if(v.some(x=>!isFinite(x)||x<0)){say('lgMsg',t('badPay'),'err');return}
+ if($('lType').value==='EMI'){const e=emiForm();if(!(e.loan>0)||!(e.emi>0)||!(e.count>=1)||e.paid<0||e.paid>e.count||e.emi*e.count<e.loan-0.005){say('lgMsg',t('emiBad'),'err');return}r.loanType='EMI';r.emi=e}else{r.loanType='REG';delete r.emi}
+ [r.principal,r.interest,r.balance,r.extra]=v;delete r.printedTotal;r.edited=true;
+ if(r.emi){r.eprin=Math.min(r.principal,r.emi.paid>0?emiPrin(r.emi,r.emi.paid):0);r.eint=Math.min(r.interest,r2(r.emi.emi-r.eprin))}else{delete r.eprin;delete r.eint}
+ syncLedger(r);save();ledCancel();renderAll()}
+function genMonth(){
+ const L=latest();let mo=Number($('lgMonth').value),yr=Number($('lgYear').value);
+ if(!isAdmin())return;
+ if(!monthAllowed(mo,yr)){alert(monthError);return}
+ if(L){if(canEdit()&&ledSaveAll(true)===false)return;mo=L.month%12+1;yr=L.year+(L.month===12?1:0);
+  if(![...$('lgYear').options].some(o=>+o.value===yr))$('lgYear').add(new Option(yr,yr));$('lgMonth').value=mo;$('lgYear').value=yr;LMODE='entry'}
+ if(!monthAllowed(mo,yr)){alert(monthError);return}
+ const existing=ledRows(mo,yr),act=DB.members.filter(m=>m.status==='ACTIVE');
+ const blank=m=>{const r={id:'L-'+m.id+'-'+yr+'-'+mo,memberId:m.id,month:mo,year:yr,chit:0,installment:monthlyFor(yr,mo),principal:0,interest:0,tour:0,balance:0,extra:0,rate:n0(DB.settings.rate),loanType:'REG',auto:true};DB.ledger.push(r);syncLedger(r)};
+ if(existing.length){const miss=act.filter(m=>!existing.some(r=>r.memberId===m.id));if(!miss.length){alert(t('lgExists'));return}if(!confirm(t('lgAddMissing')))return;miss.forEach(blank);save();renderAll();return}
+ const pm=mo===1?12:mo-1,py=mo===1?yr-1:yr,prev=ledRows(pm,py);
+ if(!prev.length){if(!act.length){alert(t('noData'));return}if(!confirm(t('lgBlank')))return;act.forEach(blank);save();renderAll();return}
+ if(!confirm(t('lgGenConfirm')+' — '+t('months')[mo-1]+' '+yr))return;
+ const rate=rateOf(py,pm);DB.rates[rateKey(yr,mo)]=rate;
+ prev.filter(p=>act.some(m=>m.id===p.memberId)||n0(p.balance)+n0(p.extra)>0).forEach(p=>{let emi=p.emi&&p.emi.paid<p.emi.count?{...p.emi}:null;
+  let bal=r2(n0(p.balance)+n0(p.extra)),prin=0,eint=0;const reg=Math.max(0,r2(bal-emiOut(emi)));
+  if(emi){const k=emi.paid+1;prin=emiPrin(emi,k);eint=r2(emi.emi-prin);bal=Math.max(0,r2(bal-prin));emi.paid=k}
+  const r={id:'L-'+p.memberId+'-'+yr+'-'+mo,memberId:p.memberId,month:mo,year:yr,chit:p.chit,installment:monthlyFor(yr,mo),principal:prin,interest:r2(eint+reg*rate/100),tour:0,balance:bal,extra:0,rate,loanType:emi?'EMI':'REG',auto:true};
+  if(emi){r.emi=emi;r.eint=eint;r.eprin=prin}DB.ledger.push(r);syncLedger(r)});
+ act.filter(m=>!prev.some(p=>p.memberId===m.id)).forEach(blank);
+ chain();save();renderAll()}
+/* ---------- settings ---------- */
+function renderSettings(){if(!isAdmin())return;const now=new Date();
+ $('kNow').textContent=t('kNowT')+money(monthlyFor(now.getFullYear(),now.getMonth()+1));
+ const km=$('kMonth');if(!km.options.length){km.innerHTML=t('months').map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');km.value=String(now.getMonth()+1);$('kYear').value=now.getFullYear();$('sRate').value=DB.settings.rate;$('sEmiN').value=DB.settings.emiCount;$('sEmiR').value=DB.settings.emiRate;$('sIfMax').value=DB.settings.ifMax}
+ else [...km.options].forEach((o,i)=>o.textContent=t('months')[i]);
+ $('kHist').innerHTML=DB.settings.monthlyHistory.slice().sort((a,b)=>a.from<b.from?1:-1).map(h=>{const [y,m]=h.from.split('-').map(Number);return `<tr><td>${y===2000?'—':t('months')[m-1]+' '+y}</td><td class="n">${money(h.amount)}</td></tr>`}).join('')}
+function applyKantu(){const a=Number($('kAmt').value),mo=Number($('kMonth').value),yr=Number($('kYear').value);
+ if(!(a>0)||!isFinite(a)||!(yr>=2000&&yr<=2100)){say('kMsg',t('badPay'),'err');return}
+ const from=yr+'-'+String(mo).padStart(2,'0'),rows=DB.ledger.filter(r=>(r.year+'-'+String(r.month).padStart(2,'0'))>=from);
+ if(!confirm(t('kConfirm').replace('{a}',money(a)).replace('{n}',rows.length)))return;
+ DB.settings.monthlyHistory=DB.settings.monthlyHistory.filter(h=>h.from!==from).concat([{from,amount:a}]).sort((x,z)=>x.from<z.from?-1:1);
+ rows.forEach(r=>{r.installment=a;delete r.printedTotal;syncLedger(r)});chain();
+ save();$('kAmt').value='';say('kMsg',t('kApplied'),'ok');renderAll()}
+function saveRates(){const r=Number($('sRate').value),n=Number($('sEmiN').value),e=Number($('sEmiR').value),mx=Number($('sIfMax').value);
+ if(!(r>=0)||!(n>=1)||!(e>=0)||!(mx>=0)){say('rtMsg',t('badPay'),'err');return}
+ DB.settings.rate=r;DB.settings.emiCount=n;DB.settings.emiRate=e;DB.settings.ifMax=mx;save();say('rtMsg',t('saved'),'ok')}
+/* ---------- admins & export note ---------- */
+async function makeAdmin(){if(!isOwner()){alert(t('ownerOnly'));return}
+ const id=$('aMember').value,m=DB.members.find(x=>x.id===id);if(!m){say('aaMsg',t('chooseMember'),'err');return}
+ if(adminCount(id)>=adminMax()){say('aaMsg',t('adminLimit').replace('{n}',adminMax()),'err');return}
+ let u=DB.users.find(x=>x.memberId===id);
+ if(!u){let mob=m.mobile;if(!mob){mob=clean(prompt(t('promptMobile'))||'');if(mob.length!==10){say('aaMsg',t('needName'),'err');return}}
+  if(DB.users.some(x=>x.mobile===mob)||DB.members.some(x=>x.id!==id&&x.mobile===mob)){say('aaMsg',t('dupMobile'),'err');return}
+  const pin=(prompt(t('tempPin'))||'').trim();if(!pinOk(pin)){say('aaMsg',pinMsg(pin),'err');return}
+  m.mobile=mob;u={mobile:mob,name:dispName(m),role:'MEMBER',setPin:pin,status:'ACTIVE',memberId:id};DB.users.push(u)}
+ u.role='ADMIN';u.status='ACTIVE';m.status='ACTIVE';save();{const r=await pushNow();if(!r.ok){say('aaMsg',errText(r),'err');return}}say('aaMsg',t('adminMade'),'ok');renderAll()}
+function removeAdmin(m){if(!isOwner()){alert(t('ownerOnly'));return}if(!confirm(t('confirmRemoveAdmin')))return;
+ const u=DB.users.find(x=>x.mobile===m&&x.role==='ADMIN'&&!x.owner);if(!u)return;u.kajanji=false;
+ if(u.memberId&&DB.members.some(x=>x.id===u.memberId))u.role='MEMBER';else{DB.users=DB.users.filter(x=>x!==u);delete DB.recovery[m]}save();renderAll()}
+let EXPNOTE='',NOTECB=null,LASTNOTE='';
+function withNote(fn){EXPNOTE='';fn()}
+function noteGo(){EXPNOTE=''}
+function noteCancel(){NOTECB=null}
+function csvLedger(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);
+ dl('ledger_'+yr+'_'+mo+'.csv',csv([['Sl.No / ಕ್ರ.ಸಂ','Name (Kannada)','Name (English)','Total chit amount / ಕಂತಿನ ಒಟ್ಟು ಹಣ','Monthly installment / ಮಾಸಿಕ ಕಂತು','Remaining loan / ಉಳಿದ ಸಾಲ','Interest % / ಬಡ್ಡಿ ದರ','Loan interest / ಸಾಲದ ಬಡ್ಡಿ','Loan principal / ಸಾಲದ ಅಸಲು','Total / ಒಟ್ಟು','New loan']].concat(ledRows(mo,yr).map(r=>{const m=DB.members.find(x=>x.id===r.memberId);return [m.sl,m.nameKn||m.name,m.nameEn||'',r.chit,r.installment,r.balance,r.loanType==='EMI'?'EMI':r.rate,r.interest,r.principal,r.total,r.extra||0]}))),'text/csv')}
+
+
+const POST_KEYS=['President','VicePresident','Secretary','JointSecretary','Treasurer','Director','ExecMember','CommChair','CommConvener','CommSecretary','TourMember','CulturalMember','Auditor','Advisor','Member'];
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const gName=()=>{const kn=(DB.groupNameKn||'').trim(),en=(DB.groupNameEn||'').trim();return (LANG==='kn'?(kn||en):(en||kn))||(LANG==='kn'?'ಸ್ನೇಹ ಸಿಂಚನ':'Sneha Sinchana')};
+const LOGO='data:image/svg+xml,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"48\" fill=\"#fff\" stroke=\"#e0a526\" stroke-width=\"4\"/><circle cx=\"39\" cy=\"58\" r=\"19\" fill=\"none\" stroke=\"#14386b\" stroke-width=\"7\"/><circle cx=\"61\" cy=\"58\" r=\"19\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\"/><path d=\"M50 10C56 20 60 25 60 30a10 10 0 0 1-20 0c0-5 4-10 10-20z\" fill=\"#e0a526\"/></svg>");
+function showLogo(){document.querySelectorAll('img.logo').forEach(i=>i.src=DB.logo||LOGO)}
+function setLogo(inp){const f=inp.files[0];if(!f||!isAdmin())return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);DB.logo=c.toDataURL('image/png');save();showLogo()};im.src=rd.result};rd.readAsDataURL(f);inp.value=''}
+function viewPdf(){const v=document.querySelector('.view:not(.hidden)'),c=v.cloneNode(true);
+ const src=v.querySelectorAll('input,select,textarea'),dst=c.querySelectorAll('input,select,textarea');
+ dst.forEach((e,i)=>{if(e.closest('td'))e.replaceWith(document.createTextNode(src[i].value))});
+ c.querySelectorAll('button,input,select,textarea,label,details,.noprint,.admin,.ratebar,.msg').forEach(e=>e.remove());c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('view');
+ const o=document.createElement('div');o.id='viewer';o.innerHTML=`<div class="vbar"><button onclick="$('viewer').remove()">✕ ${t('close')}</button></div><div class="vpage"><div class="vhead"><img class="logo" alt=""><h1>${esc(gName())}</h1></div></div>`;
+ o.querySelector('.vpage').appendChild(c);document.body.appendChild(o);showLogo()}
+function setNames(){showLogo();const n=gName();['hName','lName','pName'].forEach(i=>{if($(i))$(i).textContent=n});document.title=n;if($('groupBadge'))$('groupBadge').textContent=n}
+function renderGroupUI(){if($('gnKn')&&document.activeElement!==$('gnKn'))$('gnKn').value=DB.groupNameKn||'';if($('gnEn')&&document.activeElement!==$('gnEn'))$('gnEn').value=DB.groupNameEn||'';setNames()}
+function saveGroupProfile(){if(!isAdmin())return;const kn=$('gnKn').value.trim(),en=$('gnEn').value.trim();if(!(kn||en)){say('grpMsg',t('setupBad'),'err');return}
+ DB.groupNameKn=kn;DB.groupNameEn=en;DB.groupName=kn||en;save();renderAll();say('grpMsg',t('grpSaved'),'ok')}
+
+/* members */
+function canDeleteMember(id){
+ const hasFinancial=DB.entries.some(x=>x.memberId===id)||DB.ledger.some(x=>x.memberId===id)||DB.ifLoans.some(x=>x.memberId===id)||DB.loanTx.some(x=>x.memberId===id)||DB.exits.some(x=>x.memberId===id);
+ const hasHistory=(DB.posts||[]).some(x=>x.memberId===id)||(DB.committees||[]).some(x=>(x.memberIds||[]).includes(id));
+ return isOwner()&&!hasFinancial&&!hasHistory;
+}
+function deleteMember(id){
+ if(!isOwner())return alert(t('ownerOnly'));
+ const m=DB.members.find(x=>x.id===id);if(!m)return;
+ if(!canDeleteMember(id)){alert('ಈ ಸದಸ್ಯರಿಗೆ ಹಣಕಾಸು / ಹುದ್ದೆ / ಸಮಿತಿ ದಾಖಲೆಗಳಿವೆ. ಇತಿಹಾಸ ಕಳೆದುಹೋಗದಂತೆ Delete ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅಗತ್ಯವಿದ್ದರೆ Exit ವಿಭಾಗದ ಮೂಲಕ ಸದಸ್ಯರನ್ನು Inactive ಮಾಡಿ.');return;}
+ if(!confirm((dispName(m)||'ಈ ಸದಸ್ಯ')+' ಅವರನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಅಳಿಸಬೇಕೇ? ಈ ಕ್ರಿಯೆಯನ್ನು ಹಿಂದಕ್ಕೆ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.'))return;
+ DB.users=DB.users.filter(u=>u.memberId!==id);if(m.mobile&&DB.recovery)delete DB.recovery[m.mobile];DB.members=DB.members.filter(x=>x.id!==id);save();renderAll();
+}
+function editMember(id){
+ if(!isAdmin())return;const m=DB.members.find(x=>x.id===id);if(!m)return;
+ $('meId').value=id;$('meNameKn').value=m.nameKn||m.name||'';$('meNameEn').value=m.nameEn||'';
+ $('meMobile').value=m.mobile||'';$('meAddress').value=m.address||'';$('meDob').value=m.dob||'';$('meEmail').value=m.email||'';
+ $('meMsg').textContent='';$('memberEditModal').classList.remove('hidden');$('meNameKn').focus()
+}
+function closeMemberDialog(){$('memberEditModal').classList.add('hidden')}
+function saveMemberDialog(){
+ if(!isAdmin())return;const id=$('meId').value,m=DB.members.find(x=>x.id===id);if(!m)return;
+ const nv={nameKn:$('meNameKn').value.trim(),nameEn:$('meNameEn').value.trim(),mobile:clean($('meMobile').value),address:$('meAddress').value.trim(),dob:$('meDob').value,email:$('meEmail').value.trim()};
+ if(!(nv.nameKn||nv.nameEn)){say('meMsg',t('needName'),'err');return}
+ if(nv.mobile&&nv.mobile.length!==10){say('meMsg',t('needName'),'err');return}
+ if(nv.dob&&!dobOk(nv.dob)){say('meMsg',t('dobBad'),'err');return}
+ if(nv.mobile&&(DB.users.some(u=>u.mobile===nv.mobile&&u.memberId!==id)||DB.members.some(x=>x.id!==id&&x.mobile===nv.mobile))){say('meMsg',t('dupMobile'),'err');return}
+ const oldMobile=m.mobile;Object.assign(m,nv);m.name=m.nameKn||m.nameEn;
+ const u=DB.users.find(x=>x.memberId===id);if(u){u.name=m.name;if(m.mobile)u.mobile=m.mobile;if(oldMobile&&oldMobile!==m.mobile&&DB.recovery[oldMobile]){DB.recovery[m.mobile]=DB.recovery[oldMobile];delete DB.recovery[oldMobile]}}
+ save();closeMemberDialog();renderAll()
+}
+/* office bearers */
+function postLabel(p){if(p.key&&I18N()['po_'+p.key])return t('po_'+p.key);if(p.titleKn||p.titleEn)return LANG==='kn'?(p.titleKn||p.titleEn):(p.titleEn||p.titleKn);
+ const k=POST_KEYS.find(x=>I18.en['po_'+x]===p.title||I18.kn['po_'+x]===p.title);return k?t('po_'+k):(p.title||'')}
+function renderPosts(){const ts=$('postTitle');if(ts){const v=ts.value;ts.innerHTML=POST_KEYS.map(k=>`<option value="${k}">${esc(t('po_'+k))}</option>`).join('');if(v)ts.value=v}
+ const ms=$('postMember');if(ms){const v=ms.value;ms.innerHTML=DB.members.filter(m=>m.status==='ACTIVE').map(m=>`<option value="${m.id}">${esc(dispName(m))}</option>`).join('');if(v)ms.value=v}
+ $('postList').innerHTML=(DB.posts||[]).slice().sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(p=>`<div class="member-card"><div style="flex:1"><b>${esc(postLabel(p))}</b><div>${esc(memName(p.memberId))}</div><div class="mut">${esc(p.start||'')} – ${esc(p.end||t('ongoing'))}</div></div>${isAdmin()?`<button class="warn sm" onclick="deletePost('${p.id}')">${t('remove')}</button>`:''}</div>`).join('')||`<p class="mut">${t('noPosts')}</p>`}
+function savePost(){if(!isAdmin())return;const ckn=$('postCustomKn').value.trim(),cen=$('postCustomEn').value.trim(),mid=$('postMember').value;if(!mid){alert(t('postNeed'));return}
+ const o={id:rid(),memberId:mid,start:$('postStart').value||todayStr(),end:$('postEnd').value};if(ckn||cen){o.titleKn=ckn;o.titleEn=cen}else o.key=$('postTitle').value;
+ (DB.posts||(DB.posts=[])).push(o);save();$('postCustomKn').value='';$('postCustomEn').value='';renderPosts()}
+function deletePost(id){if(isAdmin()&&confirm(t('confirmPost'))){if(!deleteRecord('posts',id))return;save();renderPosts()}}
+
+/* rules */
+function renderRules(){if($('rulesText')&&document.activeElement!==$('rulesText'))$('rulesText').value=DB.rules||'';$('rulesView').textContent=DB.rules||t('noRules')}
+function saveRules(){if(isAdmin()){DB.rules=$('rulesText').value.trim();save();renderRules()}}
+
+/* meetings */
+const mtLabel=k=>t('mt_'+k)||k;
+function renderMeetings(){const a=(DB.meetings||[]).slice().sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+ $('meetingList').innerHTML=a.map(m=>`<article class="panel"><span class="pill">${esc(mtLabel(m.type))}</span> <b>${esc(m.title||mtLabel(m.type))}</b><div class="mut">${esc(m.date)} · ${esc(m.venue||'')}</div><p style="white-space:pre-wrap">${esc(m.report)}</p><button class="alt sm" onclick="printMeeting('${m.id}')">${t('print')}</button> <button class="alt sm" onclick="shareMeeting('${m.id}')">${t('share')}</button>${isAdmin()?` <button class="warn sm" onclick="deleteMeeting('${m.id}')">${t('del')}</button>`:''}</article>`).join('')||`<p class="mut">${t('noMeet')}</p>`}
+const meetBody=m=>m.date+(m.venue?' · '+m.venue:'')+'\n\n'+m.report;
+function printMeeting(id){const m=DB.meetings.find(x=>x.id===id);if(m)printRecord(t('tMeet'),m.title||mtLabel(m.type),meetBody(m))}
+function shareMeeting(id){const m=DB.meetings.find(x=>x.id===id);if(m)shareText((m.title||mtLabel(m.type))+'\n'+meetBody(m))}
+function saveMeeting(){if(!isAdmin())return;const o={id:rid(),date:$('meetDate').value,type:$('meetType').value,title:$('meetTitle').value.trim(),venue:$('meetVenue').value.trim(),report:$('meetReport').value.trim()};
+ if(!o.date||!o.report){alert(t('meetNeed'));return}(DB.meetings||(DB.meetings=[])).push(o);save();$('meetTitle').value='';$('meetVenue').value='';$('meetReport').value='';renderMeetings()}
+function deleteMeeting(id){if(isAdmin()&&confirm(t('confirmMeet'))){if(!deleteRecord('meetings',id))return;save();renderMeetings()}}
+
+/* committees */
+function renderCommittees(){const now=todayStr();
+ $('comMembers').innerHTML=DB.members.filter(m=>m.status==='ACTIVE').map(m=>`<option value="${m.id}">${esc(dispName(m))}</option>`).join('');
+ $('committeeList').innerHTML=(DB.committees||[]).slice().sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(c=>{const act=!c.end||c.end>=now,mine=isAdmin()||(c.memberIds||[]).includes(ME&&ME.memberId);
+  return `<article class="panel"><b>${esc(c.name)}</b> <span class="pill">${act?t('comActive'):t('comPast')}</span><div class="mut">${esc(c.start||'')} – ${esc(c.end||t('ongoing'))}</div><p>${(c.memberIds||[]).map(id=>esc(memName(id))).join(' · ')}</p>${isAdmin()?`<label>${t('comReport')}</label><textarea id="cr_${c.id}" rows="3" style="width:100%">${esc(c.report||'')}</textarea><button class="alt sm" onclick="saveCommitteeReport('${c.id}')">${t('save')}</button> <button class="warn sm" onclick="deleteCommittee('${c.id}')">${t('del')}</button>`:`<p style="white-space:pre-wrap">${esc(c.report||'')}</p>`}${mine?`<label>${t('comAdd')}</label><textarea id="cadd_${c.id}" rows="3" style="width:100%" placeholder="${esc(t('comAddPh'))}"></textarea><button class="alt sm" onclick="appendCommitteeReport('${c.id}')">${t('addReport')}</button>`:''}</article>`}).join('')||`<p class="mut">${t('noCom')}</p>`}
+function saveCommittee(){if(!isAdmin())return;const name=$('comName').value.trim();if(!name){alert(t('comNeed'));return}
+ (DB.committees||(DB.committees=[])).push({id:rid(),name,start:$('comStart').value||todayStr(),end:$('comEnd').value,memberIds:[...$('comMembers').selectedOptions].map(o=>o.value),report:''});save();$('comName').value='';renderCommittees()}
+function appendCommitteeReport(id){const c=DB.committees.find(x=>x.id===id);if(!c||(!isAdmin()&&!(c.memberIds||[]).includes(ME&&ME.memberId)))return;const txt=$('cadd_'+id).value.trim();if(!txt)return;
+ if(!isAdmin()){api('committeeReport',{id,text:txt,deviceId:rtDeviceId()}).then(r=>{if(r.ok)applyServer(r);else alert(errText(r))});return}
+ c.report=(c.report?c.report+'\n\n':'')+'['+new Date().toLocaleDateString('en-IN')+' · '+ME.name+']\n'+txt;save();renderCommittees()}
+function saveCommitteeReport(id){const c=DB.committees.find(x=>x.id===id);if(isAdmin()&&c){c.report=$('cr_'+id).value;save();renderCommittees()}}
+function deleteCommittee(id){if(isAdmin()&&confirm(t('confirmCom'))){if(!deleteRecord('committees',id))return;save();renderCommittees()}}
+
+/* other expenses (tour etc.) */
+const expSum=(y,m)=>(DB.expenses||[]).filter(e=>e.year===y&&e.month===m).reduce((a,e)=>a+n0(e.amount),0);
+function renderExpenses(){const now=new Date(),em=$('eMonth'),mv=em.value;
+ em.innerHTML=t('months').map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');em.value=mv||String(now.getMonth()+1);if(!$('eYear').value)$('eYear').value=now.getFullYear();
+ const y=$('eYearF').value,L=(DB.expenses||[]).filter(e=>!y||String(e.year)===y).sort((a,b)=>b.year-a.year||b.month-a.month);
+ $('eRows').innerHTML=L.map((e,i)=>`<tr><td>${i+1}</td><td>${t('months')[e.month-1]}</td><td>${e.year}</td><td>${esc(e.reason)}</td><td class="n">${money(e.amount)}</td><td class="admin noprint ${isAdmin()?'':'hidden'}"><button class="warn sm" onclick="delExp('${e.id}')">${t('del')}</button></td></tr>`).join('')||`<tr><td colspan="6">${t('noData')}</td></tr>`;
+ $('eTotal').textContent=t('expTotal')+': '+money(L.reduce((a,e)=>a+n0(e.amount),0))}
+function addExp(){if(!isAdmin())return;const amt=Number($('eAmt').value),reason=$('eReason').value.trim(),mo=Number($('eMonth').value),yr=Number($('eYear').value);
+ if(!(amt>0)||!isFinite(amt)||!reason||!(yr>=2000&&yr<=2100)){say('eMsg',t('expNeed'),'err');return}if(!monthAllowed(mo,yr)){say('eMsg',monthError,'err');return}
+ DB.expenses.push({id:'EX'+rid(),month:mo,year:yr,amount:amt,reason});save();$('eAmt').value='';$('eReason').value='';say('eMsg',t('saved'),'ok');renderAll()}
+function delExp(id){if(!isAdmin()||!confirm(t('expDel')))return;if(!deleteRecord('expenses',id))return;save();renderAll()}
+function csvExp(){dl('expenses.csv',csv([['Month','Year','Reason','Amount']].concat((DB.expenses||[]).map(e=>[e.month,e.year,e.reason,e.amount]))),'text/csv')}
+
+/* Excel-like keyboard movement inside sheets */
+document.addEventListener('keydown',e=>{const i=e.target;if(!(i&&i.tagName==='INPUT'&&i.closest&&i.closest('.sheet')))return;const k=e.key;if(k!=='Enter'&&k!=='ArrowDown'&&k!=='ArrowUp')return;
+ e.preventDefault();const col=[...i.closest('table').querySelectorAll('input[data-c="'+i.dataset.c+'"]')],p=col.indexOf(i),n=col[k==='ArrowUp'?p-1:p+1];if(n){n.focus();if(n.select)n.select()}});
+
+function shareText(txt){if(navigator.share)navigator.share({title:gName(),text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>alert('Copied. Paste into WhatsApp or email.'));else prompt('Copy',txt)}
+function printRecord(title,sub,body){const w=window.open('','_blank');if(!w)return alert('Allow pop-ups to print');w.document.write('<html><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:15px Arial,"Noto Sans Kannada";padding:28px;line-height:1.6}h1{color:#1d4ed8}h2{color:#0f766e}</style></head><body><h1>'+esc(gName())+'</h1><h2>'+esc(title)+'</h2><h3>'+esc(sub)+'</h3><pre style="white-space:pre-wrap;font:inherit">'+esc(body)+'</pre></body></html>');w.document.close();w.print()}
+
+/* =====================================================================
+   v3 additions: role rights (owner / kajanji+admin / admin), 30% admin cap,
+   change log (audit), past-month rate correction, birthdays
+   ===================================================================== */
+Object.assign(I18.kn,{
+ dobL:'ಜನ್ಮ ದಿನಾಂಕ (YYYY-MM-DD)',dobH:'ಜನ್ಮ ದಿನಾಂಕ',dobBad:'ದಿನಾಂಕ YYYY-MM-DD ರೂಪದಲ್ಲಿರಬೇಕು (ಉದಾ. 1985-06-24).',
+ tb_audit:'ಬದಲಾವಣೆ ಲಾಗ್',auditNote:'ಯಾರು, ಯಾವಾಗ, ಏನನ್ನು ತಿದ್ದಿದರು ಎಂಬ ದಾಖಲೆ (ಇತ್ತೀಚಿನದು ಮೇಲೆ).',auWhen:'ಸಮಯ',auWho:'ಯಾರು',auRole:'ಪಾತ್ರ',auAct:'ಕ್ರಿಯೆ',auWhat:'ವಿವರ',auDenied:'ನಿರಾಕರಿಸಲಾಗಿದೆ',auNone:'ಇನ್ನೂ ಯಾವುದೇ ಬದಲಾವಣೆ ದಾಖಲಾಗಿಲ್ಲ.',
+ noTxn:'ವಹಿವಾಟು ತಿದ್ದಲು ಮಾಲೀಕರು ಮತ್ತು ಖಜಾಂಚಿಗೆ ಮಾತ್ರ ಹಕ್ಕಿದೆ. ಖಜಾಂಚಿ ಇಲ್ಲದಿದ್ದಾಗ ಮಾತ್ರ ಅಡ್ಮಿನ್ ತಿದ್ದಬಹುದು.',
+ kajanjiRole:'ಖಜಾಂಚಿ + ಅಡ್ಮಿನ್',setKajanji:'ಖಜಾಂಚಿ ಮಾಡಿ',clearKajanji:'ಖಜಾಂಚಿ ತೆಗೆಯಿರಿ',confirmKajanji:'ಈ ವ್ಯಕ್ತಿಯನ್ನು ಖಜಾಂಚಿ (ಅಡ್ಮಿನ್ ಹಕ್ಕುಗಳೊಂದಿಗೆ) ಮಾಡಬೇಕೆ? ಈಗಿರುವ ಖಜಾಂಚಿ ಬದಲಾಗುತ್ತಾರೆ.',
+ absentH:'ಖಜಾಂಚಿ ಇರುವ / ಇಲ್ಲದ ಸ್ಥಿತಿ',toggleAbsent:'ಸ್ಥಿತಿ ಬದಲಿಸಿ',kajanjiIs:'ಖಜಾಂಚಿ: ',noneT:'ಯಾರೂ ಇಲ್ಲ',
+ absentOn:'ಖಜಾಂಚಿ ಈಗ ಇಲ್ಲ: ಮಾಲೀಕರು ಮತ್ತು ಅಡ್ಮಿನ್‌ಗಳು ವಹಿವಾಟು ತಿದ್ದಬಹುದು.',absentOff:'ಖಜಾಂಚಿ ಇದ್ದಾರೆ: ವಹಿವಾಟು ತಿದ್ದುವವರು ಮಾಲೀಕರು ಮತ್ತು ಖಜಾಂಚಿ ಮಾತ್ರ.',
+ txnOpen:'✏️ ನೀವು ವಹಿವಾಟು ತಿದ್ದಬಹುದು',txnLocked:'🔒 ವಹಿವಾಟು ತಿದ್ದುವ ಹಕ್ಕು ನಿಮಗಿಲ್ಲ (ಮಾಲೀಕರು ಮತ್ತು ಖಜಾಂಚಿ ಮಾತ್ರ; ಖಜಾಂಚಿ ಇಲ್ಲದಿದ್ದಾಗ ಅಡ್ಮಿನ್)',
+ adminLimit:'ಅಡ್ಮಿನ್ ಮಿತಿ ತಲುಪಿದೆ: ಸದಸ್ಯರ ಗರಿಷ್ಠ 30% ಮಾತ್ರ (ಈಗ ಗರಿಷ್ಠ {n}). ಮೊದಲು ಒಬ್ಬರನ್ನು ತೆಗೆಯಿರಿ.',
+ adminsNote:'ಮಾಲೀಕರು ಮಾತ್ರ ಅಡ್ಮಿನ್ ಮಾಡಬಹುದು. ಒಟ್ಟು ಸಕ್ರಿಯ ಸದಸ್ಯರ ಗರಿಷ್ಠ 30% ಜನ ಮಾತ್ರ ಅಡ್ಮಿನ್ ಆಗಬಹುದು (ಖಜಾಂಚಿಯೂ ಅಡ್ಮಿನ್; ಮಾಲೀಕರನ್ನು ಎಣಿಸುವುದಿಲ್ಲ).',
+ adminCapTxt:'ಅಡ್ಮಿನ್ ಮಿತಿ: ಈಗ {c} / ಗರಿಷ್ಠ {m} (ಸದಸ್ಯರ 30%)',
+ bdayTitle:'ಜನ್ಮದಿನದ ಶುಭಾಶಯಗಳು!',bdayWish:'ಜನ್ಮದಿನದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು 💐',bdayToday:'ಇಂದೇ ಜನ್ಮದಿನ',
+ fixRateL:'ಈ ತಿಂಗಳ ಬಡ್ಡಿ ದರ % (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ)',fixRateBtn:'ಬಡ್ಡಿ ದರ ತಿದ್ದುಪಡಿ ಉಳಿಸಿ',fixRateCurT:'ಈಗಿನ ದರ'
+});
+Object.assign(I18.en,{
+ dobL:'Date of birth (YYYY-MM-DD)',dobH:'Date of birth',dobBad:'Date must be in YYYY-MM-DD format (e.g. 1985-06-24).',
+ tb_audit:'Change log',auditNote:'Record of who changed what and when (latest first).',auWhen:'When',auWho:'Who',auRole:'Role',auAct:'Action',auWhat:'Details',auDenied:'Denied',auNone:'No changes recorded yet.',
+ noTxn:'Only the Owner and the Kajanji can edit transactions. Admins can edit only when the Kajanji is absent.',
+ kajanjiRole:'Kajanji + Admin',setKajanji:'Make Kajanji',clearKajanji:'Remove Kajanji',confirmKajanji:'Make this person the Kajanji (with admin rights)? The current Kajanji will be replaced.',
+ absentH:'Kajanji present / absent',toggleAbsent:'Change status',kajanjiIs:'Kajanji: ',noneT:'none',
+ absentOn:'Kajanji is absent: the Owner and admins can edit transactions.',absentOff:'Kajanji is present: only the Owner and the Kajanji can edit transactions.',
+ txnOpen:'✏️ You can edit transactions',txnLocked:'🔒 You cannot edit transactions (Owner and Kajanji only; admins when the Kajanji is absent)',
+ adminLimit:'Admin limit reached: at most 30% of members (currently max {n}). Remove one first.',
+ adminsNote:'Only the Owner can make admins. At most 30% of active members can be admins (the Kajanji counts as an admin; the Owner is not counted).',
+ adminCapTxt:'Admin limit: now {c} / max {m} (30% of members)',
+ bdayTitle:'Happy Birthday!',bdayWish:'Heartfelt birthday wishes 💐',bdayToday:'Birthday today',
+ fixRateL:"This month's interest rate % (all members)",fixRateBtn:'Save rate correction',fixRateCurT:'Current rate'
+});
+const AUL={ledSaveAll:['ಲೆಡ್ಜರ್ ಉಳಿಕೆ (ಕಂತು/ಬಡ್ಡಿ/ಬಾಕಿ/ದರ)','Ledger save (kantu/interest/balance/rate)'],fixSave:['ತಪ್ಪು ನಮೂದು ತಿದ್ದುಪಡಿ','Entry correction'],fixMonthRate:['ತಿಂಗಳ ಬಡ್ಡಿ ದರ ತಿದ್ದುಪಡಿ','Monthly rate correction'],txAdd:['ಸಾಲ/EMI ವ್ಯವಹಾರ ಸೇರ್ಪಡೆ','Loan/EMI entry added'],txDel:['ಸಾಲ/EMI ವ್ಯವಹಾರ ಅಳಿಸಿದ್ದು','Loan/EMI entry deleted'],ledSave:['EMI/ಸಾಲ ತಿದ್ದುವಿಕೆ','EMI/loan edit'],genMonth:['ಹೊಸ ತಿಂಗಳು ರಚನೆ','Month generated'],delMonth:['ತಿಂಗಳು ಅಳಿಸಿದ್ದು','Month deleted'],applyKantu:['ಮಾಸಿಕ ಕಂತು ಬದಲಾವಣೆ','Monthly kantu change'],saveRates:['ಸೆಟ್ಟಿಂಗ್ಸ್ (ದರ)','Rate settings'],savePaySheet:['ಪಾವತಿ ಸೇರ್ಪಡೆ','Payments added'],editPay:['ಪಾವತಿ ತಿದ್ದುವಿಕೆ','Payment edited'],delPay:['ಪಾವತಿ ಅಳಿಸಿದ್ದು','Payment deleted'],addExp:['ಖರ್ಚು ಸೇರ್ಪಡೆ','Expense added'],delExp:['ಖರ್ಚು ಅಳಿಸಿದ್ದು','Expense deleted'],saveCash:['ನಗದು ತಿದ್ದುವಿಕೆ','Cash edit'],addIf:['ಬಡ್ಡಿರಹಿತ ಸಾಲ ಸೇರ್ಪಡೆ','Interest-free loan added'],delIf:['ಬಡ್ಡಿರಹಿತ ಸಾಲ ಅಳಿಸಿದ್ದು','Interest-free loan deleted'],addRepay:['ಬಡ್ಡಿರಹಿತ ಸಾಲ ಮರುಪಾವತಿ','Interest-free loan repayment'],addMember:['ಸದಸ್ಯರ ಸೇರ್ಪಡೆ','Member added'],addLogin:['ಲಾಗಿನ್ ರಚನೆ','Login created'],editMember:['ಸದಸ್ಯರ ವಿವರ ತಿದ್ದುವಿಕೆ','Member edited'],setDob:['ಜನ್ಮ ದಿನಾಂಕ','Date of birth'],changePhoto:['ಫೋಟೋ ಬದಲಾವಣೆ','Photo changed'],adminReset:['PIN ರೀಸೆಟ್','PIN reset'],toggleUser:['ಬಳಕೆದಾರರ ಸ್ಥಿತಿ','User status'],makeAdmin:['ಅಡ್ಮಿನ್ ಮಾಡಿದ್ದು','Admin made'],removeAdmin:['ಅಡ್ಮಿನ್ ತೆಗೆದದ್ದು','Admin removed'],setKajanji:['ಖಜಾಂಚಿ ನೇಮಕ','Kajanji assigned'],clearKajanji:['ಖಜಾಂಚಿ ತೆಗೆದದ್ದು','Kajanji removed'],toggleAbsent:['ಖಜಾಂಚಿ ಇರುವ/ಇಲ್ಲದ ಸ್ಥಿತಿ','Kajanji present/absent'],doExit:['ಸದಸ್ಯ ನಿರ್ಗಮನ','Member exit'],importJson:['ಬ್ಯಾಕಪ್ ಪುನಃಸ್ಥಾಪನೆ','Backup restore']};
+const dobOk=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>todayStr())return false;const [y,m,day]=d.split('-').map(Number);const x=new Date(y,m-1,day);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===day};
+const monthAllowed=(mo,yr)=>{const now=new Date(),idx=yr*12+(mo-1),cur=now.getFullYear()*12+now.getMonth();return idx<=cur&&idx>=cur-3};
+const monthError='ಭವಿಷ್ಯದ ತಿಂಗಳು ಅಥವಾ 3 ತಿಂಗಳಿಗಿಂತ ಹಳೆಯ ದಾಖಲೆಗಳನ್ನು ಸೇರಿಸಲು ಅನುಮತಿ ಇಲ್ಲ. ಈ ತಿಂಗಳು ಮತ್ತು ಹಿಂದಿನ 3 ತಿಂಗಳು ಮಾತ್ರ.';
+const dobTxt=m=>m.dob?m.dob.split('-').reverse().join('-'):'—';
+/* ---- admin cap: max 30% of active members ---- */
+function adminMax(){return Math.floor(DB.members.filter(m=>m.status==='ACTIVE').length*0.3)}
+function adminCount(ex){return DB.users.filter(u=>u.role==='ADMIN'&&!u.owner&&u.status==='ACTIVE'&&u.memberId!==ex).length}
+/* ---- keep session rights in step with the saved user record ---- */
+function syncMe(){if(!ME)return false;const u=DB.users.find(x=>x.mobile===ME.mobile);if(!u||u.status!=='ACTIVE'){doLogout();return false}ME.role=u.role;ME.owner=!!u.owner;ME.name=u.owner?'Super Admin':u.name;ME.kajanji=!!u.kajanji;return true}
+/* ---- change log ---- */
+const AU_SKIP=new Set(['printedTotal','edited','auto','photo','salt']);
+const short=v=>{if(v===undefined||v==='')return '—';const x=typeof v==='object'?JSON.stringify(v):String(v);return x.length>80?x.slice(0,77)+'…':x};
+const mName=(r)=>(t('months')[r.month-1]||r.month)+' '+r.year;
+function auSnap(){return JSON.stringify({ledger:DB.ledger,entries:DB.entries,loanTx:DB.loanTx,expenses:DB.expenses,ifLoans:DB.ifLoans,exits:DB.exits,rates:DB.rates,settings:DB.settings,members:DB.members.map(m=>({...m,photo:m.photo?'yes':''})),users:DB.users.map(u=>({mobile:u.mobile,name:u.name,role:u.role,status:u.status,kajanji:!!u.kajanji,pw:u.setPin?'new':''}))})}
+function auObj(name,a,b,lab,out){for(const f of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){if(AU_SKIP.has(f))continue;const x=a?a[f]:undefined,y=b?b[f]:undefined;if(JSON.stringify(x)===JSON.stringify(y))continue;out.push(f==='pw'?name+' '+lab+' · '+(LANG==='kn'?'PIN ಬದಲಾಗಿದೆ':'PIN changed'):name+' '+lab+' · '+f+': '+short(x)+' → '+short(y))}}
+function auArr(name,A,B,key,lab,out){const ma=new Map((A||[]).map(x=>[x[key],x])),mb=new Map((B||[]).map(x=>[x[key],x]));for(const [k,y] of mb){const x=ma.get(k);if(!x)out.push(name+' + '+lab(y));else auObj(name,x,y,lab(y),out)}for(const [k,x] of ma)if(!mb.has(k))out.push(name+' − '+lab(x))}
+function auPush(act,lines){if(!DB.audit)DB.audit=[];const more=lines.length>40?lines.length-40:0;lines=lines.slice(0,40);if(more)lines.push('… +'+more);
+ DB.audit.push({id:rid(),t:new Date().toISOString(),by:ME?ME.name:'?',mobile:ME?ME.mobile:'',role:ME?(ME.owner?'OWNER':ME.kajanji?'KAJANJI':ME.role):'',act,lines});
+ if(DB.audit.length>3000)DB.audit=DB.audit.slice(-3000);save()}
+function auRecord(act,A,B){const out=[],ml=r=>memName(r.memberId)+' '+mName(r);
+ auArr('ledger',A.ledger,B.ledger,'id',ml,out);auArr('loan',A.loanTx,B.loanTx,'id',x=>ml(x)+' '+x.kind,out);auArr('pay',A.entries,B.entries,'id',ml,out);
+ auArr('exp',A.expenses,B.expenses,'id',e=>(e.reason||e.id)+' '+mName(e),out);auArr('ifLoan',A.ifLoans,B.ifLoans,'id',l=>ifName(l),out);auArr('exit',A.exits,B.exits,'memberId',x=>memName(x.memberId),out);
+ auObj('rates',A.rates,B.rates,'',out);auObj('settings',A.settings,B.settings,'',out);
+ auArr('member',A.members,B.members,'id',m=>dispName(m),out);auArr('user',A.users,B.users,'mobile',u=>u.name+' ('+u.mobile+')',out);
+ if(out.length)auPush(act,out)}
+let AUD=0;
+function auWrap(name){const f=window[name];if(typeof f!=='function')return;
+ window[name]=function(){if(AUD>0)return f.apply(this,arguments);AUD++;let b,r;try{b=auSnap();r=f.apply(this,arguments)}finally{AUD--}
+  try{const a=auSnap();if(a!==b)auRecord(name,JSON.parse(b),JSON.parse(a))}catch(e){}return r}}
+/* ---- permission gates ---- */
+function gate(names,test,msgKey){names.forEach(n=>{const f=window[n];if(typeof f!=='function')return;
+ window[n]=function(){if(ME)syncMe();if(!ME||!test()){alert(t(msgKey));if(ME)auPush('denied:'+n,[t(msgKey)]);return}return f.apply(this,arguments)}})}
+/* ---- kajanji / absent / photo / dob ---- */
+function setKajanji(mob){const u=DB.users.find(x=>x.mobile===mob);if(!u||u.owner)return;
+ if(u.role!=='ADMIN'&&adminCount(u.memberId)>=adminMax()){alert(t('adminLimit').replace('{n}',adminMax()));return}
+ if(!confirm(t('confirmKajanji')))return;
+ DB.users.forEach(x=>{x.kajanji=false});u.role='ADMIN';u.kajanji=true;u.status='ACTIVE';save();renderAll()}
+function clearKajanji(mob){const u=DB.users.find(x=>x.mobile===mob);if(!u)return;u.kajanji=false;save();renderAll()}
+function toggleAbsent(){DB.settings.kajanjiAbsent=!DB.settings.kajanjiAbsent;save();renderAll()}
+function setDob(id){const m=DB.members.find(x=>x.id===id);if(!m)return;const v=prompt(t('dobL'),m.dob||'');if(v===null)return;const d=v.trim();if(d&&!dobOk(d)){alert(t('dobBad'));return}m.dob=d;save();renderAll()}
+function changePhoto(id){const m=DB.members.find(x=>x.id===id);if(!m)return;const i=document.createElement('input');i.type='file';i.accept='image/*';
+ i.onchange=()=>{const f=i.files[0];if(!f)return;shrinkPhoto(f,p=>{if(!p)return;m.photo=p;auPush('changePhoto',[dispName(m)+' · photo']);renderAll()})};i.click()}
+/* ---- correct a wrong interest rate in any month (owner / admin / kajanji) ---- */
+function fixMonthRate(){if(!isAdmin())return;const [mo,yr]=curM(),a=age(mo,yr),rows=ledRows(mo,yr),raw=$('fxRate').value.trim(),v=Number(raw),why=$('fxR').value.trim(),err=m=>say('fxMsg',t(m),'err');
+ if(!rows.length||raw===''||!(v>=0)||!isFinite(v))return err('badPay');
+ if(a>=2&&!why)return err('fixNeedWhy');
+ if(canEdit()&&ledSaveAll(true)===false)return;
+ const old=rateOf(yr,mo);if(Math.abs(old-v)<1e-9)return err('fixSame');
+ const basis=x=>r2(regBal(x,n0(x.balance))+Math.max(0,r2(n0(x.principal)-ePr(x)-n0(x.eclose))));
+ rows.forEach(r=>{const oi=n0(r.interest);r.rate=v;const b=basis(r);if(b>0)r.interest=r2(eInt(r)+b*v/100);
+  if(n0(r.interest)!==oi){delete r.printedTotal;r.edited=true;if(a>=2)DB.edits.push({id:'E'+rid(),month:mo,year:yr,memberId:r.memberId,field:'interest',old:oi,val:n0(r.interest),reason:old+'% → '+v+'%'+(why?': '+why:''),by:ME.name,date:todayStr()})}
+  syncLedger(r)});
+ DB.rates[rateKey(yr,mo)]=v;if(!laterSheet(mo,yr))DB.settings.rate=v;
+ chain();save();$('fxRate').value='';$('fxR').value='';renderAll();say('fxMsg',t('saved'),'ok')}
+/* ---- users table (adds kajanji role + owner-only buttons) ---- */
+renderUsers=function(){if(!isAdmin())return;const own=isOwner();
+ $('uRows').innerHTML=DB.users.map(u=>{const adm=u.role==='ADMIN',role=u.owner?t('ownerRole'):u.kajanji?t('kajanjiRole'):adm?t('admin'):t('memberRole'),b=[];
+  if(own&&!u.owner){b.push(`<button class="alt sm" onclick="toggleUser('${u.mobile}')">${u.status==='ACTIVE'?t('deact'):t('act')}</button>`);
+   if(adm)b.push(`<button class="warn sm" onclick="removeAdmin('${u.mobile}')">${t('removeAdmin')}</button>`);
+   b.push(u.kajanji?`<button class="gold sm" onclick="clearKajanji('${u.mobile}')">${t('clearKajanji')}</button>`:`<button class="gold sm" onclick="setKajanji('${u.mobile}')">${t('setKajanji')}</button>`)}
+  return `<tr><td>${esc(u.name)}</td><td>${esc(u.mobile)}</td><td>${role}</td><td>${u.status==='ACTIVE'?t('active'):t('inactive')}</td><td>${b.join(' ')}</td></tr>`}).join('');
+ const am=$('aMember');if(am){const v=am.value,ids=DB.users.filter(u=>u.role==='ADMIN').map(u=>u.memberId).filter(Boolean);
+  am.innerHTML=DB.members.filter(m=>m.status==='ACTIVE'&&!ids.includes(m.id)).map(m=>`<option value="${m.id}">${esc(dispName(m))}</option>`).join('');if(v)am.value=v}
+ $('adminCap').textContent=t('adminCapTxt').replace('{c}',adminCount()).replace('{m}',adminMax())};
+function renderAbsent(){if(!$('absentTxt'))return;const k=DB.users.find(u=>u.kajanji&&u.role==='ADMIN'&&u.status==='ACTIVE');
+ $('absentTxt').textContent=t('kajanjiIs')+(k?k.name:t('noneT'))+' — '+(DB.settings.kajanjiAbsent?t('absentOn'):t('absentOff'));
+ $('absentBtn').classList.toggle('hidden',!(isOwner()||isKajanji()))}
+function renderAudit(){if(!isAdmin()||!$('auRows'))return;const lab=a=>{const d=a.startsWith('denied:'),k=d?a.slice(7):a,x=AUL[k];return (d?'⛔ '+t('auDenied')+': ':'')+(x?x[LANG==='kn'?0:1]:k)};
+ const RL={OWNER:t('ownerRole'),KAJANJI:t('kajanjiRole'),ADMIN:t('admin')};
+ $('auRows').innerHTML=(DB.audit||[]).slice(-300).reverse().map(e=>`<tr><td>${esc(new Date(e.t).toLocaleString('en-IN'))}</td><td>${esc(e.by)}<small class="k">${esc(e.mobile)}</small></td><td>${esc(RL[e.role]||e.role)}</td><td>${esc(lab(e.act))}</td><td class="au-l">${e.lines.map(esc).join('<br>')}</td></tr>`).join('')||`<tr><td colspan="5">${t('auNone')}</td></tr>`}
+function renderTxnStat(){['v-payments','v-expenses','v-iloans'].forEach(id=>{const v=$(id);if(!v)return;let p=v.querySelector('.txnStat');if(!p){p=document.createElement('p');p.className='mut noprint txnStat';const h=v.querySelector('h2');h.insertAdjacentElement('afterend',p)}
+ p.classList.toggle('hidden',!isAdmin());p.textContent=canTxn()?t('txnOpen'):t('txnLocked')})}
+/* ---- birthdays ---- */
+function bdayList(mo){return DB.members.filter(m=>m.status==='ACTIVE'&&m.dob&&dobOk(m.dob)&&+m.dob.slice(5,7)===mo).sort((a,b)=>+a.dob.slice(8)-+b.dob.slice(8))}
+function bdayHtml(mo,yr){const l=bdayList(mo);if(!l.length)return '';const now=new Date(),isNow=now.getMonth()+1===mo&&now.getFullYear()===yr,mn=t('months')[mo-1];
+ return `<div class="bday"><div class="bd-t">🎂 ${mn} — ${t('bdayTitle')} 🎉</div><div class="bd-l">${l.map(m=>{const d=+m.dob.slice(8),today=isNow&&now.getDate()===d;
+  return `<div class="bd-p">${m.photo?`<img src="${m.photo}" alt="">`:'<span class="bd-av">👤</span>'}<div><b>${esc(dispName(m))}</b><small>${d} ${mn}${today?' · 🎈 '+t('bdayToday'):''}</small><span class="bd-w">${t('bdayWish')}</span></div></div>`}).join('')}</div></div>`}
+function refreshBday(){if(!ME)return;const now=new Date(),cm=now.getMonth()+1,cy=now.getFullYear(),put=(id,mo,yr)=>{const h=$(id);if(h)h.innerHTML=bdayHtml(mo,yr)};
+ const lm=Number($('lgMonth').value),ly=Number($('lgYear').value);
+ put('bdDash',cm,cy);put('bdMonthly',cm,cy);put('bdLedger',lm||cm,ly||cy);put('bdGlobal',cm,cy);
+ $('bdGlobal').classList.toggle('hidden',['dashboard','ledger','monthly'].includes(TAB))}
+/* ---- wire everything ---- */
+gate(['addMember','addLogin','editMember','setDob','changePhoto','adminReset','toggleUser','makeAdmin','removeAdmin','setKajanji','clearKajanji'],isOwner,'ownerOnly');
+gate(['savePaySheet','editPay','delPay','addExp','delExp','saveCash','addIf','delIf','addRepay'],canTxn,'noTxn');
+gate(['toggleAbsent'],()=>isOwner()||isKajanji(),'ownerOnly');
+['ledSaveAll','fixSave','fixMonthRate','txAdd','txDel','ledSave','genMonth','delMonth','applyKantu','saveRates','savePaySheet','editPay','delPay','addExp','delExp','saveCash','addIf','delIf','addRepay','addMember','addLogin','editMember','setDob','adminReset','toggleUser','makeAdmin','removeAdmin','setKajanji','clearKajanji','toggleAbsent','doExit'].forEach(auWrap);
+const _renderAll=renderAll;renderAll=function(){if(!syncMe())return;buildTabs();_renderAll();
+ if(isKajanji()&&!isOwner())$('roleTxt').textContent=t('kajanjiRole');
+ renderAbsent();renderAudit();renderTxnStat();refreshBday()};
+const _renderLedger=renderLedger;renderLedger=function(){_renderLedger();refreshBday()};
+const _renderFix=renderFix;renderFix=function(){_renderFix();if($('fxRateCur')){const [mo,yr]=curM();$('fxRateCur').textContent=t('fixRateCurT')+': '+rateOf(yr,mo)+'%'}};
+const _show=show;show=function(k){_show(k);refreshBday();if(k==='backup'&&ME&&canBackup())checkBackupStatus()};
+
+/* ---------- start ---------- */
+const _enterRealtime=enter;enter=function(){_enterRealtime();if(ME)setTimeout(startRealtimeSync,300)};
+load();applyLang();
+try{$('uDob').max=todayStr();$('meDob').max=todayStr();$('pDate').max=todayStr()}catch(e){}
+window.addEventListener('load',()=>{if(window.PDF_LIB_FAIL&&navigator.onLine)alert('PDF ಲೈಬ್ರರಿ ಪರಿಶೀಲನೆ ವಿಫಲ (SRI). PDF ರಫ್ತು ಕೆಲಸ ಮಾಡದಿರಬಹುದು. ಆಪ್ ನಿರ್ವಾಹಕರಿಗೆ ತಿಳಿಸಿ.')});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+if(!backendReady())say('lmsg',errText({error:'config'}),'err');
+(async()=>{let tk='';try{tk=sessionStorage.getItem(TOKEN_KEY)||''}catch(e){}
+ if(!tk||!backendReady())return;TOKEN=tk;say('lmsg',t('checking'),'');
+ const r=await api('state',{});
+ if(r.ok&&r.data){applyServer(r,true);say('lmsg','');enter();applyLang()}
+ else{TOKEN='';try{sessionStorage.removeItem(TOKEN_KEY)}catch(e){}say('lmsg','',r.error==='network'?'err':'');if(r.error==='network')say('lmsg',errText(r),'err')}})();
+</script>
+</body>
+</html>
