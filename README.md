@@ -1,1 +1,0 @@
-# sneha-sinchana-app
