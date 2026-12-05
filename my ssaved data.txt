@@ -1,6 +1,0 @@
-SYNC_KEY = Snehasinchanaapp@jan2027
-
-ADMIN KEY = 121712
-
-URL = https://script.google.com/macros/s/AKfycby0Ca5EYo9lyAwRNR2B4wjxrz4enHgzO-8Q0l8DODJAej06v1Vwp_TI3rLD7BO551qs/exec
-
