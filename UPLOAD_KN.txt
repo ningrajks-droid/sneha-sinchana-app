@@ -1,0 +1,32 @@
+Sneha Sinchana PWA Install Fix — GitHub Upload Instructions
+
+ನಿಮ್ಮ ಈಗಿನ index.html ಅನ್ನು ಬದಲಾಯಿಸಬೇಡಿ. ಪರಿಶೀಲಿಸಿದಾಗ ಅದರಲ್ಲಿ ಈಗಾಗಲೇ:
+- <link rel="manifest" href="./manifest.webmanifest">
+- Service Worker registration (./sw.js)
+ಇವೆ. ಆದ್ದರಿಂದ ನಿಮ್ಮ Backend URL ಇರುವ index.html ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.
+
+GitHub repository: ningrajks-droid/sneha-sinchana-app
+
+Upload/replace these items in the repository root:
+1. manifest.webmanifest (replace existing)
+2. sw.js (replace existing)
+3. Upload icon-192.png
+4. Upload icon-512.png
+
+ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು Repository root‌ನಲ್ಲೇ ಇಡಿ. ಅಂತಿಮ ರಚನೆ:
+index.html
+manifest.webmanifest
+sw.js
+icon-192.png
+icon-512.png
+
+Upload ಮಾಡಿದ ನಂತರ GitHub Pages Actions ಯಶಸ್ವಿಯಾಗುವವರೆಗೆ ಕಾಯಿರಿ.
+ನಂತರ Android Chrome ನಲ್ಲಿ ಈ URL ತೆರೆಯಿರಿ:
+https://ningrajks-droid.github.io/sneha-sinchana-app/
+Chrome > Settings > Site settings > Storage > ಈ site data clear (ಅಥವಾ site data clear ಮಾಡಿ)
+ಮತ್ತೆ URL ತೆರೆಯಿರಿ. ಮೂರು ಚುಕ್ಕೆ > Install app / Add to Home screen ಪರಿಶೀಲಿಸಿ.
+
+ಸೂಚನೆ:
+- index.html ಬದಲಾಯಿಸಬೇಡಿ; ಅದರಲ್ಲಿ ನಿಮ್ಮ Backend URL ಇರಬಹುದು.
+- PWA install ಆಗುವುದು ಮತ್ತು offline data sync ಆಗುವುದು ಬೇರೆ ವಿಷಯಗಳು.
+- Offline ಆಗಿದ್ದಾಗ login/server features ಕಾರ್ಯನಿರ್ವಹಿಸದೇ ಇರಬಹುದು; ಈ cache ಕೇವಲ app shell/entry files ಉಳಿಸುತ್ತದೆ.

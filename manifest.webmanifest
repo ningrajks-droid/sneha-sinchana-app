@@ -1,10 +1,27 @@
 {
+  "id": "./",
   "name": "Sneha Sinchana",
   "short_name": "Sneha Sinchana",
-  "description": "Member accounts, monthly ledger, loans and EMI management",
-  "start_url": "./index.html",
+  "description": "Member accounts, monthly ledger, savings, loans and EMI management",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f5ee",
-  "theme_color": "#14386b"
+  "orientation": "portrait",
+  "background_color": "#eef2f8",
+  "theme_color": "#14386b",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
