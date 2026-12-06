@@ -265,7 +265,7 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
   <div class="admin hidden noprint"><div id="lgForm" class="hidden" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">
    <b id="lgFName"></b>
    <div class="fg"><div><label data-i="loanType"></label><select id="lType" onchange="ledTypeChg()"><option value="REG" data-i="typeReg"></option><option value="EMI" data-i="typeEmi"></option></select></div><div><label data-i="loanPrin"></label><input id="lPrin" type="number" min="0" step="0.01"></div><div><label data-i="loanInt"></label><input id="lInt" type="number" min="0" step="0.01"></div><div><label data-i="remLoan"></label><input id="lBal" type="number" min="0" step="0.01"></div><div><label data-i="loanAdded"></label><input id="lExtra" type="number" min="0"></div></div>
-   <div id="emiBox" class="fg hidden" style="margin-top:8px"><div><label data-i="eLoan"></label><input id="lELoan" type="number" min="0" oninput="emiTxt()"></div><div><label data-i="eEmi"></label><input id="lEEmi" type="number" min="0" step="0.01" oninput="emiTxt()"></div><div><label data-i="eCount"></label><input id="lECount" type="number" min="1" oninput="emiTxt()"></div><div><label data-i="ePaid"></label><input id="lEPaid" type="number" min="0" step="1"></div><div><button class="alt" type="button" onclick="emiSuggest()" data-i="emiSuggest" style="margin-top:22px"></button></div></div>
+   <div id="emiBox" class="fg hidden" style="margin-top:8px"><div><label data-i="eLoan"></label><input id="lELoan" type="number" min="0" oninput="emiTxt()"></div><div><label data-i="eEmi"></label><input id="lEEmi" type="number" min="0" step="0.01" oninput="emiTxt()"></div><div><label data-i="eCount"></label><input id="lECount" type="number" min="1" oninput="emiTxt()"></div><div><label data-i="ePaid"></label><input id="lEPaid" type="number" min="0"></div><div><button class="alt" type="button" onclick="emiSuggest()" data-i="emiSuggest" style="margin-top:22px"></button></div></div>
    <p class="mut" id="emiAmtTxt"></p><div class="row" style="margin-top:6px"><button class="gold" onclick="ledAuto()" data-i="autoFill"></button></div>
    <div class="row" style="margin-top:10px"><button onclick="ledSave()" data-i="save"></button><button class="alt" onclick="ledCancel()" data-i="cancel"></button></div><p id="lgMsg" class="msg"></p></div></div>
   <div class="ratebar"><label for="lgKantu" data-i="commonKantu"></label><input id="lgKantu" type="number" min="0" inputmode="decimal" oninput="this.dataset.touched=1;ledCalc()"><label for="lgRate" data-i="commonRate"></label><input id="lgRate" type="number" min="0" step="0.01" inputmode="decimal" oninput="this.dataset.touched=1;ledCalc()"><b id="lgRateTxt"></b></div>
@@ -348,8 +348,7 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
  <section id="v-users" class="panel view hidden"><h2 data-i="tUsers"></h2>
   <div class="notice" data-i="userNote"></div>
   <div class="owner hidden"><h3 data-i="addMember"></h3>
-  <div class="fg"><div><label data-i="nameKn"></label><input id="uName"></div><div><label data-i="nameEn"></label><input id="uNameEn"></div><div><label>Photo / ಫೋಟೋ</label><input id="uPhoto" type="file" accept="image/*"></div><div><label data-i="mobile"></label><input id="uMobile" inputmode="numeric" maxlength="10"></div><div><label data-i="address"></label><input id="uAddr"></div><div><label data-i="dobL"></label><input id="uDob" type="date" max="2026-12-04"></div><div><label>ಸದಸ್ಯತ್ವ ಪ್ರಾರಂಭ ದಿನಾಂಕ (ಹಳೆಯ ಸದಸ್ಯರಾದರೆ ಹಳೆಯ ದಿನಾಂಕ ನೀಡಿ)</label><input id="uJoinDate" type="date" max="2026-12-06"></div><div><label>Email / ಇಮೇಲ್</label><input id="uEmail" type="email"></div><div><label data-i="tempPin"></label><input id="uPin" type="password" inputmode="numeric" maxlength="6"></div></div>
-  <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input id="uNewJoiner" type="checkbox" checked style="width:auto"> ಈಗ ಹೊಸದಾಗಿ ಸೇರುತ್ತಿರುವ ಸದಸ್ಯ (ಸಮಾನ ಪಾಲಿನ ಪ್ರವೇಶ ಮೊತ್ತ ಲೆಕ್ಕಿಸಿ). ಹಳೆಯ ಸದಸ್ಯರ ದಾಖಲೆ ಆಮದು ಮಾಡಿದರೆ ಈ ಆಯ್ಕೆಯನ್ನು ತೆಗೆದುಹಾಕಿ.</label>
+  <div class="fg"><div><label data-i="nameKn"></label><input id="uName"></div><div><label data-i="nameEn"></label><input id="uNameEn"></div><div><label>Photo / ಫೋಟೋ</label><input id="uPhoto" type="file" accept="image/*"></div><div><label data-i="mobile"></label><input id="uMobile" inputmode="numeric" maxlength="10"></div><div><label data-i="address"></label><input id="uAddr"></div><div><label data-i="dobL"></label><input id="uDob" type="date" max="2026-12-04"></div><div><label>Email / ಇಮೇಲ್</label><input id="uEmail" type="email"></div><div><label data-i="tempPin"></label><input id="uPin" type="password" inputmode="numeric" maxlength="6"></div></div>
   <button style="margin-top:10px" onclick="addMember()" data-i="createAcc"></button><p id="uMsg" class="msg"></p>
   <h3 data-i="resetUser"></h3>
   <div class="fg"><div><label data-i="mobile"></label><input id="rMobile" inputmode="numeric" maxlength="10"></div><div><label data-i="tempPin"></label><input id="rPin" type="password" inputmode="numeric" maxlength="6"></div></div>
@@ -362,13 +361,13 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
  </section>
 
  <section id="v-settings" class="panel view hidden"><h2 data-i="tSettings"></h2>
-  <h3 data-i="grpProf"></h3><div class="fg"><div><label data-i="gNameKn"></label><input id="gnKn"></div><div><label data-i="gNameEn"></label><input id="gnEn"></div></div><button style="margin-top:10px" onclick="saveGroupProfile()" data-i="save"></button><p id="grpMsg" class="msg"></p><h3 data-i="logoT"></h3><div class="row"><img class="logo big" alt="logo" style="flex:0 0 auto;min-width:0"><input type="file" accept="image/*" onchange="setLogo(this)"><button class="alt" onclick="delete DB.logo;save();showLogo()" data-i="logoReset"></button></div><div class="owner hidden" style="margin-top:18px"><h3>ಸದಸ್ಯರ ನಿರ್ವಹಣೆ</h3><p class="mut">ಸದಸ್ಯರ ಸಂಖ್ಯೆ ನಿಗದಿತವಲ್ಲ. ಅಗತ್ಯವಿದ್ದಷ್ಟು ಸದಸ್ಯರನ್ನು ಸೇರಿಸಬಹುದು. ಪರೀಕ್ಷಾ ಸದಸ್ಯರನ್ನು ಅಳಿಸಿದಾಗ ಅವರ ಸಂಬಂಧಿತ ಪಾವತಿ, Ledger, ಸಾಲ, EMI ಮತ್ತು ಆರಂಭಿಕ ದಾಖಲೆಗಳೂ ಶಾಶ್ವತವಾಗಿ ಅಳಿಯುತ್ತವೆ. ಮೊದಲು Backup ತೆಗೆದುಕೊಳ್ಳಿ.</p><div class="row"><button onclick="show('users')">＋ ಹೊಸ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ</button></div><p class="mut">ಸದಸ್ಯರನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲು ಅವರ ಸಾಲಿನ Delete ಬಳಸಿ. ಹಣಕಾಸಿನ ದಾಖಲೆಗಳಿದ್ದರೆ DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ ದೃಢೀಕರಿಸಬೇಕು. ನಿಜವಾದ ಸದಸ್ಯರನ್ನು ಹೊರಗಿಡುವಾಗ Exit ಬಳಸಿ; ಹಿಂದಿನ ಲೆಕ್ಕ ಉಳಿಯುತ್ತದೆ.</p><div class="tw" style="margin-top:12px"><table><thead><tr><th>#</th><th>ಸದಸ್ಯರು</th><th>ಕ್ರಿಯೆ</th></tr></thead><tbody id="settingsMemberRows"></tbody></table></div></div>
+  <h3 data-i="grpProf"></h3><div class="fg"><div><label data-i="gNameKn"></label><input id="gnKn"></div><div><label data-i="gNameEn"></label><input id="gnEn"></div></div><button style="margin-top:10px" onclick="saveGroupProfile()" data-i="save"></button><p id="grpMsg" class="msg"></p><h3 data-i="logoT"></h3><div class="row"><img class="logo big" alt="logo" style="flex:0 0 auto;min-width:0"><input type="file" accept="image/*" onchange="setLogo(this)"><button class="alt" onclick="delete DB.logo;save();showLogo()" data-i="logoReset"></button></div><div class="owner hidden" style="margin-top:18px"><h3>ಸದಸ್ಯರ ನಿರ್ವಹಣೆ</h3><p class="mut">ಸದಸ್ಯರ ಸಂಖ್ಯೆ ನಿಗದಿತವಲ್ಲ. ಅಗತ್ಯವಿದ್ದಷ್ಟು ಸದಸ್ಯರನ್ನು ಸೇರಿಸಬಹುದು. ಪರೀಕ್ಷಾ ಸದಸ್ಯರನ್ನು ಅಳಿಸಿದಾಗ ಅವರ ಸಂಬಂಧಿತ ಪಾವತಿ, Ledger, ಸಾಲ, EMI ಮತ್ತು ಆರಂಭಿಕ ದಾಖಲೆಗಳೂ ಶಾಶ್ವತವಾಗಿ ಅಳಿಯುತ್ತವೆ. ಮೊದಲು Backup ತೆಗೆದುಕೊಳ್ಳಿ.</p><div class="row"><button onclick="show('users')">＋ ಹೊಸ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ</button><button class="warn" onclick="deleteLastTwoTestMembers()">ಕೊನೆಯ 2 ಪರೀಕ್ಷಾ ಸದಸ್ಯರನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ</button></div><div class="tw" style="margin-top:12px"><table><thead><tr><th>#</th><th>ಸದಸ್ಯರು</th><th>ಕ್ರಿಯೆ</th></tr></thead><tbody id="settingsMemberRows"></tbody></table></div></div>
   <p class="mut">ಸಾಮಾನ್ಯ ಮಾಸಿಕ ಕಂತು ಮತ್ತು ಸಾಮಾನ್ಯ ಸಾಲದ ಬಡ್ಡಿದರವನ್ನು ಮಾಸಿಕ ಕಂತು ವಿಭಾಗದ ಮೇಲ್ಭಾಗದಲ್ಲೇ ಬದಲಾಯಿಸಬಹುದು. EMI ಬೇಕಾದ ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ ಸಾಲ ನಮೂದಿಸುವಾಗ ಮೊತ್ತ, ತಿಂಗಳು ಮತ್ತು ಬಡ್ಡಿದರ ನಮೂದಿಸಿ.</p>
    <div class="owner hidden" style="margin-top:18px">
    <h3>ಹಳೆಯ ವರ್ಷಗಳ ಲೆಕ್ಕದ ಆರಂಭಿಕ ಸ್ಥಿತಿ</h3>
-   <div class="notice">ಹಳೆಯ ಪುಸ್ತಕದ ಎಲ್ಲಾ ತಿಂಗಳುಗಳನ್ನು ಮತ್ತೆ ನಮೂದಿಸಬೇಕಿಲ್ಲ. As of ತಿಂಗಳ ಕೊನೆಯ ದಿನದ ಸ್ಥಿತಿಯನ್ನು ನಮೂದಿಸಿ. <b>ಸಾಮಾನ್ಯ ಸಾಲದ ಬಾಕಿ</b> ಎಂದರೆ ಈಗ ಉಳಿದಿರುವ ಅಸಲು (ಹಳೆಯ ಮೂಲ ಸಾಲದ ಮೊತ್ತವಲ್ಲ). <b>EMI ಸಾಲದ ಮೂಲ ಮೊತ್ತ</b> ಎಂದರೆ ಮೂಲ ಸಾಲ; ಪಾವತಿಸಿದ EMIಗಳ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ನಿಖರವಾಗಿ ಎಷ್ಟು ಅಸಲು ಪಾವತಿಸಿದ್ದೀರಿ ಎಂದು ಗೊತ್ತಿದ್ದರೆ “ಇದುವರೆಗೆ ಪಾವತಿಸಿದ EMI ಅಸಲು” ಕ್ಷೇತ್ರದಲ್ಲೂ ನಮೂದಿಸಿ; ಖಾಲಿ ಬಿಟ್ಟರೆ ಪಾವತಿಸಿದ EMIಗಳ ಸಂಖ್ಯೆಯಿಂದ ಆಪ್ ಲೆಕ್ಕಿಸುತ್ತದೆ. ಮುಂದಿನ ತಿಂಗಳ ಲೆಕ್ಕ ಈ ಆರಂಭಿಕ ಸ್ಥಿತಿಯಿಂದ ಮುಂದುವರಿಯುತ್ತದೆ.</div>
+   <div class="notice">ಹಳೆಯ ಪುಸ್ತಕದ ಎಲ್ಲಾ ತಿಂಗಳುಗಳನ್ನು ಮತ್ತೆ ನಮೂದಿಸುವ ಅಗತ್ಯವಿಲ್ಲ. ಒಂದು ನಿರ್ದಿಷ್ಟ ತಿಂಗಳ ಕೊನೆಯ ದಿನದ ಸ್ಥಿತಿಯನ್ನು ಮಾತ್ರ ನಮೂದಿಸಿ: ಪ್ರತಿಯೊಬ್ಬರ ಒಟ್ಟು ಪಾವತಿಸಿದ ಕಂತು, ಸಾಮಾನ್ಯ ಸಾಲದ ಬಾಕಿ, ಹಿಂದಿನ ಬಡ್ಡಿ, EMI ಮೂಲ ಮೊತ್ತ/ತಿಂಗಳ EMI/ಒಟ್ಟು ಮತ್ತು ಪಾವತಿಸಿದ EMIಗಳ ಸಂಖ್ಯೆ, ಬಡ್ಡಿರಹಿತ ಸಾಲದ ಬಾಕಿ ಹಾಗೂ ಗುಂಪಿನ ಕೈನಗದು. ಮುಂದಿನ ತಿಂಗಳಿಂದ ಹೊಸ Ledger ಲೆಕ್ಕ ಮುಂದುವರಿಯುತ್ತದೆ. ದಾಖಲೆ ಇಲ್ಲದ ಮೊತ್ತವನ್ನು ಊಹಿಸಿ ತುಂಬಬೇಡಿ.</div>
    <div class="fg"><div><label>ಲೆಕ್ಕ ಆರಂಭಿಸುವ ಹಿಂದಿನ ಕೊನೆಯ ತಿಂಗಳು (As of)</label><input id="opAsOf" type="month"></div><div><label>ಆ ದಿನದ ಗುಂಪಿನ ಕೈನಗದು ₹</label><input id="opCash" type="number" min="0" step="0.01"></div></div>
-   <div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಒಟ್ಟು ಪಾವತಿಸಿದ ಕಂತು ₹</th><th>ಸಾಮಾನ್ಯ ಸಾಲದ ಬಾಕಿ ₹</th><th>ಹಿಂದಿನ ಬಾಕಿ ಬಡ್ಡಿ ₹</th><th>EMI ಮೂಲ ಸಾಲ ₹</th><th>ತಿಂಗಳ EMI ₹</th><th>ಒಟ್ಟು EMI ತಿಂಗಳು</th><th>ಪಾವತಿಸಿದ EMIಗಳ ಸಂಖ್ಯೆ</th><th>ಇದುವರೆಗೆ ಪಾವತಿಸಿದ EMI ಅಸಲು ₹ (ಐಚ್ಛಿಕ)</th><th>ಬಡ್ಡಿರಹಿತ ಸಾಲದ ಬಾಕಿ ₹</th></tr></thead><tbody id="opRows"></tbody></table></div>
+   <div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಒಟ್ಟು ಪಾವತಿಸಿದ ಕಂತು ₹</th><th>ಸಾಮಾನ್ಯ ಸಾಲದ ಬಾಕಿ ₹</th><th>ಹಿಂದಿನ ಬಾಕಿ ಬಡ್ಡಿ ₹</th><th>EMI ಸಾಲದ ಮೂಲ ಮೊತ್ತ ₹</th><th>ತಿಂಗಳ EMI ₹</th><th>ಒಟ್ಟು EMI ತಿಂಗಳು</th><th>ಈಗಾಗಲೇ ಪಾವತಿಸಿದ EMI</th><th>ಬಡ್ಡಿರಹಿತ ಸಾಲದ ಬಾಕಿ ₹</th></tr></thead><tbody id="opRows"></tbody></table></div>
    <button style="margin-top:10px" onclick="saveOpeningBalances()">ಆರಂಭಿಕ ಹಳೆಯ ಲೆಕ್ಕ ಉಳಿಸಿ</button><p id="opMsg" class="msg"></p>
   </div>
   <details style="margin-top:18px"><summary><b>ಸೆಟ್ಟಿಂಗ್ಸ್, ಸಾಲ, EMI ಮತ್ತು ಮುಂದಿನ 3 ತಿಂಗಳ ಲೆಕ್ಕ ಹೇಗೆ ನಡೆಯುತ್ತದೆ?</b></summary>
@@ -388,7 +387,7 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
   <div class="tw"><table><thead><tr><th data-i="auWhen"></th><th data-i="auWho"></th><th data-i="auRole"></th><th data-i="auAct"></th><th data-i="auWhat"></th></tr></thead><tbody id="auRows"></tbody></table></div></section>
 <section id="v-finance" class="panel view hidden"><h2>ದೀರ್ಘಾವಧಿ ಹಣಕಾಸು ನಿಯಂತ್ರಣ / Finance Overview</h2><p class="mut">ಈ ವಿಭಾಗವು ಈಗಿರುವ ಸದಸ್ಯರ Ledger ಮತ್ತು ಸಾಲದ ದಾಖಲೆಗಳ ಜೊತೆಗೆ ಹೆಚ್ಚುವರಿ ಹಣಕಾಸು ವ್ಯವಹಾರಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸುತ್ತದೆ. ಒಂದೇ ಹಣವನ್ನು ಎರಡು ಬಾರಿ ದಾಖಲಿಸಬೇಡಿ.</p><div class="stats"><div class="stat"><span>ಸಕ್ರಿಯ ಸದಸ್ಯರು</span><strong id="fnMembers">0</strong></div><div class="stat"><span>ಒಟ್ಟು ಸಾಲದ ಅಸಲು ಬಾಕಿ</span><strong id="fnLoans">₹0</strong></div><div class="stat"><span>ಕೊನೆಯ ಲೆಕ್ಕದ ಕೈನಗದು</span><strong id="fnCash">₹0</strong></div></div><div class="notice" style="margin-top:12px">Capital Account, Loan Account, Annual Audit, Transaction History ಮತ್ತು Data Migration ಒಂದೇ ಮುಖ್ಯ DBಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಇತರೆ ಆದಾಯ/ವೆಚ್ಚ ಒಂದೇ ಸರಳ ವಿಭಾಗದಲ್ಲಿರುತ್ತದೆ. Cloudನಲ್ಲಿ ಉಳಿಯಲು ಸಾಮಾನ್ಯ Save/Sync ಅನುಮತಿ ಅಗತ್ಯ.</div></section>
 <section id="v-capital" class="panel view hidden"><h2>ಸದಸ್ಯರ Capital Account / ಸದಸ್ಯರ ಬಂಡವಾಳ ಖಾತೆ</h2><p class="mut">ಪ್ರತಿ ಸದಸ್ಯರ ಕಂತು ಪಾವತಿ ಮತ್ತು ಪ್ರತ್ಯೇಕ ಬಂಡವಾಳ ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರಗಳನ್ನು ಇಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.</p><div class="fg"><div><label>ಸದಸ್ಯ</label><select id="capMember"></select></div><div><label>ವರ್ಷ</label><select id="capYear"></select></div></div><div class="stats"><div class="stat"><span>ಹಳೆಯ ಆರಂಭಿಕ ಕಂತು</span><strong id="capOpening">₹0</strong></div><div class="stat"><span>ಈ ವರ್ಷದ Ledger ಕಂತು</span><strong id="capPremium">₹0</strong></div><div class="stat"><span>ಹೆಚ್ಚುವರಿ ಬಂಡವಾಳ ನಿವ್ವಳ</span><strong id="capExtra">₹0</strong></div><div class="stat"><span>ಒಟ್ಟು ಬಂಡವಾಳ ಸೂಚಕ</span><strong id="capTotal">₹0</strong></div></div><h3>ಬಂಡವಾಳ ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ ಸೇರಿಸಿ</h3><div class="fg"><div><label>ದಿನಾಂಕ</label><input id="capDate" type="date"></div><div><label>ವರ್ಗ</label><select id="capKind"><option value="CREDIT">ಬಂಡವಾಳ ಜಮಾ</option><option value="DEBIT">ಬಂಡವಾಳ ಹಿಂಪಡೆತ / ಹೊಂದಾಣಿಕೆ</option></select></div><div><label>ಮೊತ್ತ ₹</label><input id="capAmount" type="number" min="0.01" step="0.01"></div><div><label>ವಿವರಣೆ</label><input id="capNote" maxlength="180"></div></div><button class="admin" onclick="addFinanceTx('CAPITAL')">ವ್ಯವಹಾರ ಉಳಿಸಿ</button><div class="tw"><table><thead><tr><th>ದಿನಾಂಕ</th><th>ಸದಸ್ಯ</th><th>ವಿವರ</th><th>ಜಮಾ</th><th>ಹಿಂಪಡೆತ</th></tr></thead><tbody id="capRows"></tbody></table></div></section>
-<section id="v-loansbook" class="panel view hidden"><h2>Loan Account / ಸಾಲದ ಖಾತೆ</h2><p class="mut">ಹಳೆಯ EMI ಮೂಲ ಮೊತ್ತ, Settings‌ನಲ್ಲಿ ನಮೂದಿಸಿದ ಹಿಂದಿನ ಅಸಲು ಪಾವತಿ, ಹೊಸ ಸಾಲ ಮತ್ತು ಈಗಿನ ಬಾಕಿಯನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ತೋರಿಸುತ್ತದೆ. ಸಾಮಾನ್ಯ ಸಾಲದ ಆರಂಭಿಕ ಕ್ಷೇತ್ರವು ಈಗ ಉಳಿದಿರುವ ಅಸಲು ಬಾಕಿ.</p><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಹಳೆಯ EMI ಮೂಲ ಸಾಲ</th><th>ಹಳೆಯ EMI ಅಸಲು ಪಾವತಿ</th><th>ಹೊಸ ಸಾಲ</th><th>ನಂತರದ ಅಸಲು ಮರುಪಾವತಿ</th><th>ಪ್ರಸ್ತುತ ಬಾಕಿ ಅಸಲು</th><th>EMI ಸ್ಥಿತಿ</th></tr></thead><tbody id="loanBookRows"></tbody></table></div></section>
+<section id="v-loansbook" class="panel view hidden"><h2>Loan Account / ಸಾಲದ ಖಾತೆ</h2><p class="mut">ಈಗಿರುವ Monthly Ledger ಮತ್ತು Loan Transactions ಆಧಾರದ ಮೇಲೆ ಸದಸ್ಯವಾರು ಸಾಲದ ಅಸಲು ಸ್ಥಿತಿ.</p><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಹೊಸ ಸಾಲ</th><th>ಅಸಲು ಮರುಪಾವತಿ</th><th>ಪ್ರಸ್ತುತ ಬಾಕಿ ಅಸಲು</th><th>EMI ಸ್ಥಿತಿ</th></tr></thead><tbody id="loanBookRows"></tbody></table></div></section>
 <section id="v-interestbook" class="panel view hidden" aria-hidden="true"><h2>Interest Receivable / ಸ್ವೀಕರಿಸಬೇಕಾದ ಬಡ್ಡಿ</h2><p class="mut">Ledgerನಲ್ಲಿ ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ ಮೊತ್ತವನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು ನಗದು ಸ್ವೀಕೃತಿ ಎಂದು ಅರ್ಥವಲ್ಲ; ಪಾವತಿ ದೃಢೀಕರಣವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಬೇಕು.</p><div class="stats"><div class="stat"><span>ಒಟ್ಟು ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</span><strong id="irTotal">₹0</strong></div><div class="stat"><span>ಆಯ್ದ ವರ್ಷದ ಬಡ್ಡಿ</span><strong id="irYear">₹0</strong></div></div><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</th><th>ಕೊನೆಯ ತಿಂಗಳ ಬಡ್ಡಿ</th></tr></thead><tbody id="interestRows"></tbody></table></div></section>
 <section id="v-cashbook" class="panel view hidden" aria-hidden="true"><h2>Cash / Bank / Investment Book — ನಗದು, ಬ್ಯಾಂಕ್ ಮತ್ತು ಹೂಡಿಕೆ</h2><p class="mut">ನಗದು, ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು ಮತ್ತು ಹೂಡಿಕೆಗಳ ಪ್ರಸ್ತುತ ಮೌಲ್ಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಿ. ಈ ಮೊತ್ತಗಳು ಹೊಸ ಸದಸ್ಯರ ಸಮಾನ ಪಾಲಿನ ನಿಧಿ ಲೆಕ್ಕದಲ್ಲಿ ಸೇರುತ್ತವೆ.</p><div class="fg"><div><label>ದಿನಾಂಕ</label><input id="cashDate" type="date"></div><div><label>ಖಾತೆ / ಆಸ್ತಿ ವಿಧ</label><select id="cashAssetKind"><option value="CASH">ನಗದು</option><option value="BANK">ಬ್ಯಾಂಕ್</option><option value="INVESTMENT">ಹೂಡಿಕೆ</option></select></div><div><label>ವರ್ಗ</label><select id="cashKind"><option value="IN">ಜಮಾ / ಮೌಲ್ಯ ಹೆಚ್ಚಳ</option><option value="OUT">ಖರ್ಚು / ಮೌಲ್ಯ ಕಡಿತ</option></select></div><div><label>ಮೊತ್ತ ₹</label><input id="cashAmount" type="number" min="0.01" step="0.01"></div><div><label>ವಿವರಣೆ</label><input id="cashNote" maxlength="180"></div></div><button class="admin" onclick="addFinanceTx($('cashAssetKind').value)">ವ್ಯವಹಾರ ಉಳಿಸಿ</button><div class="stats"><div class="stat"><span>ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು</span><strong id="bankBalance">₹0</strong></div><div class="stat"><span>ಹೂಡಿಕೆ ಮೌಲ್ಯ (ದಾಖಲಿಸಿದಂತೆ)</span><strong id="investmentBalance">₹0</strong></div></div><div class="tw"><table><thead><tr><th>ದಿನಾಂಕ</th><th>ವಿಧ</th><th>ವಿವರ</th><th>ಜಮಾ / ಹೆಚ್ಚಳ</th><th>ಪಾವತಿ / ಕಡಿತ</th><th>ಚಾಲ್ತಿ ನಿವ್ವಳ</th></tr></thead><tbody id="cashBookRows"></tbody></table></div></section>
 <section id="v-annualaudit" class="panel view hidden"><h2>Annual Audit / ವಾರ್ಷಿಕ ಲೆಕ್ಕಪರಿಶೋಧನೆ</h2><div class="fg"><div><label>ಹಣಕಾಸು ವರ್ಷ ಆರಂಭದ ವರ್ಷ</label><select id="auditYear"></select></div></div><div class="stats"><div class="stat"><span>ಮಾಸಿಕ ಕಂತುಗಳು</span><strong id="auPremium">₹0</strong></div><div class="stat"><span>ಸಾಲದ ಅಸಲು ನೀಡಿಕೆ</span><strong id="auLoan">₹0</strong></div><div class="stat"><span>ಅಸಲು ಮರುಪಾವತಿ</span><strong id="auPrincipal">₹0</strong></div><div class="stat"><span>ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</span><strong id="auInterest">₹0</strong></div><div class="stat"><span>ಇತರೆ ಆದಾಯ</span><strong id="auIncome">₹0</strong></div><div class="stat"><span>ಇತರೆ ವೆಚ್ಚ</span><strong id="auExpense">₹0</strong></div><div class="stat"><span>ಹಣಕಾಸು ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ</span><strong id="auExtra">₹0</strong></div></div><p class="notice">ಇದು ನಿರ್ವಹಣಾ ಸಾರಾಂಶ ಮಾತ್ರ; ಕಾನೂನುಬದ್ಧ ಆಡಿಟ್ ಪ್ರಮಾಣಪತ್ರವಲ್ಲ. ಮೂಲ ದಾಖಲೆ, ರಸೀದಿ, ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್ಮೆಂಟ್ ಮತ್ತು ನಗದು ಪರಿಶೀಲನೆ ಜೊತೆಗೆ ಲೆಕ್ಕಪರಿಶೋಧಕರು ಪರಿಶೀಲಿಸಬೇಕು.</p><button class="alt" onclick="print()">ವಾರ್ಷಿಕ ವರದಿ Print / PDF</button></section>
@@ -435,8 +434,7 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
    <div><label>Name (English)</label><input id="meNameEn"></div>
    <div><label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label><input id="meMobile" inputmode="numeric" maxlength="10"></div>
    <div><label>ವಿಳಾಸ</label><input id="meAddress"></div>
-   <div><label>ಜನ್ಮ ದಿನಾಂಕ</label><input id="meDob" type="date" max="2026-12-06"></div>
-   <div><label>ಸದಸ್ಯತ್ವ ಪ್ರಾರಂಭ ದಿನಾಂಕ</label><input id="meJoinDate" type="date" max="2026-12-06"></div>
+   <div><label>ಜನ್ಮ ದಿನಾಂಕ</label><input id="meDob" type="date" max="2026-12-04"></div>
    <div><label>ಇಮೇಲ್</label><input id="meEmail" type="email"></div>
   </div>
   <div class="row" style="margin-top:14px"><button type="button" onclick="saveMemberDialog()">ಉಳಿಸಿ</button><button type="button" class="alt" onclick="closeMemberDialog()">ರದ್ದು</button></div>
@@ -575,14 +573,11 @@ function save(){fillRates();scheduleRealtimeCommit()}
 const BACKEND_URL='https://script.google.com/macros/s/AKfycby0Ca5EYo9lyAwRNR2B4wjxrz4enHgzO-8Q0l8DODJAej06v1Vwp_TI3rLD7BO551qs/exec';
 const TOKEN_KEY='ss_session_v2',DRAFT_KEY='ss_conflict_draft_v2',DEV_KEY='ss_device_v2';
 let TOKEN='';
-const inAppsScript=()=>typeof google!=='undefined'&&!!(google.script&&google.script.run);
-const backendReady=()=>inAppsScript()||/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(BACKEND_URL);
+const backendReady=()=>/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(BACKEND_URL);
 async function api(action,payload){
  if(!backendReady())return {ok:false,error:'config'};
- const body=Object.assign({action,token:TOKEN},payload||{});
- if(inAppsScript())return await new Promise(resolve=>{try{google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>resolve({ok:false,error:'network',message:String(e&&e.message||e)})).apiFromClient(body)}catch(e){resolve({ok:false,error:'network',message:String(e&&e.message||e)})}});
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
- try{const r=await fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal});return await r.json()}
+ try{const r=await fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:TOKEN},payload||{})),signal:ctl.signal});return await r.json()}
  catch(e){return {ok:false,error:'network',message:String(e&&e.message||e)}}finally{clearTimeout(tm)}}
 const WEAK_PIN=p=>{p=String(p);if(!/^\d{6}$/.test(p))return false;const d=[...p].map(Number);let up=1,dn=1,sm=1;for(let i=1;i<6;i++){if(d[i]!==d[i-1])sm=0;if(d[i]!==(d[i-1]+1)%10)up=0;if(d[i]!==(d[i-1]+9)%10)dn=0}return !!(sm||up||dn)||p.slice(0,2)===p.slice(2,4)&&p.slice(2,4)===p.slice(4)||p.slice(0,3)===p.slice(3)||p.slice(0,3)===[...p.slice(3)].reverse().join('')||['112233','159753','147258','258369','123789','789456','987123','100000','000001','102030','121314','520520','143143','007007','696969','786786','112211','223344'].includes(p)};
 const pinOk=p=>/^\d{6}$/.test(p)&&!WEAK_PIN(p);
@@ -843,13 +838,11 @@ function purgeMemberData(id){
  if(DB.seeds&&typeof DB.seeds==='object')delete DB.seeds[id];
  DB.members=DB.members.filter(x=>x.id!==id);
 }
-function memberHasFinancialHistory(id){const o=(DB.opening?.members||{})[id]||{},e=o.emi||{};return DB.ledger.some(x=>x.memberId===id)||DB.entries.some(x=>x.memberId===id)||DB.loanTx.some(x=>x.memberId===id)||DB.ifLoans.some(x=>x.memberId===id)||DB.exits.some(x=>x.memberId===id)||DB.joins.some(x=>x.memberId===id)||DB.financialTx.some(x=>x.memberId===id)||[o.premium,o.loan,o.interest,o.ifLoan,e.loan,e.principalPaid].some(x=>n0(x)>0)}
 function deleteMember(id){
  if(!isOwner())return alert(t('ownerOnly'));
  const m=DB.members.find(x=>x.id===id);if(!m)return;
  const label=dispName(m)||'ಈ ಸದಸ್ಯ';
- if(memberHasFinancialHistory(id)){const typed=prompt('ಈ ಸದಸ್ಯರಿಗೆ ಹಣಕಾಸಿನ ಇತಿಹಾಸವಿದೆ. ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿದರೆ ಅವರ ಎಲ್ಲಾ ಹಿಂದಿನ ಕಂತು, ಸಾಲ, EMI, Ledger ಮತ್ತು Audit ಸಂಬಂಧಿತ ಲೆಕ್ಕಗಳು ಅಳಿಯುತ್ತವೆ. ದಾಖಲೆ ಉಳಿಸಬೇಕಾದರೆ Cancel ಮಾಡಿ “ಸದಸ್ಯ ನಿರ್ಗಮನ / Exit” ಬಳಸಿ. ಪರೀಕ್ಷಾ ಡೇಟಾವನ್ನು ಸಂಪೂರ್ಣ ಅಳಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ:');if(typed!=='DELETE')return;if(!confirm(label+' ಅವರ ಎಲ್ಲಾ ಹಣಕಾಸಿನ ದಾಖಲೆಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲು ಖಚಿತವೇ? ಮೊದಲು Backup ತೆಗೆದುಕೊಂಡಿದ್ದೀರಾ?'))return}
- else if(!confirm('ಎಚ್ಚರಿಕೆ: '+label+' ಅವರನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ಹಿಂದಕ್ಕೆ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮೊದಲು Backup ತೆಗೆದುಕೊಂಡಿದ್ದೀರಾ?'))return;
+ if(!confirm('ಎಚ್ಚರಿಕೆ: '+label+' ಅವರನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ? ಅವರ ಎಲ್ಲಾ ಸಂಬಂಧಿತ ಕಂತು/ಪಾವತಿ, ಮಾಸಿಕ Ledger, ಸಾಮಾನ್ಯ ಸಾಲ, EMI, ಬಡ್ಡಿರಹಿತ ಸಾಲ, ಮರುಪಾವತಿ ಮತ್ತು ಆರಂಭಿಕ ಲೆಕ್ಕದ ದಾಖಲೆಗಳೂ ಅಳಿಯುತ್ತವೆ. ಇದನ್ನು ಹಿಂದಕ್ಕೆ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮೊದಲು Backup ತೆಗೆದುಕೊಂಡಿದ್ದೀರಾ?'))return;
  purgeMemberData(id);save();renderAll();
 }
 function deleteLastTwoTestMembers(){
@@ -899,12 +892,9 @@ function addMember(){
  if(!(kn||en)||mob.length!==10){say('uMsg',t('needName'),'err');return}
  if(!pinOk(pin)){say('uMsg',pinMsg(pin),'err');return}
  if(DB.users.some(u=>u.mobile===mob)||DB.members.some(m=>m.mobile===mob)){say('uMsg',t('dupMobile'),'err');return}
- const joinDate=$('uJoinDate')?.value||todayStr();if(!/^\d{4}-\d{2}-\d{2}$/.test(joinDate)||joinDate>todayStr()){say('uMsg','ಸದಸ್ಯತ್ವ ಪ್ರಾರಂಭ ದಿನಾಂಕ ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.','err');return}
- // Only a genuinely new entrant pays the current equal-share entry amount.
- // Imported historical members are explicitly marked by unchecking uNewJoiner.
- const newJoiner=$('uNewJoiner')?$('uNewJoiner').checked:true;
+ // Existing group: collect the current equal-share buy-in before activating the new member.
  let joinRecord=null;const quote=typeof exitCalc==='function'?exitCalc(''):null;
- if(newJoiner&&quote&&quote.count>0&&quote.fund>0.005){
+ if(quote&&quote.count>0&&quote.fund>0.005){
   const due=Math.round(quote.share*100)/100;
   const raw=prompt('ಹೊಸ ಸದಸ್ಯರ ಸಮಾನ ಪಾಲಿನ ಪ್ರವೇಶ ಮೊತ್ತ: ₹'+due+'\nಹಳೆಯ ಸದಸ್ಯರ ಪಾಲು ಕಡಿಮೆಯಾಗದಂತೆ ಈ ಮೊತ್ತವನ್ನು ಗುಂಪಿಗೆ ಪಾವತಿಸಬೇಕು.\nಪಾವತಿಸಿದ ಮೊತ್ತ ನಮೂದಿಸಿ:');
   if(raw===null)return;
@@ -914,16 +904,14 @@ function addMember(){
  }
  const id='M'+rid(),photoFile=$('uPhoto').files[0],sl=DB.members.reduce((a,m)=>Math.max(a,m.sl||0),0)+1;
  const finish=async photo=>{
-  DB.members.push({id,name:kn||en,nameKn:kn,nameEn:en,sl,mobile:mob,address:$('uAddr').value.trim(),dob:$('uDob').value||'',email:$('uEmail').value.trim(),photo:photo||'',status:'ACTIVE',joinedAt:joinDate});
+  DB.members.push({id,name:kn||en,nameKn:kn,nameEn:en,sl,mobile:mob,address:$('uAddr').value.trim(),dob:$('uDob').value||'',email:$('uEmail').value.trim(),photo:photo||'',status:'ACTIVE',joinedAt:todayStr()});
   if(joinRecord){joinRecord.memberId=id;DB.joins.push(joinRecord);
    if(DB.opening&&DB.opening.asOf===joinRecord.year+'-'+String(joinRecord.month).padStart(2,'0'))DB.opening.cash=r2(n0(DB.opening.cash)+n0(joinRecord.amount))
   }
-  // Create a zero opening row for the new member; historical values can then be entered in Settings.
-  if(DB.opening&&DB.opening.asOf){DB.opening.members=DB.opening.members||{};DB.opening.members[id]={premium:0,loan:0,interest:0,ifLoan:0,emi:{loan:0,emi:0,count:0,paid:0}};rebuildMemberFromOpening(id,DB.opening.asOf);chain()}
-  else{const last=latest();if(last&&memberJoinedBy(DB.members[DB.members.length-1],last.year,last.month)&&!DB.ledger.some(r=>r.memberId===id&&r.year===last.year&&r.month===last.month)){const row={id:'L-'+id+'-'+last.year+'-'+last.month,memberId:id,month:last.month,year:last.year,chit:0,installment:monthlyFor(last.year,last.month),principal:0,interest:0,tour:0,balance:0,extra:0,rate:rateOf(last.month===1?last.year-1:last.year,last.month===1?12:last.month-1),loanType:'REG',auto:true};DB.ledger.push(row);chain();syncLedger(row)}}
+  // Historical opening data is entered in Settings; the next save backfills missing ledger months safely.
   DB.users.push({mobile:mob,name:kn||en,role:'MEMBER',setPin:pin,status:'ACTIVE',memberId:id});save();
   const r=await pushNow();if(!r.ok){say('uMsg',errText(r),'err');return}
-  ['uName','uNameEn','uMobile','uAddr','uEmail','uPin','uDob','uJoinDate'].forEach(i=>$(i).value='');if($('uNewJoiner'))$('uNewJoiner').checked=true;$('uPhoto').value='';
+  ['uName','uNameEn','uMobile','uAddr','uEmail','uPin','uDob'].forEach(i=>$(i).value='');$('uPhoto').value='';
   say('uMsg',t('created'),'ok');renderAll()
  };
  if(photoFile)shrinkPhoto(photoFile,finish);else finish('');
@@ -1138,9 +1126,6 @@ function ledRows(mo,yr){return DB.ledger.filter(r=>r.month===mo&&r.year===yr).so
 let LMODE='entry';
 function setMode(m){if(m==='view'&&LMODE==='entry'&&canEdit()&&ledSaveAll(true)===false)return;LMODE=m;renderAll()}
 const latest=()=>DB.ledger.slice().sort((a,b)=>b.year-a.year||b.month-a.month)[0];
-const monthIndex=(y,m)=>Number(y)*12+Number(m);
-const memberJoinIndex=m=>{const d=(m&&m.joinedAt)||'';return /^\d{4}-\d{2}/.test(d)?monthIndex(Number(d.slice(0,4)),Number(d.slice(5,7))):0};
-const memberJoinedBy=(m,y,mo)=>memberJoinIndex(m)<=monthIndex(y,mo);
 function canEdit(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);return isAdmin()&&LMODE==='entry'&&monthAllowed(mo,yr)&&hasLedger(yr,mo)}
 function chain(){DB.ledger.slice().sort((a,b)=>a.year*12+a.month-b.year*12-b.month).forEach(r=>{if(!r.auto)return;const k=r.year*12+r.month;
  const p=DB.ledger.filter(x=>x.memberId===r.memberId&&x.year*12+x.month<k).sort((a,b)=>b.year*12+b.month-a.year*12-a.month)[0];
@@ -1156,7 +1141,7 @@ function delMonth(){const L=latest();if(!L||!isAdmin())return;const m=L.month,y=
 function renderLedger(){
  fillRates();chain();
  fillLedgerSel();
- const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rows=ledRows(mo,yr),adm=canEdit(),commonEdit=isAdmin()&&monthAllowed(mo,yr)&&rows.length>0;
+ const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rows=ledRows(mo,yr),adm=canEdit(),commonEdit=isAdmin()&&monthAllowed(mo,yr)&&rows.length>0,loanMap=loanClosingMap();
  document.querySelectorAll('#v-ledger .loanbox,#v-ledger .ent').forEach(e=>e.classList.toggle('hidden',!adm));
  const saveSheetBtn=document.querySelector('#v-ledger [onclick="ledSaveAll()"]');if(saveSheetBtn)saveSheetBtn.classList.toggle('hidden',!(adm||commonEdit));
  $('mdEntry').className=LMODE==='entry'?'':'alt';$('mdView').className=LMODE==='view'?'':'alt';
@@ -1168,11 +1153,11 @@ function renderLedger(){
  const inp=(r,k,v)=>`<input type="number" min="0" step="0.01" inputmode="decimal" aria-label="${k}" data-c="${k}" data-r="${r.id}" value="${v}" oninput="this.dataset.touched=1;ledCalc()">`;
  const rb=$('lgRate');if(document.activeElement!==rb){rb.value=rateOf(yr,mo);delete rb.dataset.touched}rb.disabled=!commonEdit;const kb=$('lgKantu');if(document.activeElement!==kb){kb.value=rows.length?monthlyFor(yr,mo):'';delete kb.dataset.touched}kb.disabled=!commonEdit;
  let h=rows.map(r=>{const m=DB.members.find(x=>x.id===r.memberId),other=LANG==='kn'?(m&&m.nameEn):(m&&m.nameKn);
-  S.chit+=n0(r.chit);S.inst+=n0(r.installment);S.prin+=n0(r.principal);S.int+=n0(r.interest);S.tot+=n0(r.total);S.bal+=n0(r.balance)+n0(r.extra);
+  const closingLoan=n0(loanMap.get(r.id));S.chit+=n0(r.chit);S.inst+=n0(r.installment);S.prin+=n0(r.principal);S.int+=n0(r.interest);S.tot+=n0(r.total);S.bal+=closingLoan;
   const mm=r.printedTotal!==undefined&&r.printedTotal!==r.total;
   const tag=r.emi?`<small class="k">${adm?`<a onclick="ledEdit('${r.id}')">`:'<span>'}EMI ${r.emi.paid}/${r.emi.count} · ${fm(r.emi.emi)}${adm?'</a>':'</span>'}</small>`:'';
-  const bal=fm(n0(r.balance)+n0(r.extra));
-  const editable=adm&&!r.emi;return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${editable?inp(r,'prin',r.principal):fm(r.principal)}</td><td class="n"><span id="li_${r.id}">${editable?inp(r,'int',r.interest):(r.interest?fm(r.interest):'')}</span>${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b></td><td class="n">${editable?inp(r,'bal',r.balance):bal}</td></tr>`}).join('');
+  const bal=fm(closingLoan);
+  const editable=adm&&!r.emi;return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${editable?inp(r,'prin',r.principal):fm(r.principal)}</td><td class="n"><span id="li_${r.id}">${editable?inp(r,'int',r.interest):(r.interest?fm(r.interest):'')}</span>${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b></td><td class="n"><b id="lb_${r.id}">${bal}</b></td></tr>`}).join('');
  if(rows.length)h+=`<tr class="tot"><td></td><td>${t('totalCol')}</td><td class="n">${fm(S.chit)}</td><td class="n" id="ls_inst">${fm(S.inst)}</td><td class="n" id="ls_prin">${fm(S.prin)}</td><td class="n" id="ls_int">${fm(S.int)}</td><td class="n"><span id="ls_tot">${fm(S.tot)}</span></td><td class="n" id="ls_bal">${fm(S.bal)}</td></tr>`;
  $('lgRows').innerHTML=h||`<tr><td colspan="8">${t('noData')}</td></tr>`;
  renderTx(mo,yr,rows);renderFix();
@@ -1250,27 +1235,46 @@ function addRepay(){const l=DB.ifLoans.find(x=>x.id===$('rpLoan').value),amt=Num
  (l.repayments=l.repayments||[]).push({id:'R'+rid(),month:mo,year:yr,amount:amt});save();$('rpAmt').value='';say('rpMsg',t('saved'),'ok');renderAll()}
 function csvIf(){dl('interest_free_loans.csv',csv([['Borrower (Kannada)','Borrower (English)','Given month','Given year','Amount','Repaid','Balance','Reason (Kannada)','Reason (English)']].concat(DB.ifLoans.map(l=>{const m=l.memberId&&DB.members.find(x=>x.id===l.memberId);return [m?(m.nameKn||m.name):l.other,m?(m.nameEn||''):l.other,l.month,l.year,l.amount,ifPaid(l),l.amount-ifPaid(l),l.reasonKn||l.reason||'',l.reasonEn||l.reason||'']}))),'text/csv')}
 const emiAmt=e=>e?n0(e.emi):0;
-const r2=x=>Math.round((Number(x)||0)*100)/100;
-// principalPaid, when supplied in Historical Opening, is the actual amount already repaid.
-// Older records without it retain the original equal-principal-by-installment calculation.
-const emiOut=e=>e?Math.max(0,r2(n0(e.loan)-(e.principalPaid!==undefined&&e.principalPaid!==null?n0(e.principalPaid):r2(n0(e.loan)*n0(e.paid)/Math.max(1,n0(e.count)))))):0;
-const emiPrin=(e,k)=>{if(!e||n0(e.paid)>=n0(e.count))return 0;if(e.principalPaid!==undefined)return r2(emiOut(e)/Math.max(1,n0(e.count)-n0(e.paid)));return r2(r2(e.loan*k/e.count)-r2(e.loan*(k-1)/e.count))};
-const emiOn=r=>!!(r.emi&&r.emi.paid<r.emi.count&&emiOut(r.emi)>0.005);
+const r2=x=>Math.round(x*100)/100;
+const emiPrin=(e,k)=>r2(r2(e.loan*k/e.count)-r2(e.loan*(k-1)/e.count));
+const emiOut=e=>e?r2(e.loan-r2(e.loan*e.paid/e.count)):0;
+const emiOn=r=>!!(r.emi&&r.emi.paid<r.emi.count);
 const eInt=r=>r.eint!==undefined?n0(r.eint):r.emi&&r.emi.paid>0?n0(r.eint!==undefined?r.eint:r.interest):0;
 const ePr=r=>r.eprin!==undefined?n0(r.eprin):r.emi&&r.emi.paid>0?n0(r.eprin!==undefined?r.eprin:r.principal):0;
-const regBal=(r,bal)=>Math.max(0,r2(bal-(r.emi?emiOut(r.emi):0)));
+const regBal=(r,bal)=>Math.max(0,r2(bal-(r.emi&&r.emi.paid>0?emiOut(r.emi):0)));
+// Per-member closing loan balance: previous closing + this month's new loans - all principal repaid.
+function loanClosingMap(overrides={}){
+ const out=new Map(),groups=new Map();
+ DB.ledger.slice().sort((a,b)=>a.year*12+a.month-b.year*12-b.month).forEach(r=>{if(!groups.has(r.memberId))groups.set(r.memberId,[]);groups.get(r.memberId).push(r)});
+ for(const [mid,rows] of groups){
+  const first=rows[0],op=DB.opening&&DB.opening.members&&DB.opening.members[mid];
+  const asOf=DB.opening&&DB.opening.asOf?Number(DB.opening.asOf.slice(0,4))*12+Number(DB.opening.asOf.slice(5,7)):0;
+  const firstKey=first.year*12+first.month;
+  let balance;
+  if(op&&asOf>0&&asOf<firstKey){const e=op.emi&&n0(op.emi.loan)>0?op.emi:null;balance=Math.max(0,r2(n0(op.loan)+(e?emiOut(e):0)));}
+  else{
+   const payClose=DB.loanTx.filter(x=>x.rowId===first.id&&x.memberId===mid&&(x.kind==='PAY'||x.kind==='CLOSE')).reduce((a,x)=>a+n0(x.amount),0);
+   const automaticPrincipal=(first.eprin!==undefined?n0(first.eprin):(first.emi&&first.emi.paid>0?Math.max(0,r2(n0(first.principal)-payClose)):0))+payClose;
+   balance=Math.max(0,r2(n0(first.balance)+automaticPrincipal));
+  }
+  rows.forEach(r=>{const v=overrides[r.id]||{},principal=v.prin!==undefined?n0(v.prin):n0(r.principal),added=n0(r.extra);
+   balance=Math.max(0,r2(balance+added-principal));out.set(r.id,balance);
+  });
+ }
+ return out;
+}
 const rateKey=(y,m)=>y+'-'+m;
 const rateOf=(y,m)=>{const v=(DB.rates||{})[rateKey(y,m)];if(v!==undefined)return v;const r=DB.ledger.find(x=>x.year===y&&x.month===m&&!x.emi&&x.interest>0);return r&&r.rate!==undefined?r.rate:n0(DB.settings.rate)};
 const emiTag=r=>(r.loanType==='EMI'&&r.emi)?`<small class="k">EMI ${r.emi.paid}/${r.emi.count} · ${fm(r.emi.emi)}</small>`:'';
 function monthlyFor(y,m){const k=y+'-'+String(m).padStart(2,'0');let a=DB.settings.monthly;(DB.settings.monthlyHistory||[]).slice().sort((x,z)=>x.from<z.from?-1:1).forEach(h=>{if(h.from<=k)a=h.amount});return a}
-function emiForm(){const e={loan:n0($('lELoan').value),emi:n0($('lEEmi').value),count:n0($('lECount').value)||1,paid:n0($('lEPaid').value)},old=DB.ledger.find(x=>x.id===LEDIT)?.emi;if(old&&old.principalPaid!==undefined)e.principalPaid=old.principalPaid;return e}
-function emiTxt(){if($('lType').value!=='EMI'){$('emiAmtTxt').textContent='';return}const e=emiForm(),left=Math.max(0,e.count-e.paid),remain=e.principalPaid!==undefined?Math.max(0,e.loan-e.principalPaid):r2(e.loan*left/Math.max(1,e.count)),tot=r2(e.emi*left),it=r2(tot-remain);
- $('emiAmtTxt').textContent=`ಉಳಿದ EMI: ${money(e.emi)} × ${left} = ${money(tot)} · ಉಳಿದ ಅಸಲು: ${money(remain)} · ಉಳಿದ ಬಡ್ಡಿ: ${money(it)}`}
+function emiForm(){return {loan:n0($('lELoan').value),emi:n0($('lEEmi').value),count:n0($('lECount').value)||1,paid:n0($('lEPaid').value)}}
+function emiTxt(){if($('lType').value!=='EMI'){$('emiAmtTxt').textContent='';return}const e=emiForm(),tot=r2(e.emi*e.count),it=r2(tot-e.loan);
+ $('emiAmtTxt').textContent=`${t('emiAmt')}: ${money(e.emi)} × ${e.count} = ${money(tot)} · ${t('emiInterest')}: ${money(it)}${e.loan>0?' ('+(Math.round(it/e.loan*10000)/100)+'%)':''}`}
 function ledTypeChg(){$('emiBox').classList.toggle('hidden',$('lType').value!=='EMI');emiTxt()}
 function emiSuggest(){const loan=n0($('lELoan').value),n=n0($('lECount').value)||1;$('lEEmi').value=r2(loan*(1+n0(DB.settings.emiRate)/100)/n);emiTxt()}
 function ledAuto(){
- if($('lType').value==='EMI'){const e=emiForm(),k=Math.min(Math.max(e.paid,1),e.count),p=emiPrin(e,k),r=DB.ledger.find(x=>x.id===LEDIT),bal=n0($('lBal').value),oldEmi=r?.emi?emiOut(r.emi):0,reg=r?.emi?Math.max(0,r2(bal-oldEmi)):0;
-  $('lBal').value=r2(reg+emiOut(e));$('lPrin').value=p;$('lInt').value=r2(e.emi-p+reg*n0(DB.settings.rate)/100);emiTxt()}
+ if($('lType').value==='EMI'){const e=emiForm(),k=Math.min(Math.max(e.paid,1),e.count),p=emiPrin(e,k);
+  $('lPrin').value=p;$('lInt').value=r2(e.emi-p);$('lBal').value=Math.max(0,r2(e.loan-r2(e.loan*e.paid/e.count)));emiTxt()}
  else{$('lInt').value=Math.round((n0($('lBal').value)+n0($('lPrin').value))*n0(DB.settings.rate))/100}}
 function ledVals(){const map={},kt=$('lgKantu'),rate=n0($('lgRate').value),rc=!!$('lgRate').dataset.touched;
  document.querySelectorAll('#lgRows input[data-r]').forEach(i=>{const o=map[i.dataset.r]=map[i.dataset.r]||{};o[i.dataset.c]=i.value===''?0:Number(i.value);if(i.dataset.touched&&i.dataset.c==='bal')o.recalc=true});
@@ -1279,9 +1283,9 @@ function ledVals(){const map={},kt=$('lgKantu'),rate=n0($('lgRate').value),rc=!!
   for(const id in map){const r=DB.ledger.find(x=>x.id===id),v=map[id];v.rate=rate;v.inst=kt.dataset.touched?n0(kt.value):n0(r.installment);v.prin=v.prin===undefined?n0(r.principal):n0(v.prin);
   v.int=(v.recalc||rc)?r2(eInt(r)+(regBal(r,v.bal)+Math.max(0,r2(v.prin-ePr(r)-n0(r.eclose))))*rate/100):n0(r.interest);v.tot=r2(v.inst+v.prin+v.int+n0(r.tour))}
  return map}
-function ledCalc(){const map=ledVals(),S={inst:0,prin:0,int:0,tot:0,bal:0};
- for(const id in map){const v=map[id],r=DB.ledger.find(x=>x.id===id);$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';
-  S.inst+=v.inst;S.prin+=v.prin;S.int+=v.int;S.tot+=v.tot;S.bal+=v.bal+n0(r.extra)}
+function ledCalc(){const map=ledVals(),loanMap=loanClosingMap(map),S={inst:0,prin:0,int:0,tot:0,bal:0};
+ for(const id in map){const v=map[id];$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';const lb=$('lb_'+id);if(lb)lb.textContent=fm(loanMap.get(id));
+  S.inst+=v.inst;S.prin+=v.prin;S.int+=v.int;S.tot+=v.tot;S.bal+=n0(loanMap.get(id))}
  for(const k in S){const el=$('ls_'+k);if(el)el.textContent=fm(r2(S[k]))}}
 function ledSaveAll(silent){
  const map=ledVals(),mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rate=Number($('lgRate').value);
@@ -1359,7 +1363,7 @@ function renderExit(){const c0=exitCalc('');if(!c0){$('exRows').innerHTML='<tr><
  if(c0.act.some(m=>m.id===cur))sel.value=cur;const c=exitCalc(sel.value);
  const row=(k,v,b)=>`<tr${b?' class="tot"':''}><td>${t(k)}</td><td class="n">${v}</td></tr>`;
  $('exRows').innerHTML=row('sCashNow',money(c.cash))+row('ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು',money(c.bank))+row('ಹೂಡಿಕೆ ಮೌಲ್ಯ',money(c.investments))+row('sLoanOut',money(c.loans))+row('exIfAll',money(c.ifl))+row('exFund',money(c.fund),1)+row('exCount',c.count)+row('exShare',money(c.share),1)+row('exReg','− '+money(c.reg))+row('exEmi','− '+money(c.emi))+row('ಹಿಂದಿನ ಬಾಕಿ ಬಡ್ಡಿ','− '+money(c.interest))+row('exIf','− '+money(c.ifMine))+row(c.net>=0?'exGive':'exTake',money(Math.abs(c.net)),1);
- $('exHist').innerHTML=(DB.opening?`<p><b>ಹಳೆಯ ಆರಂಭಿಕ ಸ್ಥಿತಿ (${esc(DB.opening.asOf)}):</b> ${money(Object.values(DB.opening.members||{}).reduce((a,v)=>a+n0(v.premium),0))} ಒಟ್ಟು ಕಂತು; ${money(Object.values(DB.opening.members||{}).reduce((a,v)=>a+n0(v.loan)+emiOut(v.emi),0))} ಸಾಲ/EMI ಬಾಕಿ.</p>`:'')+DB.exits.map(x=>`<p>${esc(memName(x.memberId))} — ${t('months')[x.month-1]} ${x.year}: ${money(x.net)}</p>`).join('')}
+ $('exHist').innerHTML=(DB.opening?`<p><b>ಹಳೆಯ ಆರಂಭಿಕ ಸ್ಥಿತಿ (${esc(DB.opening.asOf)}):</b> ${money(Object.values(DB.opening.members||{}).reduce((a,v)=>a+n0(v.premium),0))} ಒಟ್ಟು ಕಂತು; ${money(Object.values(DB.opening.members||{}).reduce((a,v)=>a+n0(v.loan)+n0(v.emi?.loan)-n0(v.emi?.loan)*n0(v.emi?.paid)/Math.max(1,n0(v.emi?.count)),0))} ಸಾಲ/EMI ಬಾಕಿ.</p>`:'')+DB.exits.map(x=>`<p>${esc(memName(x.memberId))} — ${t('months')[x.month-1]} ${x.year}: ${money(x.net)}</p>`).join('')}
 function doExit(){if(!isAdmin())return;const id=$('exMember').value,c=exitCalc(id),m=DB.members.find(x=>x.id===id);if(!c||!c.r||!m)return;
  if(c.net>c.cash){alert(t('exNoCash'));return}
  if(!confirm(memName(id)+': '+t(c.net>=0?'exGive':'exTake')+' '+money(Math.abs(c.net))+'. '+t('exQ')))return;
@@ -1401,7 +1405,7 @@ function fixSave(){if(!isAdmin())return;const [mo,yr]=curM(),a=age(mo,yr),f=$('f
  save();$('fxV').value='';$('fxR').value='';renderAll();say('fxMsg',t('saved'),'ok')}
 const FL={installment:'instMonthly',principal:'loanPrin',balance:'remLoan',extra:'newTag',interest:'loanInt'};
 function editedCopy(){const [mo,yr]=curM(),E=DB.edits.filter(e=>e.month===mo&&e.year===yr),rows=ledRows(mo,yr),ids=new Set(E.map(e=>e.memberId));
- const body=rows.map(r=>`<tr${ids.has(r.memberId)?' class="chg"':''}><td>${slOf(r.memberId)<999?slOf(r.memberId):''}</td><td>${esc(memName(r.memberId))}${ids.has(r.memberId)?' *':''}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${fm(r.balance)}${r.extra?' +'+fm(r.extra):''}</td><td class="n">${fm(r.interest)}</td><td class="n">${fm(r.total)}</td></tr>`).join('');
+ const loanMap=loanClosingMap(),body=rows.map(r=>`<tr${ids.has(r.memberId)?' class="chg"':''}><td>${slOf(r.memberId)<999?slOf(r.memberId):''}</td><td>${esc(memName(r.memberId))}${ids.has(r.memberId)?' *':''}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${fm(loanMap.get(r.id))}</td><td class="n">${fm(r.interest)}</td><td class="n">${fm(r.total)}</td></tr>`).join('');
  const log=E.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(memName(e.memberId))}</td><td>${t(FL[e.field])}: ${fm(e.old)} → <b>${fm(e.val)}</b></td><td>${esc(e.reason)}</td><td>${esc(e.by)}</td></tr>`).join('');
  const o=document.createElement('div');o.id='viewer';o.innerHTML=`<div class="vbar"><button onclick="printViewer()">${t('pdf')}</button> <button onclick="$('viewer').remove()">✕ ${t('close')}</button></div><div class="vpage"><h2>${esc(gName())} — ${t('editCopy')}: ${t('months')[mo-1]} ${yr}</h2><table><thead><tr><th>#</th><th>${t('name')}</th><th>${t('chitTotal')}</th><th>${t('instMonthly')}</th><th>${t('remLoan')}</th><th>${t('loanInt')}</th><th>${t('totalCol')}</th></tr></thead><tbody>${body}</tbody></table><h3>${t('editList')}</h3><table><thead><tr><th>${t('date')}</th><th>${t('member')}</th><th>${t('fixField')}</th><th>${t('fixWhy')}</th><th>Admin</th></tr></thead><tbody>${log}</tbody></table></div>`;
  document.body.appendChild(o)}
@@ -1416,26 +1420,26 @@ function renderTx(mo,yr,rows){const sel=$('txMember'),cur=sel.value;
 function emiPlan(){const a=n0($('txAmt').value),n=Math.floor(n0($('txN').value)),p=n0($('txERate').value);return {a,n,p,emi:n>=1?r2(a*(1+p/100)/n):0}}
 function txChg(){const k=$('txKind').value;document.querySelectorAll('.txE').forEach(e=>e.classList.toggle('hidden',k!=='EMI'));
  const r=txRow(),a=n0($('txAmt').value);let h=r?`${t('curBal')}: ${money(n0(r.balance)+n0(r.extra))}`:t('txNoSheet');
- $('txAmt').disabled=k==='CLOSE';if(k==='CLOSE'&&r)h+=r.emi&&emiOn(r)?` · ${t('txClose')}: ${money(emiOut(r.emi))}`:' · '+t('noEmi');
+ $('txAmt').disabled=k==='CLOSE';if(k==='CLOSE'&&r)h+=r.emi&&r.emi.paid>0&&emiOn(r)?` · ${t('txClose')}: ${money(emiOut(r.emi))}`:' · '+t('noEmi');
  if(r&&a>0&&k!=='CLOSE'){if(k==='EMI'){const e=emiPlan();if(e.n>=1){const pr=emiPrin({loan:a,count:e.n},1);h+=` · EMI ${money(e.emi)} × ${e.n} (${t('prinTag')} ${money(pr)} + ${t('loanInt')} ${money(r2(e.emi-pr))}) · ${t('emiInterest')} ${money(r2(a*e.p/100))} · ${t('nextMonth')}`}}
   else if(k==='REG'){const b=n0(r.balance)+n0(r.extra)+a;h+=` → ${money(b)} · ${t('nextMonth')}`}
   else h+=` → ${money(r2(n0(r.balance)-a))}`}
  $('txPrev').textContent=h}
 function txAdd(){if(ledSaveAll(true)===false)return;
  const r=txRow(),k=$('txKind').value;let a=n0($('txAmt').value);const err=m=>say('txMsg',t(m),'err');
- if(!r)return err('txNoSheet');if(k==='CLOSE'){if(!(r.emi&&emiOn(r)))return err('noEmi');a=emiOut(r.emi)}if(!(a>0)||!isFinite(a))return err('badPay');if(laterSheet(r.month,r.year))return err('txOld');
+ if(!r)return err('txNoSheet');if(k==='CLOSE'){if(!(r.emi&&r.emi.paid>0&&emiOn(r)))return err('noEmi');a=emiOut(r.emi)}if(!(a>0)||!isFinite(a))return err('badPay');if(laterSheet(r.month,r.year))return err('txOld');
  const x={id:'T'+rid(),rowId:r.id,memberId:r.memberId,month:r.month,year:r.year,kind:k,amount:a,prevRate:r.rate};
- if(k==='CLOSE'){x.amount=a;x.prevPaid=r.emi.paid;x.prevPrincipalPaid=r.emi.principalPaid;r.eint=eInt(r);r.eprin=ePr(r);r.eclose=a;r.principal=r2(n0(r.principal)+a);r.balance=Math.max(0,r2(n0(r.balance)-a));r.emi={...r.emi,paid:r.emi.count,principalPaid:r.emi.loan};r.closed=true}
+ if(k==='CLOSE'){x.amount=a;x.prevPaid=r.emi.paid;r.eint=eInt(r);r.eprin=ePr(r);r.eclose=a;r.principal=r2(n0(r.principal)+a);r.balance=Math.max(0,r2(n0(r.balance)-a));r.emi={...r.emi,paid:r.emi.count};r.closed=true}
  else if(k==='PAY'){if(a>regBal(r,n0(r.balance))+0.005)return err('txOver');r.principal=r2(n0(r.principal)+a);r.balance=r2(n0(r.balance)-a)}
  else if(k==='REG')r.extra=r2(n0(r.extra)+a);
  else{const e=emiPlan();if(emiOn(r))return err('txEmiBusy');if(!(e.n>=1)||!(e.p>=0))return err('badPay');
   x.emi=e.emi;x.count=e.n;x.prevEmi=r.emi||null;x.prevType=r.loanType||'REG';
   if(r.emi){r.eint=eInt(r);r.eprin=ePr(r)}
-  r.extra=r2(n0(r.extra)+a);r.loanType='EMI';r.emi={loan:a,emi:e.emi,count:e.n,paid:0,principalPaid:0};}
+  r.extra=r2(n0(r.extra)+a);r.loanType='EMI';r.emi={loan:a,emi:e.emi,count:e.n,paid:0};}
  delete r.printedTotal;DB.loanTx.push(x);syncLedger(r);save();$('txAmt').value='';renderAll();say('txMsg',t('saved'),'ok')}
 function txDel(id){if(ledSaveAll(true)===false)return;const x=DB.loanTx.find(v=>v.id===id),r=x&&DB.ledger.find(v=>v.id===x.rowId);if(!x)return;
  if(laterSheet(x.month,x.year)){alert(t('txOld'));return}if(!confirm(t('confirmDel')))return;
- if(r){if(x.kind==='CLOSE'){r.principal=r2(n0(r.principal)-x.amount);r.balance=r2(n0(r.balance)+x.amount);r.emi={...r.emi,paid:x.prevPaid};if(x.prevPrincipalPaid===undefined)delete r.emi.principalPaid;else r.emi.principalPaid=x.prevPrincipalPaid;delete r.eclose;delete r.closed}
+ if(r){if(x.kind==='CLOSE'){r.principal=r2(n0(r.principal)-x.amount);r.balance=r2(n0(r.balance)+x.amount);r.emi={...r.emi,paid:x.prevPaid};delete r.eclose;delete r.closed}
   else if(x.kind==='PAY'){r.principal=Math.max(0,r2(n0(r.principal)-x.amount));r.balance=r2(n0(r.balance)+x.amount)}
   else{r.extra=Math.max(0,r2(n0(r.extra)-x.amount));if(x.kind==='EMI'){r.loanType=x.prevType;if(x.prevEmi)r.emi=x.prevEmi;else delete r.emi}}
   syncLedger(r)}
@@ -1450,10 +1454,9 @@ function ledCancel(){LEDIT=null;$('lgForm').classList.add('hidden')}
 function ledSave(){const r=DB.ledger.find(x=>x.id===LEDIT);if(!r)return;
  const v=['lPrin','lInt','lBal','lExtra'].map(i=>Number($(i).value||0));
  if(v.some(x=>!isFinite(x)||x<0)){say('lgMsg',t('badPay'),'err');return}
- const oldEprin=r.emi?ePr(r):0,oldEmiOut=r.emi?emiOut(r.emi):0;
- if($('lType').value==='EMI'){const e=emiForm(),left=Math.max(0,e.count-e.paid),remain=e.principalPaid!==undefined?e.loan-e.principalPaid:e.loan*left/Math.max(1,e.count);if(!(e.loan>0)||!(e.emi>0)||!Number.isInteger(e.count)||e.count<1||!Number.isInteger(e.paid)||e.paid<0||e.paid>e.count||e.principalPaid!==undefined&&(e.principalPaid<0||e.principalPaid>e.loan+0.005)||e.emi*left<remain-0.005){say('lgMsg',t('emiBad')+' — ಪಾವತಿಸಿದ ಅಸಲು ಪರಿಶೀಲಿಸಿ.','err');return}const regularPart=r.emi?Math.max(0,r2(v[2]-oldEmiOut)):0;v[2]=r2(regularPart+emiOut(e));r.loanType='EMI';r.emi=e}else{r.loanType='REG';delete r.emi}
+ if($('lType').value==='EMI'){const e=emiForm();if(!(e.loan>0)||!(e.emi>0)||!(e.count>=1)||e.paid<0||e.paid>e.count||e.emi*e.count<e.loan-0.005){say('lgMsg',t('emiBad'),'err');return}r.loanType='EMI';r.emi=e}else{r.loanType='REG';delete r.emi}
  [r.principal,r.interest,r.balance,r.extra]=v;delete r.printedTotal;r.edited=true;
- if(r.emi){r.eprin=Math.min(r.principal,oldEprin||0);r.eint=Math.min(r.interest,r2(r.emi.emi-r.eprin))}else{delete r.eprin;delete r.eint}
+ if(r.emi){r.eprin=Math.min(r.principal,r.emi.paid>0?emiPrin(r.emi,r.emi.paid):0);r.eint=Math.min(r.interest,r2(r.emi.emi-r.eprin))}else{delete r.eprin;delete r.eint}
  syncLedger(r);save();ledCancel();renderAll()}
 function genMonth(){
  const L=latest();let mo=Number($('lgMonth').value),yr=Number($('lgYear').value);
@@ -1462,7 +1465,7 @@ function genMonth(){
  if(L){if(canEdit()&&ledSaveAll(true)===false)return;mo=L.month%12+1;yr=L.year+(L.month===12?1:0);
   if(![...$('lgYear').options].some(o=>+o.value===yr))$('lgYear').add(new Option(yr,yr));$('lgMonth').value=mo;$('lgYear').value=yr;LMODE='entry'}
  if(!monthAllowed(mo,yr)){alert(monthError);return}
- const existing=ledRows(mo,yr),act=DB.members.filter(m=>m.status==='ACTIVE'&&memberJoinedBy(m,yr,mo));
+ const existing=ledRows(mo,yr),act=DB.members.filter(m=>m.status==='ACTIVE');
  const blank=m=>{const r={id:'L-'+m.id+'-'+yr+'-'+mo,memberId:m.id,month:mo,year:yr,chit:0,installment:monthlyFor(yr,mo),principal:0,interest:0,tour:0,balance:0,extra:0,rate:n0(DB.settings.rate),loanType:'REG',auto:true};DB.ledger.push(r);syncLedger(r)};
  if(existing.length){const miss=act.filter(m=>!existing.some(r=>r.memberId===m.id));if(!miss.length){alert(t('lgExists'));return}if(!confirm(t('lgAddMissing')))return;miss.forEach(blank);save();renderAll();return}
  const pm=mo===1?12:mo-1,py=mo===1?yr-1:yr;let prev=ledRows(pm,py);
@@ -1473,9 +1476,9 @@ function genMonth(){
  if(!prev.length){if(!act.length){alert(t('noData'));return}if(!confirm(t('lgBlank')))return;act.forEach(blank);save();renderAll();return}
  if(!confirm(t('lgGenConfirm')+' — '+t('months')[mo-1]+' '+yr))return;
  const rate=rateOf(py,pm);DB.rates[rateKey(yr,mo)]=rate;
- prev.filter(p=>act.some(m=>m.id===p.memberId)||n0(p.balance)+n0(p.extra)>0).forEach(p=>{let emi=p.emi&&p.emi.paid<p.emi.count&&emiOut(p.emi)>0.005?{...p.emi}:null;
+ prev.filter(p=>act.some(m=>m.id===p.memberId)||n0(p.balance)+n0(p.extra)>0).forEach(p=>{let emi=p.emi&&p.emi.paid<p.emi.count?{...p.emi}:null;
   let bal=r2(n0(p.balance)+n0(p.extra)),prin=0,eint=0;const reg=Math.max(0,r2(bal-emiOut(emi)));
-  if(emi){const k=emi.paid+1;prin=emiPrin(emi,k);eint=r2(emi.emi-prin);bal=Math.max(0,r2(bal-prin));emi.paid=k;if(emi.principalPaid!==undefined)emi.principalPaid=r2(n0(emi.principalPaid)+prin)}
+  if(emi){const k=emi.paid+1;prin=emiPrin(emi,k);eint=r2(emi.emi-prin);bal=Math.max(0,r2(bal-prin));emi.paid=k}
   const r={id:'L-'+p.memberId+'-'+yr+'-'+mo,memberId:p.memberId,month:mo,year:yr,chit:p.chit,installment:monthlyFor(yr,mo),principal:prin,interest:r2(eint+reg*rate/100+n0(p.openingInterest)),tour:0,balance:bal,extra:0,rate,loanType:emi?'EMI':'REG',auto:true};
   if(emi){r.emi=emi;r.eint=eint;r.eprin=prin}DB.ledger.push(r);syncLedger(r)});
  act.filter(m=>!prev.some(p=>p.memberId===m.id)).forEach(blank);
@@ -1486,11 +1489,11 @@ function renderOpeningBalances(){
  if(as&&document.activeElement!==as)as.value=o.asOf||'';
  if(cash&&document.activeElement!==cash)cash.value=o.cash??'';
  const rows=DB.members.filter(m=>m.status==='ACTIVE');
- $('opRows').innerHTML=rows.map(m=>{const v=(o.members||{})[m.id]||{},e=v.emi||{};const field=(f,val,step)=>`<input type="number" min="0" step="${step||'0.01'}" inputmode="decimal" data-op="${m.id}" data-f="${f}" value="${val===undefined||val===null?'':n0(val)}">`;return `<tr><td>${esc(dispName(m))}</td><td>${field('premium',v.premium)}</td><td>${field('loan',v.loan)}</td><td>${field('interest',v.interest)}</td><td>${field('emiLoan',e.loan)}</td><td>${field('emiAmount',e.emi)}</td><td>${field('emiCount',e.count,1)}</td><td>${field('emiPaid',e.paid,1)}</td><td>${field('emiPrincipalPaid',e.principalPaid)}</td><td>${field('ifLoan',v.ifLoan)}</td></tr>`}).join('')||`<tr><td colspan="10">ಸಕ್ರಿಯ ಸದಸ್ಯರಿಲ್ಲ</td></tr>`
+ $('opRows').innerHTML=rows.map(m=>{const v=(o.members||{})[m.id]||{},e=v.emi||{};const field=(f,val)=>`<input type="number" min="0" step="0.01" data-op="${m.id}" data-f="${f}" value="${n0(val)}">`;return `<tr><td>${esc(dispName(m))}</td><td>${field('premium',v.premium)}</td><td>${field('loan',v.loan)}</td><td>${field('interest',v.interest)}</td><td>${field('emiLoan',e.loan)}</td><td>${field('emiAmount',e.emi)}</td><td>${field('emiCount',e.count)}</td><td>${field('emiPaid',e.paid)}</td><td>${field('ifLoan',v.ifLoan)}</td></tr>`}).join('')||`<tr><td colspan="9">ಸಕ್ರಿಯ ಸದಸ್ಯರಿಲ್ಲ</td></tr>`
 }
 function rebuildMemberFromOpening(mid,asOf){
- const [oy,om]=asOf.split('-').map(Number),base=oy*12+om,member=DB.members.find(m=>m.id===mid),joinAt=member?Math.max(base+1,memberJoinIndex(member)):base+1;
- const months=[...new Set(DB.ledger.map(r=>r.year*12+r.month).filter(k=>k>base&&k>=joinAt))].sort((a,b)=>a-b);
+ const [oy,om]=asOf.split('-').map(Number),base=oy*12+om;
+ const months=[...new Set(DB.ledger.map(r=>r.year*12+r.month).filter(k=>k>base))].sort((a,b)=>a-b);
  if(!months.length)return;
  const o=(DB.opening.members||{})[mid]||{};
  let emi=o.emi&&n0(o.emi.loan)>0?{...o.emi}:null;
@@ -1500,10 +1503,10 @@ function rebuildMemberFromOpening(mid,asOf){
   let row=DB.ledger.find(r=>r.memberId===mid&&r.year===y&&r.month===m);
   const old=row?{...row,emi:row.emi?{...row.emi}:null}:null;
   if(!row){row={id,memberId:mid,month:m,year:y,installment:monthlyFor(y,m),principal:0,interest:0,tour:0,balance:0,extra:0,rate:rateOf(m===1?y-1:y,m===1?12:m-1),loanType:'REG',auto:true};DB.ledger.push(row)}
-  const before=r2(balance+prevExtra),active=emi&&emi.paid<emi.count&&emiOut(emi)>0.005?{...emi}:null;
+  const before=r2(balance+prevExtra),active=emi&&emi.paid<emi.count?{...emi}:null;
   const emiBefore=active?emiOut(active):0,regularBefore=Math.max(0,r2(before-emiBefore));
   let scheduledPrincipal=0,scheduledInterest=0;
-  if(active){scheduledPrincipal=emiPrin(active,active.paid+1);scheduledInterest=r2(active.emi-scheduledPrincipal);active.paid++;if(active.principalPaid!==undefined)active.principalPaid=r2(n0(active.principalPaid)+scheduledPrincipal)}
+  if(active){scheduledPrincipal=emiPrin(active,active.paid+1);scheduledInterest=r2(active.emi-scheduledPrincipal);active.paid++}
   const txs=DB.loanTx.filter(x=>x.rowId===row.id&&x.memberId===mid);
   const pay=txs.filter(x=>x.kind==='PAY').reduce((a,x)=>a+n0(x.amount),0);
   const close=txs.filter(x=>x.kind==='CLOSE').reduce((a,x)=>a+n0(x.amount),0);
@@ -1538,9 +1541,8 @@ function saveOpeningBalances(){
  if(!/^\d{4}-\d{2}$/.test(asOf)||asOf>todayStr().slice(0,7)||cashRaw===''||!isFinite(cash)||cash<0){say('opMsg','ದಿನಾಂಕ ಮತ್ತು ಕೈನಗದು ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.','err');return}
  const last=latest(),asIdx=Number(asOf.slice(0,4))*12+Number(asOf.slice(5,7));
  if(last&&asIdx>last.year*12+last.month){say('opMsg','ಆರಂಭಿಕ ದಿನಾಂಕವು ಕೊನೆಯ Ledger ತಿಂಗಳಿಗಿಂತ ಮುಂದಿರಬಾರದು.','err');return}
- const members={};document.querySelectorAll('#opRows input[data-op]').forEach(i=>{const id=i.dataset.op,f=i.dataset.f,raw=i.value.trim(),v=Number(raw||0);if(!members[id])members[id]={premium:0,loan:0,interest:0,ifLoan:0,emi:{loan:0,emi:0,count:0,paid:0}};if(f==='emiPrincipalPaid'){if(raw!=='')members[id].emi.principalPaid=v;else delete members[id].emi.principalPaid}else if(f.startsWith('emi'))members[id].emi[{emiLoan:'loan',emiAmount:'emi',emiCount:'count',emiPaid:'paid'}[f]]=v;else members[id][f]=v});
- const bad=Object.values(members).some(v=>{const e=v.emi,rem=e.principalPaid!==undefined?e.loan-e.principalPaid:e.loan*(e.count-e.paid)/Math.max(1,e.count);return [v.premium,v.loan,v.interest,v.ifLoan,e.loan,e.emi,e.count,e.paid,...(e.principalPaid===undefined?[]:[e.principalPaid])].some(x=>!isFinite(x)||x<0)||!Number.isInteger(e.count)||!Number.isInteger(e.paid)||e.paid>e.count||e.principalPaid!==undefined&&e.principalPaid>e.loan+0.005||(e.loan>0&&(!(e.emi>0)||!(e.count>0)||e.emi*(e.count-e.paid)<rem-0.005))});
- if(bad){say('opMsg','ಮೊತ್ತಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. EMI ತಿಂಗಳು ಮತ್ತು ಪಾವತಿಸಿದ EMI ಸಂಖ್ಯೆ ಪೂರ್ಣಾಂಕವಾಗಿರಬೇಕು; ಪಾವತಿಸಿದ ಅಸಲು ಮೂಲ ಸಾಲಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು; ಉಳಿದ EMI ಮೊತ್ತ ಉಳಿದ ಅಸಲನ್ನು ತೀರಿಸಲು ಸಾಕಾಗಿರಬೇಕು.','err');return}
+ const members={};document.querySelectorAll('#opRows input[data-op]').forEach(i=>{const id=i.dataset.op,f=i.dataset.f,v=Number(i.value||0);if(!members[id])members[id]={premium:0,loan:0,interest:0,ifLoan:0,emi:{loan:0,emi:0,count:0,paid:0}};if(f.startsWith('emi'))members[id].emi[{emiLoan:'loan',emiAmount:'emi',emiCount:'count',emiPaid:'paid'}[f]]=v;else members[id][f]=v});
+ if(Object.values(members).some(v=>[v.premium,v.loan,v.interest,v.ifLoan,v.emi.loan,v.emi.emi,v.emi.count,v.emi.paid].some(x=>!isFinite(x)||x<0)||!Number.isInteger(v.emi.count)||!Number.isInteger(v.emi.paid)||v.emi.paid>v.emi.count||(v.emi.loan>0&&(!(v.emi.emi>0)||!(v.emi.count>0)||v.emi.paid>v.emi.count)))){say('opMsg','ಮೊತ್ತ ಋಣಾತ್ಮಕವಾಗಿರಬಾರದು. EMI ಸಾಲ ಇದ್ದರೆ EMI ಮೊತ್ತ ಮತ್ತು ತಿಂಗಳುಗಳ ಸಂಖ್ಯೆಯನ್ನೂ ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.','err');return}
  if(!confirm('ಈ ಹಳೆಯ ಆರಂಭಿಕ ಸ್ಥಿತಿಯನ್ನು ಆಧಾರವಾಗಿ ತೆಗೆದುಕೊಂಡು ಅದರ ನಂತರದ Ledger ತಿಂಗಳುಗಳ ಕಂತು, ಸಾಲದ ಬಾಕಿ ಮತ್ತು EMI ಮರುಲೆಕ್ಕಿಸಲಾಗುತ್ತದೆ. ಈಗಿರುವ ಸಾಲ/ಅಸಲು ವ್ಯವಹಾರಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ; ಕೈಯಿಂದ ಬದಲಿಸಿದ ಬಡ್ಡಿ/ಬಾಕಿ ಮರುಲೆಕ್ಕದಲ್ಲಿ ಬದಲಾಗಬಹುದು. ಮೊದಲು Backup ತೆಗೆದುಕೊಂಡಿದ್ದೀರಾ? ಮುಂದುವರಿಸಬೇಕೇ?'))return;
  DB.opening={asOf,cash,members,savedAt:new Date().toISOString(),savedBy:ME?ME.name:''};DB.ifLoans=DB.ifLoans||[];const [oy,om]=asOf.split('-').map(Number);for(const [mid,v] of Object.entries(members)){const id='IF-OPEN-'+mid;let rec=DB.ifLoans.find(x=>x.id===id);if(n0(v.ifLoan)>0){if(!rec){rec={id,memberId:mid,other:'',month:om,year:oy,amount:n0(v.ifLoan),reasonKn:'ಹಳೆಯ ಆರಂಭಿಕ ಬಾಕಿ',reasonEn:'Historical opening balance',repayments:[],openingRecord:true};DB.ifLoans.push(rec)}else{rec.amount=n0(v.ifLoan);rec.month=om;rec.year=oy;rec.repayments=(rec.repayments||[]).filter(r=>r.year*12+r.month>asIdx)}}else if(rec)DB.ifLoans=DB.ifLoans.filter(x=>x.id!==id)}Object.keys(members).forEach(mid=>rebuildMemberFromOpening(mid,asOf));chain();save();say('opMsg','ಹಳೆಯ ಆರಂಭಿಕ ಲೆಕ್ಕ ಉಳಿಸಲಾಗಿದೆ. ಹಳೆಯ ಆರಂಭಿಕ ಕಂತು, ಸಾಮಾನ್ಯ ಸಾಲ ಮತ್ತು EMI ಆಧಾರದ ಮೇಲೆ ಅದರ ನಂತರದ Ledger ತಿಂಗಳುಗಳನ್ನು ಮರುಲೆಕ್ಕಿಸಲಾಗಿದೆ. ದಾಖಲಾಗಿರುವ ಸಾಲ/ಅಸಲು ವ್ಯವಹಾರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.','ok');renderAll()
 }
@@ -1576,8 +1578,8 @@ let EXPNOTE='',NOTECB=null,LASTNOTE='';
 function withNote(fn){EXPNOTE='';fn()}
 function noteGo(){EXPNOTE=''}
 function noteCancel(){NOTECB=null}
-function csvLedger(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);
- dl('ledger_'+yr+'_'+mo+'.csv',csv([['Sl.No / ಕ್ರ.ಸಂ','Name (Kannada)','Name (English)','Total premium paid / ಕಂತಿನ ಒಟ್ಟು ಹಣ','Monthly premium / ಮಾಸಿಕ ಕಂತು','Loan principal repaid / ಸಾಲದ ಅಸಲು','Loan interest / ಸಾಲದ ಬಡ್ಡಿ','Total paid this month / ಈ ತಿಂಗಳ ಒಟ್ಟು','Remaining loan incl. new loan / ಹೊಸ ಸಾಲ ಸೇರಿ ಉಳಿದ ಸಾಲ']].concat(ledRows(mo,yr).map(r=>{const m=DB.members.find(x=>x.id===r.memberId);return [m.sl,m.nameKn||m.name,m.nameEn||'',r.chit,r.installment,r.principal,r.interest,r.total,n0(r.balance)+n0(r.extra)]}))),'text/csv')}
+function csvLedger(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),loanMap=loanClosingMap();
+ dl('ledger_'+yr+'_'+mo+'.csv',csv([['Sl.No / ಕ್ರ.ಸಂ','Name (Kannada)','Name (English)','Total premium paid / ಕಂತಿನ ಒಟ್ಟು ಹಣ','Monthly premium / ಮಾಸಿಕ ಕಂತು','Loan principal repaid / ಸಾಲದ ಅಸಲು','Loan interest / ಸಾಲದ ಬಡ್ಡಿ','Total paid this month / ಈ ತಿಂಗಳ ಒಟ್ಟು','Remaining loan / ಉಳಿದ ಸಾಲ']].concat(ledRows(mo,yr).map(r=>{const m=DB.members.find(x=>x.id===r.memberId);return [m.sl,m.nameKn||m.name,m.nameEn||'',r.chit,r.installment,r.principal,r.interest,r.total,n0(loanMap.get(r.id))]}))),'text/csv')}
 
 
 /* ---------- long-term finance modules (schema v3) ---------- */
@@ -1601,7 +1603,7 @@ function renderFinanceModules(){if(!$('fnMembers')||!isAdmin())return;
  const mid=$('capMember').value,yr=financeYear(),op=DB.opening&&DB.opening.asOf?DB.opening:null,opKey=op?Number(op.asOf.slice(0,4))*12+Number(op.asOf.slice(5,7)):0,openingPremium=op&&opKey<=yr*12+12?n0((op.members||{})[mid]?.premium):0,mTx=tx.filter(x=>x.kind==='CAPITAL'&&x.memberId===mid&&Number(x.date.slice(0,4))<=yr),prem=DB.ledger.filter(r=>r.memberId===mid&&r.year===yr&&(!op||r.year*12+r.month>opKey)).reduce((a,r)=>a+n0(r.installment),0),cumPrem=DB.ledger.filter(r=>r.memberId===mid&&r.year<=yr&&(!op||r.year*12+r.month>opKey)).reduce((a,r)=>a+n0(r.installment),0),cr=mTx.filter(x=>x.sub==='CREDIT').reduce((a,x)=>a+x.amount,0),dr=mTx.filter(x=>x.sub==='DEBIT').reduce((a,x)=>a+x.amount,0);
  if($('capOpening'))$('capOpening').textContent=fmoney(openingPremium);$('capPremium').textContent=fmoney(prem);$('capExtra').textContent=fmoney(cr-dr);$('capTotal').textContent=fmoney(openingPremium+cumPrem+cr-dr);
  $('capRows').innerHTML=tx.filter(x=>x.kind==='CAPITAL'&&x.memberId===mid).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(memName(x.memberId))}</td><td>${esc(x.note)}</td><td class="n">${x.sub==='CREDIT'?fmoney(x.amount):'—'}</td><td class="n">${x.sub==='DEBIT'?fmoney(x.amount):'—'}</td></tr>`).join('')||'<tr><td colspan="5">ದಾಖಲೆ ಇಲ್ಲ</td></tr>';
- const ids=new Set([...DB.members.map(m=>m.id),...DB.ledger.map(r=>r.memberId)]);$('loanBookRows').innerHTML=[...ids].map(id=>{const rows=DB.ledger.filter(r=>r.memberId===id),op=(DB.opening?.members||{})[id]||{},oe=op.emi||{},oldEmiGiven=n0(oe.loan),oldEmiPaid=oe.principalPaid!==undefined?n0(oe.principalPaid):r2(oldEmiGiven*n0(oe.paid)/Math.max(1,n0(oe.count))),given=rows.reduce((a,r)=>a+n0(r.extra),0),paid=rows.reduce((a,r)=>a+n0(r.principal),0),state=currentMemberLoanState(id),last=state.row;return `<tr><td>${esc(memName(id))}</td><td class="n">${fmoney(oldEmiGiven)}</td><td class="n">${fmoney(oldEmiPaid)}</td><td class="n">${fmoney(given)}</td><td class="n">${fmoney(paid)}</td><td class="n">${fmoney(state.total)}</td><td>${last?.emi&&!last.closed?'EMI ಚಾಲ್ತಿಯಲ್ಲಿ':state.emi>0?'ಹಳೆಯ EMI ಬಾಕಿ':'—'}</td></tr>`}).join('')||'<tr><td colspan="7">ದಾಖಲೆ ಇಲ್ಲ</td></tr>';
+ const ids=new Set([...DB.members.map(m=>m.id),...DB.ledger.map(r=>r.memberId)]);$('loanBookRows').innerHTML=[...ids].map(id=>{const rows=DB.ledger.filter(r=>r.memberId===id),given=rows.reduce((a,r)=>a+n0(r.extra),0),paid=rows.reduce((a,r)=>a+n0(r.principal),0),state=currentMemberLoanState(id),last=state.row;return `<tr><td>${esc(memName(id))}</td><td class="n">${fmoney(given)}</td><td class="n">${fmoney(paid)}</td><td class="n">${fmoney(state.total)}</td><td>${last?.emi&&!last.closed?'EMI ಚಾಲ್ತಿಯಲ್ಲಿ':state.emi>0?'ಹಳೆಯ EMI ಬಾಕಿ':'—'}</td></tr>`}).join('')||'<tr><td colspan="5">ದಾಖಲೆ ಇಲ್ಲ</td></tr>';
  $('irTotal').textContent=fmoney(allInt);const ay=Number($('auditYear').value)||new Date().getFullYear();$('irYear').textContent=fmoney(DB.ledger.filter(r=>r.year===ay).reduce((a,r)=>a+n0(r.interest),0));$('interestRows').innerHTML=active.map(m=>{const rr=DB.ledger.filter(r=>r.memberId===m.id),tot=rr.reduce((a,r)=>a+n0(r.interest),0)+currentMemberLoanState(m.id).interest,last=rr.sort((a,b)=>b.year-a.year||b.month-a.month)[0];return `<tr><td>${esc(dispName(m))}</td><td class="n">${fmoney(tot)}</td><td class="n">${fmoney(last?.interest??currentMemberLoanState(m.id).interest)}</td></tr>`}).join('');
  const bankBal=r2(tx.filter(x=>x.kind==='BANK').reduce((a,x)=>a+(x.sub==='IN'?n0(x.amount):-n0(x.amount)),0)),invBal=r2(tx.filter(x=>x.kind==='INVESTMENT').reduce((a,x)=>a+(x.sub==='IN'?n0(x.amount):-n0(x.amount)),0));if($('bankBalance'))$('bankBalance').textContent=fmoney(bankBal);if($('investmentBalance'))$('investmentBalance').textContent=fmoney(invBal);
  let running={CASH:0,BANK:0,INVESTMENT:0};const cashTx=tx.filter(x=>['CASH','BANK','INVESTMENT'].includes(x.kind)).sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt.localeCompare(b.createdAt));$('cashBookRows').innerHTML=cashTx.map(x=>{running[x.kind]=(running[x.kind]||0)+(x.sub==='IN'?n0(x.amount):-n0(x.amount));const label=x.kind==='CASH'?'ನಗದು':x.kind==='BANK'?'ಬ್ಯಾಂಕ್':'ಹೂಡಿಕೆ';return `<tr><td>${esc(x.date)}</td><td>${label}</td><td>${esc(x.note)}</td><td class="n">${x.sub==='IN'?fmoney(x.amount):'—'}</td><td class="n">${x.sub==='OUT'?fmoney(x.amount):'—'}</td><td class="n">${fmoney(running[x.kind])}</td></tr>`}).join('')||'<tr><td colspan="6">ವ್ಯವಹಾರಗಳಿಲ್ಲ</td></tr>';
@@ -1633,21 +1635,18 @@ function saveGroupProfile(){if(!isAdmin())return;const kn=$('gnKn').value.trim()
 function editMember(id){
  if(!isAdmin())return;const m=DB.members.find(x=>x.id===id);if(!m)return;
  $('meId').value=id;$('meNameKn').value=m.nameKn||m.name||'';$('meNameEn').value=m.nameEn||'';
- $('meMobile').value=m.mobile||'';$('meAddress').value=m.address||'';$('meDob').value=m.dob||'';$('meJoinDate').value=m.joinedAt||todayStr();$('meEmail').value=m.email||'';
+ $('meMobile').value=m.mobile||'';$('meAddress').value=m.address||'';$('meDob').value=m.dob||'';$('meEmail').value=m.email||'';
  $('meMsg').textContent='';$('memberEditModal').classList.remove('hidden');$('meNameKn').focus()
 }
 function closeMemberDialog(){$('memberEditModal').classList.add('hidden')}
 function saveMemberDialog(){
  if(!isAdmin())return;const id=$('meId').value,m=DB.members.find(x=>x.id===id);if(!m)return;
- const nv={nameKn:$('meNameKn').value.trim(),nameEn:$('meNameEn').value.trim(),mobile:clean($('meMobile').value),address:$('meAddress').value.trim(),dob:$('meDob').value,email:$('meEmail').value.trim(),joinedAt:$('meJoinDate').value||m.joinedAt||todayStr()};
- if(!/^\d{4}-\d{2}-\d{2}$/.test(nv.joinedAt)||nv.joinedAt>todayStr()){say('meMsg','ಸದಸ್ಯತ್ವ ಪ್ರಾರಂಭ ದಿನಾಂಕ ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.','err');return}
- const newJoinIdx=memberJoinIndex({joinedAt:nv.joinedAt});if(m.joinedAt&&newJoinIdx>memberJoinIndex(m)&&DB.ledger.some(r=>r.memberId===id&&monthIndex(r.year,r.month)<newJoinIdx)){say('meMsg','ಈ ಸದಸ್ಯರಿಗೆ ಹಳೆಯ Ledger ದಾಖಲೆಗಳಿವೆ. ಅವುಗಳಿಗಿಂತ ಮುಂದಿನ ದಿನಾಂಕವನ್ನು ಸದಸ್ಯತ್ವ ಪ್ರಾರಂಭ ದಿನಾಂಕವಾಗಿ ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ.','err');return}
+ const nv={nameKn:$('meNameKn').value.trim(),nameEn:$('meNameEn').value.trim(),mobile:clean($('meMobile').value),address:$('meAddress').value.trim(),dob:$('meDob').value,email:$('meEmail').value.trim()};
  if(!(nv.nameKn||nv.nameEn)){say('meMsg',t('needName'),'err');return}
  if(nv.mobile&&nv.mobile.length!==10){say('meMsg',t('needName'),'err');return}
  if(nv.dob&&!dobOk(nv.dob)){say('meMsg',t('dobBad'),'err');return}
  if(nv.mobile&&(DB.users.some(u=>u.mobile===nv.mobile&&u.memberId!==id)||DB.members.some(x=>x.id!==id&&x.mobile===nv.mobile))){say('meMsg',t('dupMobile'),'err');return}
- const oldMobile=m.mobile,oldJoin=m.joinedAt;Object.assign(m,nv);m.name=m.nameKn||m.nameEn;
- if(DB.opening&&DB.opening.asOf&&memberJoinIndex(m)<memberJoinIndex({joinedAt:oldJoin||todayStr()})){rebuildMemberFromOpening(id,DB.opening.asOf);chain()}
+ const oldMobile=m.mobile;Object.assign(m,nv);m.name=m.nameKn||m.nameEn;
  const u=DB.users.find(x=>x.memberId===id);if(u){u.name=m.name;if(m.mobile)u.mobile=m.mobile;if(oldMobile&&oldMobile!==m.mobile&&DB.recovery[oldMobile]){DB.recovery[m.mobile]=DB.recovery[oldMobile];delete DB.recovery[oldMobile]}}
  save();closeMemberDialog();renderAll()
 }
@@ -1839,7 +1838,7 @@ gate(['addMember','addLogin','editMember','setDob','changePhoto','adminReset','t
 gate(['savePaySheet','editPay','delPay','addExp','delExp','saveCash','addIf','delIf','addRepay'],canTxn,'noTxn');
 gate(['toggleAbsent'],()=>isOwner()||isKajanji(),'ownerOnly');
 ['ledSaveAll','fixSave','fixMonthRate','txAdd','txDel','ledSave','genMonth','delMonth','applyKantu','saveRates','savePaySheet','editPay','delPay','addExp','delExp','saveCash','addIf','delIf','addRepay','addMember','addLogin','editMember','setDob','adminReset','toggleUser','makeAdmin','removeAdmin','setKajanji','clearKajanji','toggleAbsent','doExit','saveOpeningBalances'].forEach(auWrap);
-function createSelectedMonth(){if(!isAdmin())return;const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);if(!monthAllowed(mo,yr)){alert(monthError);return}if(ledRows(mo,yr).length){alert('ಈ ತಿಂಗಳ ಶೀಟ್ ಈಗಾಗಲೇ ಇದೆ.');return}const act=DB.members.filter(m=>m.status==='ACTIVE'&&memberJoinedBy(m,yr,mo));if(!act.length){alert('ಆ ತಿಂಗಳಲ್ಲಿ ಸದಸ್ಯತ್ವ ಹೊಂದಿರುವ ಸಕ್ರಿಯ ಸದಸ್ಯರಿಲ್ಲ.');return}const pm=mo===1?12:mo-1,py=mo===1?yr-1:yr;let prev=ledRows(pm,py);if(DB.opening&&DB.opening.asOf===py+'-'+String(pm).padStart(2,'0'))prev=act.map(m=>{const o=(DB.opening.members||{})[m.id]||{},e=o.emi&&o.emi.loan>0?{...o.emi}:null;return {memberId:m.id,chit:n0(o.premium),balance:n0(o.loan)+(e?emiOut(e):0),extra:0,principal:0,interest:n0(o.interest),rate:n0(DB.settings.rate),loanType:e?'EMI':'REG',emi:e,openingInterest:n0(o.interest)}});const rate=rateOf(py,pm);if(!confirm(t('months')[mo-1]+' '+yr+' ಗಾಗಿ '+act.length+' ಸದಸ್ಯರ ಶೀಟ್ ರಚಿಸಬೇಕೆ? ಹಳೆಯ ತಿಂಗಳ ಸಾಲ/EMI ವಿವರ ಇದ್ದರೆ ಹಿಂದಿನ ತಿಂಗಳ ಆಧಾರದ ಮೇಲೆ ಮುಂದುವರಿಯುತ್ತದೆ.'))return;act.forEach(m=>{const p=prev.find(x=>x.memberId===m.id);let balance=p?n0(p.balance)+n0(p.extra):0,principal=0,interest=0,emiInterest=0,emi=p?.emi&&p.emi.paid<p.emi.count&&emiOut(p.emi)>0.005?{...p.emi}:null,regularBal=emi?Math.max(0,r2(balance-emiOut(emi))):balance;if(emi){principal=emiPrin(emi,emi.paid+1);emiInterest=r2(emi.emi-principal);interest=r2(emiInterest+regularBal*rate/100+n0(p.openingInterest));emi.paid++;if(emi.principalPaid!==undefined)emi.principalPaid=r2(n0(emi.principalPaid)+principal);balance=Math.max(0,r2(balance-principal))}else if(balance>0)interest=r2(balance*rate/100+n0(p?.openingInterest));const r={id:'L-'+m.id+'-'+yr+'-'+mo,memberId:m.id,month:mo,year:yr,chit:p?n0(p.chit):0,installment:monthlyFor(yr,mo),principal,interest,tour:0,balance,extra:0,rate,loanType:emi?'EMI':'REG',auto:true};if(emi){r.emi=emi;r.eint=emiInterest;r.eprin=principal}DB.ledger.push(r);syncLedger(r)});DB.rates[rateKey(yr,mo)]=rate;save();renderAll();show('ledger')}
+function createSelectedMonth(){if(!isAdmin())return;const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);if(!monthAllowed(mo,yr)){alert(monthError);return}if(ledRows(mo,yr).length){alert('ಈ ತಿಂಗಳ ಶೀಟ್ ಈಗಾಗಲೇ ಇದೆ.');return}const act=DB.members.filter(m=>m.status==='ACTIVE');if(!act.length){alert('ಸಕ್ರಿಯ ಸದಸ್ಯರಿಲ್ಲ.');return}const pm=mo===1?12:mo-1,py=mo===1?yr-1:yr;let prev=ledRows(pm,py);if(DB.opening&&DB.opening.asOf===py+'-'+String(pm).padStart(2,'0'))prev=act.map(m=>{const o=(DB.opening.members||{})[m.id]||{},e=o.emi&&o.emi.loan>0?{...o.emi}:null;return {memberId:m.id,chit:n0(o.premium),balance:n0(o.loan)+(e?emiOut(e):0),extra:0,principal:0,interest:n0(o.interest),rate:n0(DB.settings.rate),loanType:e?'EMI':'REG',emi:e,openingInterest:n0(o.interest)}});const rate=rateOf(py,pm);if(!confirm(t('months')[mo-1]+' '+yr+' ಗಾಗಿ '+act.length+' ಸದಸ್ಯರ ಶೀಟ್ ರಚಿಸಬೇಕೆ? ಹಳೆಯ ತಿಂಗಳ ಸಾಲ/EMI ವಿವರ ಇದ್ದರೆ ಹಿಂದಿನ ತಿಂಗಳ ಆಧಾರದ ಮೇಲೆ ಮುಂದುವರಿಯುತ್ತದೆ.'))return;act.forEach(m=>{const p=prev.find(x=>x.memberId===m.id);let balance=p?n0(p.balance)+n0(p.extra):0,principal=0,interest=0,emi=p?.emi&&p.emi.paid<p.emi.count?{...p.emi}:null,regularBal=emi?Math.max(0,r2(balance-emiOut(emi))):balance;if(emi){principal=emiPrin(emi,emi.paid+1);interest=r2(emi.emi-principal+regularBal*rate/100+n0(p.openingInterest));emi.paid++;balance=Math.max(0,r2(balance-principal))}else if(balance>0)interest=r2(balance*rate/100+n0(p?.openingInterest));const r={id:'L-'+m.id+'-'+yr+'-'+mo,memberId:m.id,month:mo,year:yr,chit:p?n0(p.chit):0,installment:monthlyFor(yr,mo),principal,interest,tour:0,balance,extra:0,rate,loanType:emi?'EMI':'REG',auto:true};if(emi){r.emi=emi;r.eint=interest;r.eprin=principal}DB.ledger.push(r);syncLedger(r)});DB.rates[rateKey(yr,mo)]=rate;save();renderAll();show('ledger')}
 const _renderAll=renderAll;renderAll=function(){if(!syncMe())return;buildTabs();_renderAll();
  const financeLabels={finance:'ಹಣಕಾಸು',capital:'ಬಂಡವಾಳ ಖಾತೆ',loansbook:'ಸಾಲದ ಖಾತೆ',annualaudit:'ವಾರ್ಷಿಕ ಆಡಿಟ್',history:'ವ್ಯವಹಾರ ಇತಿಹಾಸ',migration:'ಡೇಟಾ ವರ್ಗಾವಣೆ'};document.querySelectorAll('#tabs button').forEach(b=>{const k=b.dataset.tab;if(financeLabels[k])b.textContent=financeLabels[k]});
  if(isKajanji()&&!isOwner())$('roleTxt').textContent=t('kajanjiRole');
@@ -1858,9 +1857,9 @@ if(PREVIEW_MODE){
  ME={mobile:'0000000000',name:'Local Demo Super Admin',role:'ADMIN',owner:true,kajanji:false,memberId:''};$('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('welcome').textContent='Local Preview — Demo Data';$('roleTxt').textContent='Super Admin (Local Only)';buildTabs();renderAll();show('finance');
  const banner=document.createElement('div');banner.className='notice';banner.style.margin='10px auto';banner.style.maxWidth='1200px';banner.innerHTML='<b>LOCAL PREVIEW MODE</b> — ಇದು ನೈಜ Backendಗೆ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿನ ಸ್ಥಳೀಯ ಪರೀಕ್ಷಾ ಡೇಟಾ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ನೈಜ ಬಳಕೆಗೆ HTTPS Hosting ಮತ್ತು Backend URL ಅಗತ್ಯ.';document.querySelector('main').prepend(banner);
 }
-try{$('uDob').max=todayStr();$('meDob').max=todayStr();$('uJoinDate').max=todayStr();$('meJoinDate').max=todayStr();if(!$('uJoinDate').value)$('uJoinDate').value=todayStr();$('pDate').max=todayStr();if($('oiDate'))$('oiDate').max=todayStr()}catch(e){}
+try{$('uDob').max=todayStr();$('meDob').max=todayStr();$('pDate').max=todayStr();if($('oiDate'))$('oiDate').max=todayStr()}catch(e){}
 window.addEventListener('load',()=>{if(window.PDF_LIB_FAIL&&navigator.onLine)alert('PDF ಲೈಬ್ರರಿ ಪರಿಶೀಲನೆ ವಿಫಲ (SRI). PDF ರಫ್ತು ಕೆಲಸ ಮಾಡದಿರಬಹುದು. ಆಪ್ ನಿರ್ವಾಹಕರಿಗೆ ತಿಳಿಸಿ.')});
-if(!inAppsScript()&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 $('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 if(!backendReady())say('lmsg',errText({error:'config'}),'err');
 (async()=>{let tk='';try{tk=sessionStorage.getItem(TOKEN_KEY)||''}catch(e){}
