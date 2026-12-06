@@ -113,9 +113,14 @@ tbody tr:nth-child(even) td:not(.mm):not(.low){background:#f5f8fd}
 .ratebar{display:flex;gap:10px;align-items:center;background:#fdf1d3;border:1px solid #e9cf8a;border-radius:8px;padding:8px 10px;margin:8px 0}.ratebar label{margin:0;font-size:14px}.ratebar input{width:80px;font-weight:700}
 .sheet.fit{overflow:visible}.sheet.fit table{table-layout:fixed;width:100%;min-width:0;font-size:14px}
 .sheet.fit th,.sheet.fit td{white-space:normal;overflow-wrap:anywhere;padding:7px 3px;position:static;min-width:0}
-.sheet.fit th:nth-child(1){width:6%}.sheet.fit th:nth-child(2){width:25%}.sheet.fit th:nth-child(3){width:13%}.sheet.fit th:nth-child(4){width:12%}.sheet.fit th:nth-child(5){width:17%}.sheet.fit th:nth-child(6){width:12%}.sheet.fit th:nth-child(7){width:15%}
-.sheet.fit input,.sheet.fit input[data-c]{width:100%;padding:7px 2px;font-size:14px;-moz-appearance:textfield}.sheet.fit input::-webkit-inner-spin-button{display:none}
-@media(max-width:600px){main{padding:0 4px 30px}.panel{padding:10px 6px}.sheet.fit table{font-size:12px}.sheet.fit input,.sheet.fit input[data-c]{font-size:12px}.sheet.fit td:nth-child(2){min-width:0}.sheet.fit .oth{display:none}.sheet.fit th{font-size:11px}}
+/* Eight-column monthly ledger: allocate space to every column, including remaining loan. */
+.sheet.fit table{table-layout:fixed;width:100%;min-width:0}
+.sheet.fit th:nth-child(1){width:5%}.sheet.fit th:nth-child(2){width:17%}.sheet.fit th:nth-child(3){width:11%}.sheet.fit th:nth-child(4){width:10%}.sheet.fit th:nth-child(5){width:12%}.sheet.fit th:nth-child(6){width:11%}.sheet.fit th:nth-child(7){width:11%}.sheet.fit th:nth-child(8){width:23%}
+.sheet.fit th,.sheet.fit td{overflow-wrap:anywhere;word-break:normal}
+.sheet.fit td:last-child{color:#0b6b3a;font-weight:800}
+.sheet.fit input,.sheet.fit input[data-c]{width:100%;min-width:0;padding:7px 2px;font-size:14px;-moz-appearance:textfield}.sheet.fit input::-webkit-inner-spin-button{display:none}
+@media(max-width:600px){main{padding:0 4px 30px}.panel{padding:10px 6px}.sheet.fit table{font-size:10.5px}.sheet.fit th,.sheet.fit td{padding:6px 2px;font-size:10.5px;line-height:1.25}.sheet.fit input,.sheet.fit input[data-c]{font-size:10.5px;padding:5px 1px}.sheet.fit td:nth-child(2){min-width:0}.sheet.fit .oth{display:none}.sheet.fit th{font-size:10px}.sheet.fit td:last-child{font-size:11px}}
+
 #viewer{position:fixed;inset:0;z-index:99;background:#667085;overflow:auto}.vbar{position:sticky;top:0;padding:8px;text-align:right;background:#14386b}
 .vpage{background:#fff;max-width:900px;margin:10px auto;padding:12px}.vhead{display:flex;gap:10px;align-items:center}.vpage .panel{box-shadow:none;border:0;padding:0}.vpage td,.vpage th{white-space:normal;padding:5px 3px;font-size:12px}
 @media print{#viewer{display:none}.ratebar{display:none}.printhead .logo{float:left;margin-right:10px}}
@@ -1157,7 +1162,7 @@ function renderLedger(){
   const mm=r.printedTotal!==undefined&&r.printedTotal!==r.total;
   const tag=r.emi?`<small class="k">${adm?`<a onclick="ledEdit('${r.id}')">`:'<span>'}EMI ${r.emi.paid}/${r.emi.count} · ${fm(r.emi.emi)}${adm?'</a>':'</span>'}</small>`:'';
   const bal=fm(remainingLoan(r));
-  const editable=adm&&!r.emi;return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${editable?inp(r,'prin',r.principal):fm(r.principal)}</td><td class="n"><span id="li_${r.id}">${editable?inp(r,'int',r.interest):(r.interest?fm(r.interest):'')}</span>${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b></td><td class="n">${editable?inp(r,'bal',r.balance):bal}</td></tr>`}).join('');
+  const editable=adm&&!r.emi;return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${editable?inp(r,'prin',r.principal):fm(r.principal)}</td><td class="n"><span id="li_${r.id}">${editable?inp(r,'int',r.interest):(r.interest?fm(r.interest):'')}</span>${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b></td><td class="n">${editable?inp(r,'bal',remainingLoan(r)):`<b id="lb_${r.id}">${bal}</b>`}</td></tr>`}).join('');
  if(rows.length)h+=`<tr class="tot"><td></td><td>${t('totalCol')}</td><td class="n">${fm(S.chit)}</td><td class="n" id="ls_inst">${fm(S.inst)}</td><td class="n" id="ls_prin">${fm(S.prin)}</td><td class="n" id="ls_int">${fm(S.int)}</td><td class="n"><span id="ls_tot">${fm(S.tot)}</span></td><td class="n" id="ls_bal">${fm(S.bal)}</td></tr>`;
  $('lgRows').innerHTML=h||`<tr><td colspan="8">${t('noData')}</td></tr>`;
  renderTx(mo,yr,rows);renderFix();
@@ -1259,14 +1264,14 @@ function ledAuto(){
   $('lPrin').value=p;$('lInt').value=r2(e.emi-p);$('lBal').value=Math.max(0,r2(e.loan-r2(e.loan*e.paid/e.count)));emiTxt()}
  else{$('lInt').value=Math.round((n0($('lBal').value)+n0($('lPrin').value))*n0(DB.settings.rate))/100}}
 function ledVals(){const map={},kt=$('lgKantu'),rate=n0($('lgRate').value),rc=!!$('lgRate').dataset.touched;
- document.querySelectorAll('#lgRows input[data-r]').forEach(i=>{const o=map[i.dataset.r]=map[i.dataset.r]||{};o[i.dataset.c]=i.value===''?0:Number(i.value);if(i.dataset.touched&&i.dataset.c==='bal')o.recalc=true});
+ document.querySelectorAll('#lgRows input[data-r]').forEach(i=>{const o=map[i.dataset.r]=map[i.dataset.r]||{};o[i.dataset.c]=i.value===''?0:Number(i.value);if(i.dataset.c==='bal')o.displayBal=true;if(i.dataset.touched&&i.dataset.c==='bal')o.recalc=true});
  const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);
   ledRows(mo,yr).forEach(r=>{if(!map[r.id])map[r.id]={inst:n0(r.installment),bal:n0(r.balance),int:n0(r.interest),prin:n0(r.principal)}});
-  for(const id in map){const r=DB.ledger.find(x=>x.id===id),v=map[id];v.rate=rate;v.inst=kt.dataset.touched?n0(kt.value):n0(r.installment);v.prin=v.prin===undefined?n0(r.principal):n0(v.prin);
+  for(const id in map){const r=DB.ledger.find(x=>x.id===id),v=map[id];if(v.displayBal){v.bal=r2(n0(v.bal)-n0(r.extra));delete v.displayBal}v.rate=rate;v.inst=kt.dataset.touched?n0(kt.value):n0(r.installment);v.prin=v.prin===undefined?n0(r.principal):n0(v.prin);
   v.int=(v.recalc||rc)?r2(eInt(r)+(regBal(r,v.bal)+Math.max(0,r2(v.prin-ePr(r)-n0(r.eclose))))*rate/100):n0(r.interest);v.tot=r2(v.inst+v.prin+v.int+n0(r.tour))}
  return map}
 function ledCalc(){const map=ledVals(),S={inst:0,prin:0,int:0,tot:0,bal:0};
- for(const id in map){const v=map[id],r=DB.ledger.find(x=>x.id===id);$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';
+ for(const id in map){const v=map[id],r=DB.ledger.find(x=>x.id===id);$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';const loanCell=$('lb_'+id);if(loanCell)loanCell.textContent=fm(Math.max(0,r2(v.bal+n0(r.extra))));
   S.inst+=v.inst;S.prin+=v.prin;S.int+=v.int;S.tot+=v.tot;S.bal+=v.bal+n0(r.extra)}
  for(const k in S){const el=$('ls_'+k);if(el)el.textContent=fm(r2(S[k]))}}
 function ledSaveAll(silent){
