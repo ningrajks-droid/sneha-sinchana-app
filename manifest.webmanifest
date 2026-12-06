@@ -1,0 +1,10 @@
+{
+  "name": "Sneha Sinchana",
+  "short_name": "Sneha Sinchana",
+  "description": "Member accounts, monthly ledger, loans and EMI management",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5ee",
+  "theme_color": "#14386b"
+}
