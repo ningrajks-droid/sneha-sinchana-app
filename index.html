@@ -279,7 +279,7 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
    <div class="loanbox admin hidden noprint"><h3 data-i="txTitle"></h3>
     <div class="fg">
      <div><label data-i="member"></label><select id="txMember" onchange="txChg()"></select></div>
-     <div><label data-i="txKind"></label><select id="txKind" onchange="txChg()"><option value="REG" data-i="txReg"></option><option value="EMI" data-i="txEmi"></option><option value="PAY" data-i="txPay"></option><option value="CLOSE" data-i="txClose"></option></select></div>
+     <div><label data-i="txKind"></label><select id="txKind" onchange="txChg()"><option value="REG" data-i="txReg"></option><option value="EMI" data-i="txEmi"></option><option value="PAY" data-i="txPay"></option><option value="CLOSE" data-i="txClose"></option><option value="FREE">FREE</option><option value="SPECIAL">SPECIAL</option><option value="XPAY">XPAY</option></select></div><div id="txXBox" class="hidden"><label id="txXLbl"></label><select id="txXLoan" onchange="txChg()"></select></div>
      <div><label data-i="amount"></label><input id="txAmt" type="number" min="1" inputmode="decimal" oninput="txChg()"></div>
      
      <div class="txE"><label data-i="eCount"></label><input id="txN" type="number" min="1" oninput="txChg()"></div>
@@ -317,7 +317,7 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
   <h3>ಇತರೆ ಆದಾಯ ದಾಖಲೆಗಳು</h3><p id="oiTotal" class="mut"></p><div class="tw"><table><thead><tr><th>#</th><th>ದಿನಾಂಕ</th><th>ಆದಾಯದ ಮೂಲ</th><th>ಟಿಪ್ಪಣಿ</th><th class="n">ಮೊತ್ತ ₹</th><th class="admin hidden noprint">ಕ್ರಿಯೆ</th></tr></thead><tbody id="oiRows"></tbody></table></div>
   <h3 style="margin-top:18px">ಇತರೆ ವೆಚ್ಚ ದಾಖಲೆಗಳು</h3><p id="eTotal" style="font-weight:700"></p><div class="tw"><table><thead><tr><th>#</th><th data-i="month"></th><th data-i="year"></th><th data-i="expReason"></th><th class="n" data-i="amount"></th><th class="admin hidden noprint"></th></tr></thead><tbody id="eRows"></tbody></table></div></section>
 
- <section id="v-iloans" class="panel view hidden"><h2 data-i="tIf"></h2><div class="notice" data-i="ifNote"></div>
+ <section id="v-iloans" class="panel view hidden"><h2 data-i="tIf"></h2><div id="olAll"></div><div class="notice" data-i="ifNote"></div>
   <div class="admin hidden noprint"><h3 data-i="ifAdd"></h3><div class="fg">
    <div><label data-i="ifBorrower"></label><select id="ifBorrower" onchange="ifOtherChg()"></select></div>
    <div id="ifOtherBox" class="hidden"><label data-i="ifOtherName"></label><input id="ifOther"></div>
@@ -392,10 +392,10 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
   <div class="tw"><table><thead><tr><th data-i="auWhen"></th><th data-i="auWho"></th><th data-i="auRole"></th><th data-i="auAct"></th><th data-i="auWhat"></th></tr></thead><tbody id="auRows"></tbody></table></div></section>
 <section id="v-finance" class="panel view hidden"><h2>ದೀರ್ಘಾವಧಿ ಹಣಕಾಸು ನಿಯಂತ್ರಣ / Finance Overview</h2><p class="mut">ಈ ವಿಭಾಗವು ಈಗಿರುವ ಸದಸ್ಯರ Ledger ಮತ್ತು ಸಾಲದ ದಾಖಲೆಗಳ ಜೊತೆಗೆ ಹೆಚ್ಚುವರಿ ಹಣಕಾಸು ವ್ಯವಹಾರಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸುತ್ತದೆ. ಒಂದೇ ಹಣವನ್ನು ಎರಡು ಬಾರಿ ದಾಖಲಿಸಬೇಡಿ.</p><div class="stats"><div class="stat"><span>ಸಕ್ರಿಯ ಸದಸ್ಯರು</span><strong id="fnMembers">0</strong></div><div class="stat"><span>ಒಟ್ಟು ಸಾಲದ ಅಸಲು ಬಾಕಿ</span><strong id="fnLoans">₹0</strong></div><div class="stat"><span>ಕೊನೆಯ ಲೆಕ್ಕದ ಕೈನಗದು</span><strong id="fnCash">₹0</strong></div></div><div class="notice" style="margin-top:12px">Capital Account, Loan Account, Annual Audit, Transaction History ಮತ್ತು Data Migration ಒಂದೇ ಮುಖ್ಯ DBಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಇತರೆ ಆದಾಯ/ವೆಚ್ಚ ಒಂದೇ ಸರಳ ವಿಭಾಗದಲ್ಲಿರುತ್ತದೆ. Cloudನಲ್ಲಿ ಉಳಿಯಲು ಸಾಮಾನ್ಯ Save/Sync ಅನುಮತಿ ಅಗತ್ಯ.</div></section>
 <section id="v-capital" class="panel view hidden"><h2>ಸದಸ್ಯರ Capital Account / ಸದಸ್ಯರ ಬಂಡವಾಳ ಖಾತೆ</h2><p class="mut">ಪ್ರತಿ ಸದಸ್ಯರ ಕಂತು ಪಾವತಿ ಮತ್ತು ಪ್ರತ್ಯೇಕ ಬಂಡವಾಳ ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರಗಳನ್ನು ಇಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.</p><div class="fg"><div><label>ಸದಸ್ಯ</label><select id="capMember"></select></div><div><label>ವರ್ಷ</label><select id="capYear"></select></div></div><div class="stats"><div class="stat"><span>ಹಳೆಯ ಆರಂಭಿಕ ಕಂತು</span><strong id="capOpening">₹0</strong></div><div class="stat"><span>ಈ ವರ್ಷದ Ledger ಕಂತು</span><strong id="capPremium">₹0</strong></div><div class="stat"><span>ಹೆಚ್ಚುವರಿ ಬಂಡವಾಳ ನಿವ್ವಳ</span><strong id="capExtra">₹0</strong></div><div class="stat"><span>ಒಟ್ಟು ಬಂಡವಾಳ ಸೂಚಕ</span><strong id="capTotal">₹0</strong></div></div><h3>ಬಂಡವಾಳ ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ ಸೇರಿಸಿ</h3><div class="fg"><div><label>ದಿನಾಂಕ</label><input id="capDate" type="date"></div><div><label>ವರ್ಗ</label><select id="capKind"><option value="CREDIT">ಬಂಡವಾಳ ಜಮಾ</option><option value="DEBIT">ಬಂಡವಾಳ ಹಿಂಪಡೆತ / ಹೊಂದಾಣಿಕೆ</option></select></div><div><label>ಮೊತ್ತ ₹</label><input id="capAmount" type="number" min="0.01" step="0.01"></div><div><label>ವಿವರಣೆ</label><input id="capNote" maxlength="180"></div></div><button class="admin" onclick="addFinanceTx('CAPITAL')">ವ್ಯವಹಾರ ಉಳಿಸಿ</button><div class="tw"><table><thead><tr><th>ದಿನಾಂಕ</th><th>ಸದಸ್ಯ</th><th>ವಿವರ</th><th>ಜಮಾ</th><th>ಹಿಂಪಡೆತ</th></tr></thead><tbody id="capRows"></tbody></table></div></section>
-<section id="v-loansbook" class="panel view hidden"><h2>Loan Account / ಸಾಲದ ಖಾತೆ</h2><p class="mut">ಈಗಿರುವ Monthly Ledger ಮತ್ತು Loan Transactions ಆಧಾರದ ಮೇಲೆ ಸದಸ್ಯವಾರು ಸಾಲದ ಅಸಲು ಸ್ಥಿತಿ.</p><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಹೊಸ ಸಾಲ</th><th>ಅಸಲು ಮರುಪಾವತಿ</th><th>ಪ್ರಸ್ತುತ ಬಾಕಿ ಅಸಲು</th><th>EMI ಸ್ಥಿತಿ</th></tr></thead><tbody id="loanBookRows"></tbody></table></div></section>
-<section id="v-interestbook" class="panel view hidden" aria-hidden="true"><h2>Interest Receivable / ಸ್ವೀಕರಿಸಬೇಕಾದ ಬಡ್ಡಿ</h2><p class="mut">Ledgerನಲ್ಲಿ ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ ಮೊತ್ತವನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು ನಗದು ಸ್ವೀಕೃತಿ ಎಂದು ಅರ್ಥವಲ್ಲ; ಪಾವತಿ ದೃಢೀಕರಣವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಬೇಕು.</p><div class="stats"><div class="stat"><span>ಒಟ್ಟು ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</span><strong id="irTotal">₹0</strong></div><div class="stat"><span>ಆಯ್ದ ವರ್ಷದ ಬಡ್ಡಿ</span><strong id="irYear">₹0</strong></div></div><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</th><th>ಕೊನೆಯ ತಿಂಗಳ ಬಡ್ಡಿ</th></tr></thead><tbody id="interestRows"></tbody></table></div></section>
-<section id="v-cashbook" class="panel view hidden" aria-hidden="true"><h2>Cash / Bank / Investment Book — ನಗದು, ಬ್ಯಾಂಕ್ ಮತ್ತು ಹೂಡಿಕೆ</h2><p class="mut">ನಗದು, ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು ಮತ್ತು ಹೂಡಿಕೆಗಳ ಪ್ರಸ್ತುತ ಮೌಲ್ಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಿ. ಈ ಮೊತ್ತಗಳು ಹೊಸ ಸದಸ್ಯರ ಸಮಾನ ಪಾಲಿನ ನಿಧಿ ಲೆಕ್ಕದಲ್ಲಿ ಸೇರುತ್ತವೆ.</p><div class="fg"><div><label>ದಿನಾಂಕ</label><input id="cashDate" type="date"></div><div><label>ಖಾತೆ / ಆಸ್ತಿ ವಿಧ</label><select id="cashAssetKind"><option value="CASH">ನಗದು</option><option value="BANK">ಬ್ಯಾಂಕ್</option><option value="INVESTMENT">ಹೂಡಿಕೆ</option></select></div><div><label>ವರ್ಗ</label><select id="cashKind"><option value="IN">ಜಮಾ / ಮೌಲ್ಯ ಹೆಚ್ಚಳ</option><option value="OUT">ಖರ್ಚು / ಮೌಲ್ಯ ಕಡಿತ</option></select></div><div><label>ಮೊತ್ತ ₹</label><input id="cashAmount" type="number" min="0.01" step="0.01"></div><div><label>ವಿವರಣೆ</label><input id="cashNote" maxlength="180"></div></div><button class="admin" onclick="addFinanceTx($('cashAssetKind').value)">ವ್ಯವಹಾರ ಉಳಿಸಿ</button><div class="stats"><div class="stat"><span>ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು</span><strong id="bankBalance">₹0</strong></div><div class="stat"><span>ಹೂಡಿಕೆ ಮೌಲ್ಯ (ದಾಖಲಿಸಿದಂತೆ)</span><strong id="investmentBalance">₹0</strong></div></div><div class="tw"><table><thead><tr><th>ದಿನಾಂಕ</th><th>ವಿಧ</th><th>ವಿವರ</th><th>ಜಮಾ / ಹೆಚ್ಚಳ</th><th>ಪಾವತಿ / ಕಡಿತ</th><th>ಚಾಲ್ತಿ ನಿವ್ವಳ</th></tr></thead><tbody id="cashBookRows"></tbody></table></div></section>
-<section id="v-annualaudit" class="panel view hidden"><h2>Annual Audit / ವಾರ್ಷಿಕ ಲೆಕ್ಕಪರಿಶೋಧನೆ</h2><div class="fg"><div><label>ಹಣಕಾಸು ವರ್ಷ ಆರಂಭದ ವರ್ಷ</label><select id="auditYear"></select></div></div><div class="stats"><div class="stat"><span>ಮಾಸಿಕ ಕಂತುಗಳು</span><strong id="auPremium">₹0</strong></div><div class="stat"><span>ಸಾಲದ ಅಸಲು ನೀಡಿಕೆ</span><strong id="auLoan">₹0</strong></div><div class="stat"><span>ಅಸಲು ಮರುಪಾವತಿ</span><strong id="auPrincipal">₹0</strong></div><div class="stat"><span>ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</span><strong id="auInterest">₹0</strong></div><div class="stat"><span>ಇತರೆ ಆದಾಯ</span><strong id="auIncome">₹0</strong></div><div class="stat"><span>ಇತರೆ ವೆಚ್ಚ</span><strong id="auExpense">₹0</strong></div><div class="stat"><span>ಹಣಕಾಸು ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ</span><strong id="auExtra">₹0</strong></div></div><p class="notice">ಇದು ನಿರ್ವಹಣಾ ಸಾರಾಂಶ ಮಾತ್ರ; ಕಾನೂನುಬದ್ಧ ಆಡಿಟ್ ಪ್ರಮಾಣಪತ್ರವಲ್ಲ. ಮೂಲ ದಾಖಲೆ, ರಸೀದಿ, ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್ಮೆಂಟ್ ಮತ್ತು ನಗದು ಪರಿಶೀಲನೆ ಜೊತೆಗೆ ಲೆಕ್ಕಪರಿಶೋಧಕರು ಪರಿಶೀಲಿಸಬೇಕು.</p><button class="alt" onclick="print()">ವಾರ್ಷಿಕ ವರದಿ Print / PDF</button></section>
+<section id="v-loansbook" class="panel view hidden"><h2>Loan Account / ಸಾಲದ ಖಾತೆ</h2><p class="mut">ಈಗಿರುವ Monthly Ledger ಮತ್ತು Loan Transactions ಆಧಾರದ ಮೇಲೆ ಸದಸ್ಯವಾರು ಸಾಲದ ಅಸಲು ಸ್ಥಿತಿ.</p><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಹೊಸ ಸಾಲ</th><th>ಅಸಲು ಮರುಪಾವತಿ</th><th>ಪ್ರಸ್ತುತ ಬಾಕಿ ಅಸಲು</th><th>EMI ಸ್ಥಿತಿ</th></tr></thead><tbody id="loanBookRows"></tbody></table></div><div id="lbAll"></div><div class="row noprint"><button class="alt" onclick="viewPdf()">View</button><button class="alt" onclick="exportPdf()">PDF</button><button class="alt" onclick="shareCurrentPdf()">Share</button><button class="alt" onclick="csvView()">CSV</button></div></section>
+<section id="v-interestbook" class="panel view hidden" ><h2>Interest Receivable / ಸ್ವೀಕರಿಸಬೇಕಾದ ಬಡ್ಡಿ</h2><p class="mut">Ledgerನಲ್ಲಿ ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ ಮೊತ್ತವನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು ನಗದು ಸ್ವೀಕೃತಿ ಎಂದು ಅರ್ಥವಲ್ಲ; ಪಾವತಿ ದೃಢೀಕರಣವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಬೇಕು.</p><div class="stats"><div class="stat"><span>ಒಟ್ಟು ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</span><strong id="irTotal">₹0</strong></div><div class="stat"><span>ಆಯ್ದ ವರ್ಷದ ಬಡ್ಡಿ</span><strong id="irYear">₹0</strong></div></div><div class="tw"><table><thead><tr><th>ಸದಸ್ಯ</th><th>ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</th><th>ಕೊನೆಯ ತಿಂಗಳ ಬಡ್ಡಿ</th></tr></thead><tbody id="interestRows"></tbody></table></div></section>
+<section id="v-cashbook" class="panel view hidden"><h2>ನಗದು, ಬ್ಯಾಂಕ್ ಮತ್ತು ಹೂಡಿಕೆ ಪುಸ್ತಕ / Cash, Bank & Investment Book</h2><p class="mut">ನಗದು, ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು ಮತ್ತು ಹೂಡಿಕೆಗಳ ಪ್ರಸ್ತುತ ಮೌಲ್ಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಿ. ಈ ಮೊತ್ತಗಳು ಹೊಸ ಸದಸ್ಯರ ಸಮಾನ ಪಾಲಿನ ನಿಧಿ ಲೆಕ್ಕದಲ್ಲಿ ಸೇರುತ್ತವೆ.</p><div class="fg"><div><label>ದಿನಾಂಕ</label><input id="cashDate" type="date"></div><div><label>ಖಾತೆ / ಆಸ್ತಿ ವಿಧ</label><select id="cashAssetKind"><option value="CASH">ನಗದು</option><option value="BANK">ಬ್ಯಾಂಕ್</option><option value="INVESTMENT">ಹೂಡಿಕೆ</option></select></div><div><label>ವರ್ಗ</label><select id="cashKind"><option value="IN">ಜಮಾ / ಮೌಲ್ಯ ಹೆಚ್ಚಳ</option><option value="OUT">ಖರ್ಚು / ಮೌಲ್ಯ ಕಡಿತ</option></select></div><div><label>ಮೊತ್ತ ₹</label><input id="cashAmount" type="number" min="0.01" step="0.01"></div><div><label>ವಿವರಣೆ</label><input id="cashNote" maxlength="180"></div></div><button class="admin" onclick="addFinanceTx($('cashAssetKind').value)">ವ್ಯವಹಾರ ಉಳಿಸಿ</button><div class="stats"><div class="stat"><span>ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು</span><strong id="bankBalance">₹0</strong></div><div class="stat"><span>ಹೂಡಿಕೆ ಮೌಲ್ಯ (ದಾಖಲಿಸಿದಂತೆ)</span><strong id="investmentBalance">₹0</strong></div></div><div class="tw"><table><thead><tr><th>ದಿನಾಂಕ</th><th>ವಿಧ</th><th>ವಿವರ</th><th>ಜಮಾ / ಹೆಚ್ಚಳ</th><th>ಪಾವತಿ / ಕಡಿತ</th><th>ಚಾಲ್ತಿ ನಿವ್ವಳ</th></tr></thead><tbody id="cashBookRows"></tbody></table></div></section>
+<section id="v-annualaudit" class="panel view hidden"><h2>Annual Audit / ವಾರ್ಷಿಕ ಲೆಕ್ಕಪರಿಶೋಧನೆ</h2><div class="fg"><div><label>ಹಣಕಾಸು ವರ್ಷ ಆರಂಭದ ವರ್ಷ</label><select id="auditYear"></select></div></div><div class="stats"><div class="stat"><span>ಮಾಸಿಕ ಕಂತುಗಳು</span><strong id="auPremium">₹0</strong></div><div class="stat"><span>ಸಾಲದ ಅಸಲು ನೀಡಿಕೆ</span><strong id="auLoan">₹0</strong></div><div class="stat"><span>ಅಸಲು ಮರುಪಾವತಿ</span><strong id="auPrincipal">₹0</strong></div><div class="stat"><span>ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ</span><strong id="auInterest">₹0</strong></div><div class="stat"><span>ಇತರೆ ಆದಾಯ</span><strong id="auIncome">₹0</strong></div><div class="stat"><span>ಇತರೆ ವೆಚ್ಚ</span><strong id="auExpense">₹0</strong></div><div class="stat"><span>ಹಣಕಾಸು ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ</span><strong id="auExtra">₹0</strong></div></div><p class="notice">ಇದು ನಿರ್ವಹಣಾ ಸಾರಾಂಶ ಮಾತ್ರ; ಕಾನೂನುಬದ್ಧ ಆಡಿಟ್ ಪ್ರಮಾಣಪತ್ರವಲ್ಲ. ಮೂಲ ದಾಖಲೆ, ರಸೀದಿ, ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್ಮೆಂಟ್ ಮತ್ತು ನಗದು ಪರಿಶೀಲನೆ ಜೊತೆಗೆ ಲೆಕ್ಕಪರಿಶೋಧಕರು ಪರಿಶೀಲಿಸಬೇಕು.</p><button class="alt" onclick="exportPdf()">ವಾರ್ಷಿಕ ವರದಿ Print / PDF</button></section>
 <section id="v-history" class="panel view hidden"><h2>Transaction History / ವ್ಯವಹಾರ ಇತಿಹಾಸ</h2><p class="mut">App audit log ಮತ್ತು ಹೆಚ್ಚುವರಿ ಹಣಕಾಸು ವ್ಯವಹಾರಗಳನ್ನು ಕಾಲಕ್ರಮದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.</p><div class="tw"><table><thead><tr><th>ಸಮಯ</th><th>ಬಳಕೆದಾರ</th><th>ವರ್ಗ</th><th>ವಿವರ</th><th>ಮೊತ್ತ</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
 <section id="v-migration" class="panel view hidden"><h2>Data Migration / ಸಂಪೂರ್ಣ ಡೇಟಾ ವರ್ಗಾವಣೆ</h2><div class="notice">ಮುಂದಿನ App ಆವೃತ್ತಿಗೆ ಬದಲಿಸುವ ಮೊದಲು ಸಂಪೂರ್ಣ JSON Backup ರಫ್ತು ಮಾಡಿ. ಹೊಸ ಆವೃತ್ತಿಯಲ್ಲಿ Restore/Migrate ಮೂಲಕ ಅದೇ JSON ಫೈಲ್ ಆಮದು ಮಾಡಿ. ಆಮದು ಮಾಡುವ ಮೊದಲು ಪ್ರಸ್ತುತ DB backup ಮಾಡಿ. Backend schema ಬದಲಾಗಿದ್ದರೆ Apps Script APIಗೂ ಹೊಂದಾಣಿಕೆ ಬೇಕಾಗಬಹುದು.</div><div class="row" style="margin-top:12px"><button onclick="exportMigration()">Versioned Migration JSON Download</button><label class="alt" style="border:1px solid #cfd4dc;padding:10px;border-radius:7px;cursor:pointer">Migration JSON Import<input type="file" accept=".json,application/json" style="display:none" onchange="importMigration(this)"></label></div><p id="migrationMsg" class="msg"></p><h3>ವರ್ಗಾವಣೆ ಇತಿಹಾಸ</h3><div id="migrationLog" class="mut"></div></section>
 <section id="v-account" class="panel view hidden"><h2 data-i="tAccount"></h2>
@@ -459,7 +459,6 @@ tr.chg td{background:#fff1c9!important}#editBar{margin-top:10px}
  </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.PDF_LIB_FAIL=1"></script>
 <script>
 /* ---------- tiny SHA-256 (works on file:// and any browser) ---------- */
 function sha256(s){
@@ -496,7 +495,7 @@ backupNote:'ಎಲ್ಲಾ ಡೇಟಾ Owner ಅವರ Google Sheet ನಲ್�
 hello:'ನಮಸ್ಕಾರ, ',admin:'ನಿರ್ವಾಹಕ (Admin)',memberRole:'ಸದಸ್ಯ',active:'ಸಕ್ರಿಯ',inactive:'ನಿಷ್ಕ್ರಿಯ',deact:'ನಿಷ್ಕ್ರಿಯ',act:'ಸಕ್ರಿಯ',
 checking:'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',badLogin:'ತಪ್ಪಾದ ಮೊಬೈಲ್ ಅಥವಾ PIN.',pin6:'PIN ನಿಖರವಾಗಿ 6 ಅಂಕಿ ಇರಬೇಕು.',locked:'ಹಲವು ತಪ್ಪು ಪ್ರಯತ್ನ. 10 ನಿಮಿಷ ಕಾಯಿರಿ.',saved:'ಉಳಿಸಲಾಗಿದೆ.',created:'ಖಾತೆ ರಚಿಸಲಾಗಿದೆ.',needName:'ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಮೂದಿಸಿ.',dupMobile:'ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ಇದೆ.',badPay:'ಸರಿಯಾದ ಸದಸ್ಯ, ತಿಂಗಳು, ವರ್ಷ ಮತ್ತು ಮೊತ್ತ ನಮೂದಿಸಿ.',confirmDel:'ಈ ದಾಖಲೆಯನ್ನು ಅಳಿಸಬೇಕೆ?',mismatch:'ಹೊಸ PIN ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',wrongCur:'ಈಗಿನ PIN ತಪ್ಪಾಗಿದೆ.',pinChanged:'PIN ಬದಲಾಯಿತು.',recBad:'Recovery Code 6–16 ಅಕ್ಷರ/ಸಂಖ್ಯೆ ಇರಬೇಕು.',recSaved:'Recovery Code ಉಳಿಸಲಾಗಿದೆ.',recWrong:'ಮೊಬೈಲ್ ಅಥವಾ Recovery Code ತಪ್ಪು.',resetDone:'PIN ಬದಲಾಯಿತು. ಈಗ ಲಾಗಿನ್ ಮಾಡಿ.',noUser:'ಬಳಕೆದಾರ ಸಿಗಲಿಲ್ಲ.',restored:'ಮರುಸ್ಥಾಪನೆ ಯಶಸ್ವಿ. ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.',badFile:'ಈ ಫೈಲ್ ಸರಿಯಿಲ್ಲ.',confirmRestore:'ಈಗಿನ ಎಲ್ಲಾ ಡೇಟಾ ಬದಲಾಗುತ್ತದೆ. ಮುಂದುವರಿಯುವುದೇ?',
 months:['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'],short:['ಜನ','ಫೆಬ್','ಮಾರ್','ಏಪ್ರಿ','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗ','ಸೆಪ್','ಅಕ್ಟೋ','ನವೆ','ಡಿಸೆ'],
-printed:'ಮುದ್ರಣ ದಿನಾಂಕ: ',forYear:'ವರ್ಷ: ',tLedger:'ಮಾಸಿಕ ಲೆಕ್ಕ (ಶೀಟ್)',slNo:'ಕ್ರ.ಸಂ',chitTotal:'ಕಂತಿನ ಒಟ್ಟು ಹಣ',instMonthly:'ಮಾಸಿಕ ಕಂತು',loanPrin:'ಸಾಲದ ಅಸಲು',loanInt:'ಸಾಲದ ಬಡ್ಡಿ',tourMoney:'ಪ್ರವಾಸದ ಹಣ',totalCol:'ಒಟ್ಟು',remLoan:'ಉಳಿದ ಸಾಲ (ಅಸಲು ಬಾಕಿ)',loanAdded:'ಹೊಸದಾಗಿ ಸೇರಿದ ಸಾಲ (+)',verify:'ಪರಿಶೀಲನೆ: ಶೀಟ್‌ನಲ್ಲಿ ಮುದ್ರಿತವಾದದ್ದು vs ಲೆಕ್ಕ ಹಾಕಿದ್ದು',vItem:'ವಿವರ',vPrinted:'ಶೀಟ್‌ನಲ್ಲಿ',vCalc:'ಲೆಕ್ಕ ಹಾಕಿದ್ದು',sCollected:'ಈ ತಿಂಗಳ ಸಂಗ್ರಹವಾದ ಒಟ್ಟು ಹಣ',sCashPrev:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ (ಸಂಗ್ರಹಕ್ಕೆ ಮೊದಲು)',sAvail:'ಸಾಲಕ್ಕೆ ಲಭ್ಯವಿರುವ ಹಣ',sLoans:'ಈ ತಿಂಗಳು ನೀಡಿದ ಸಾಲ',sOther:'ಇತರೆ ವೆಚ್ಚ',sCashLeft:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ',sBalTotal:'ಒಟ್ಟು ಉಳಿದ ಸಾಲ',rowDiff:'ಸಾಲು',loanGivenTo:'ಸಾಲ ನೀಡಿದ ವಿವರ: ',notesT:'ಟಿಪ್ಪಣಿಗಳು',genMonth:'ಹಿಂದಿನ ತಿಂಗಳಿಂದ ಹೊಸ ತಿಂಗಳು ರಚಿಸಿ',lgExists:'ಈ ತಿಂಗಳ ಲೆಕ್ಕ ಈಗಾಗಲೇ ಇದೆ.',lgNoPrev:'ಹಿಂದಿನ ತಿಂಗಳ ಲೆಕ್ಕ ಇಲ್ಲ.',lgGenConfirm:'ಹಿಂದಿನ ತಿಂಗಳ ಉಳಿದ ಸಾಲದ ಮೇಲೆ 1.5% ಬಡ್ಡಿ ಲೆಕ್ಕ ಹಾಕಿ ಹೊಸ ತಿಂಗಳು ರಚಿಸಲಾಗುವುದು. EMI ಸಾಲಗಳು ತಮ್ಮ EMI ಪ್ರಕಾರ ಮುಂದುವರಿಯುತ್ತವೆ. ಸಾಮಾನ್ಯ ಸಾಲಗಳ ಅಸಲು ಪಾವತಿ/ಹೊಸ ಸಾಲವನ್ನು ನೀವು ತಿದ್ದಬೇಕು. ಮುಂದುವರಿಯುವುದೇ?',ledgerLocked:'ಈ ಪಾವತಿ ಮಾಸಿಕ ಲೆಕ್ಕದಿಂದ ಬಂದದ್ದು. ಅಲ್ಲಿಯೇ ತಿದ್ದಿ.',nameKn:'ಹೆಸರು (ಕನ್ನಡ)',nameEn:'ಹೆಸರು (English)',addLogin:'ಲಾಗಿನ್ ಸೇರಿಸಿ',promptMobile:'ಸದಸ್ಯರ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',tSettings:'ಸೆಟ್ಟಿಂಗ್ಸ್',setKantu:'ಮಾಸಿಕ ಕಂತು (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಒಂದೇ)',kNowT:'ಈಗಿನ ಮಾಸಿಕ ಕಂತು: ',newKantu:'ಹೊಸ ಮಾಸಿಕ ಕಂತು ₹',effMonth:'ಜಾರಿಯಾಗುವ ತಿಂಗಳು',applyAll:'ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಅನ್ವಯಿಸಿ',effFrom:'ಜಾರಿ (ತಿಂಗಳಿನಿಂದ)',kConfirm:'ಮಾಸಿಕ ಕಂತು {a} ಆಗುತ್ತದೆ (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ). ಆಯ್ದ ತಿಂಗಳಿನಿಂದ ಈಗಾಗಲೇ ಇರುವ {n} ಸಾಲುಗಳು ಬದಲಾಗುತ್ತವೆ; ಹಿಂದಿನ ತಿಂಗಳುಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. ಮುಂದುವರಿಯುವುದೇ?',kApplied:'ಅನ್ವಯಿಸಲಾಗಿದೆ.',setRates:'ಬಡ್ಡಿ ದರಗಳು',regRate:'ಸಾಮಾನ್ಯ ಸಾಲದ ಬಡ್ಡಿ % (ತಿಂಗಳಿಗೆ)',emiCount:'ಪೂರ್ವನಿಯೋಜಿತ EMI ತಿಂಗಳುಗಳು (EMI ಸೂಚಿಸಲು ಮಾತ್ರ)',emiRate:'ಪೂರ್ವನಿಯೋಜಿತ EMI ಬಡ್ಡಿ % ಫ್ಲಾಟ್ (EMI ಸೂಚಿಸಲು ಮಾತ್ರ)',loanType:'ಸಾಲದ ವಿಧ',typeReg:'ಸಾಮಾನ್ಯ (ಉಳಿದ ಸಾಲದ ಮೇಲೆ ತಿಂಗಳ ಬಡ್ಡಿ)',typeEmi:'EMI (ಫ್ಲಾಟ್ ಬಡ್ಡಿ)',eLoan:'EMI ಸಾಲದ ಮೊತ್ತ',eCount:'EMI ಗಳ ಸಂಖ್ಯೆ',eRate:'ಒಟ್ಟು ಬಡ್ಡಿ % (ಫ್ಲಾಟ್)',ePaid:'ಈ ತಿಂಗಳು ಸೇರಿ ಪಾವತಿಸಿದ EMI ಗಳು',autoFill:'ಸ್ವಯಂ ಲೆಕ್ಕ ಹಾಕಿ',emiAmt:'ತಿಂಗಳ EMI ಮೊತ್ತ',emiCheck:'EMI ಪರಿಶೀಲನೆ',ownerOnly:'ಮುಖ್ಯ ನಿರ್ವಾಹಕರು (Owner) ಮಾತ್ರ ಇದನ್ನು ಮಾಡಬಹುದು.',adminsT:'ಹೆಚ್ಚುವರಿ ನಿರ್ವಾಹಕರು (Admins)',adminsNote:'ನೀವು (Owner) ಗರಿಷ್ಠ 2 ಹೆಚ್ಚುವರಿ Admin ಗಳನ್ನು ರಚಿಸಬಹುದು. ಬೇರೆ Admin ಗಳು Admin ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',createAdmin:'Admin ರಚಿಸಿ',adminLimit:'ಈಗಾಗಲೇ 2 ಹೆಚ್ಚುವರಿ Admin ಇದ್ದಾರೆ. ಮೊದಲು ಒಬ್ಬರನ್ನು ತೆಗೆಯಿರಿ.',adminCreated:'Admin ರಚಿಸಲಾಗಿದೆ.',ownerRole:'ಮುಖ್ಯ ನಿರ್ವಾಹಕ (Owner)',removeAdmin:'ತೆಗೆಯಿರಿ',confirmRemoveAdmin:'ಈ Admin ಖಾತೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?',noteT:'ವರದಿಗೆ ಸಣ್ಣ ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)',noteHint:'ಇದು PDF ನಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ / CSV ಗೆ ಸೇರುತ್ತದೆ (ಗರಿಷ್ಠ 300 ಅಕ್ಷರ).',exportGo:'ರಫ್ತು ಮಾಡಿ',noteLabel:'ಟಿಪ್ಪಣಿ: ',tIf:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ (ಆರೋಗ್ಯ)',ifNote:'ತೀವ್ರತರ ಅನಾರೋಗ್ಯಕ್ಕೆ ನೀಡುವ ಬಡ್ಡಿ ರಹಿತ ಸಾಲ. ನೀಡಿದ ಮೊತ್ತ ಆ ತಿಂಗಳ ಕೈಯಲ್ಲಿರುವ ಹಣದಿಂದ ಕಳೆಯಲ್ಪಡುತ್ತದೆ; ಮರುಪಾವತಿ ಬಂದಾಗ ಸೇರುತ್ತದೆ.',ifBorrower:'ಪಡೆದವರು',ifOtherOpt:'ಬೇರೆ ವ್ಯಕ್ತಿ (ಹೆಸರು ಬರೆಯಿರಿ)',ifOtherName:'ಬೇರೆ ವ್ಯಕ್ತಿಯ ಹೆಸರು',ifAmount:'ಸಾಲದ ಮೊತ್ತ ₹',ifReason:'ಕಾರಣ',ifReasonDef:'ತೀವ್ರತರ ಅನಾರೋಗ್ಯ',ifAdd:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಸೇರಿಸಿ',ifGiven:'ನೀಡಿದ ತಿಂಗಳು',ifRepaid:'ಮರುಪಾವತಿ ₹',ifBal:'ಬಾಕಿ ₹',ifRepay:'ಮರುಪಾವತಿ ಸೇರಿಸಿ',ifRepayT:'ಮರುಪಾವತಿ ದಾಖಲಿಸಿ',ifLoanSel:'ಸಾಲ',ifTG:'ಒಟ್ಟು ನೀಡಿದ',ifTR:'ಒಟ್ಟು ಮರುಪಾವತಿ',ifTB:'ಒಟ್ಟು ಬಾಕಿ',ifWarn:'ಈ ಮೊತ್ತ ಮಾರ್ಗಸೂಚಿ ಗರಿಷ್ಠ {m} ಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ. ಆದರೂ ಸೇರಿಸಬೇಕೆ?',ifOver:'ಮರುಪಾವತಿ ಬಾಕಿಗಿಂತ ಹೆಚ್ಚಿದೆ.',ifNeed:'ಪಡೆದವರು ಮತ್ತು ಮೊತ್ತ ನಮೂದಿಸಿ.',ifDel:'ಈ ಸಾಲ ಮತ್ತು ಅದರ ಮರುಪಾವತಿಗಳನ್ನು ಅಳಿಸಬೇಕೆ?',ifMaxLbl:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಮಾರ್ಗಸೂಚಿ ಗರಿಷ್ಠ ₹ (ಎಚ್ಚರಿಕೆ ಮಾತ್ರ)',ifNoOpen:'ಬಾಕಿ ಇರುವ ಸಾಲ ಇಲ್ಲ',sIfRepaid:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಮರುಪಾವತಿ (ಬಂದದ್ದು)',cashFormT:'ಈ ತಿಂಗಳ ಹಣದ ಸಾಲುಗಳ ತಿದ್ದುಪಡಿ',cashOver:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ (ಹಿಂದಿನದು) — ಖಾಲಿ ಬಿಟ್ಟರೆ ಸ್ವಯಂ',sOtherIn:'ಇತರೆ ಆದಾಯ ₹',eEmi:'ತಿಂಗಳ EMI ಮೊತ್ತ ₹',emiSuggest:'ಪೂರ್ವನಿಯೋಜಿತ ದರದಿಂದ EMI ಸೂಚಿಸಿ',emiInterest:'ಒಟ್ಟು ಬಡ್ಡಿ',emiBad:'EMI ವಿವರ ಪರಿಶೀಲಿಸಿ (ಸಾಲ, EMI, ತಿಂಗಳು; EMI × ತಿಂಗಳು ≥ ಸಾಲ).'},
+printed:'ಮುದ್ರಣ ದಿನಾಂಕ: ',forYear:'ವರ್ಷ: ',tLedger:'ಮಾಸಿಕ ಲೆಕ್ಕ (ಶೀಟ್)',slNo:'ಕ್ರ.ಸಂ',chitTotal:'ಕಂತಿನ ಒಟ್ಟು ಹಣ',instMonthly:'ಮಾಸಿಕ ಕಂತು',loanPrin:'ಸಾಲದ ಅಸಲು',loanInt:'ಸಾಲದ ಬಡ್ಡಿ',tourMoney:'ಪ್ರವಾಸದ ಹಣ',totalCol:'ಒಟ್ಟು',remLoan:'ಉಳಿದ ಸಾಲ (ಅಸಲು ಬಾಕಿ)',loanAdded:'ಹೊಸದಾಗಿ ಸೇರಿದ ಸಾಲ (+)',verify:'ಪರಿಶೀಲನೆ: ಶೀಟ್‌ನಲ್ಲಿ ಮುದ್ರಿತವಾದದ್ದು vs ಲೆಕ್ಕ ಹಾಕಿದ್ದು',vItem:'ವಿವರ',vPrinted:'ಶೀಟ್‌ನಲ್ಲಿ',vCalc:'ಲೆಕ್ಕ ಹಾಕಿದ್ದು',sCollected:'ಈ ತಿಂಗಳ ಸಂಗ್ರಹವಾದ ಒಟ್ಟು ಹಣ',sCashPrev:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ (ಸಂಗ್ರಹಕ್ಕೆ ಮೊದಲು)',sAvail:'ಸಾಲಕ್ಕೆ ಲಭ್ಯವಿರುವ ಹಣ',sLoans:'ಈ ತಿಂಗಳು ನೀಡಿದ ಸಾಲ',sOther:'ಇತರೆ ವೆಚ್ಚ',sCashLeft:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ',sBalTotal:'ಒಟ್ಟು ಉಳಿದ ಸಾಲ',rowDiff:'ಸಾಲು',loanGivenTo:'ಸಾಲ ನೀಡಿದ ವಿವರ: ',notesT:'ಟಿಪ್ಪಣಿಗಳು',genMonth:'ಹಿಂದಿನ ತಿಂಗಳಿಂದ ಹೊಸ ತಿಂಗಳು ರಚಿಸಿ',lgExists:'ಈ ತಿಂಗಳ ಲೆಕ್ಕ ಈಗಾಗಲೇ ಇದೆ.',lgNoPrev:'ಹಿಂದಿನ ತಿಂಗಳ ಲೆಕ್ಕ ಇಲ್ಲ.',lgGenConfirm:'ಹಿಂದಿನ ತಿಂಗಳ ಉಳಿದ ಸಾಲದ ಮೇಲೆ 1.5% ಬಡ್ಡಿ ಲೆಕ್ಕ ಹಾಕಿ ಹೊಸ ತಿಂಗಳು ರಚಿಸಲಾಗುವುದು. EMI ಸಾಲಗಳು ತಮ್ಮ EMI ಪ್ರಕಾರ ಮುಂದುವರಿಯುತ್ತವೆ. ಸಾಮಾನ್ಯ ಸಾಲಗಳ ಅಸಲು ಪಾವತಿ/ಹೊಸ ಸಾಲವನ್ನು ನೀವು ತಿದ್ದಬೇಕು. ಮುಂದುವರಿಯುವುದೇ?',ledgerLocked:'ಈ ಪಾವತಿ ಮಾಸಿಕ ಲೆಕ್ಕದಿಂದ ಬಂದದ್ದು. ಅಲ್ಲಿಯೇ ತಿದ್ದಿ.',nameKn:'ಹೆಸರು (ಕನ್ನಡ)',nameEn:'ಹೆಸರು (English)',addLogin:'ಲಾಗಿನ್ ಸೇರಿಸಿ',promptMobile:'ಸದಸ್ಯರ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',tSettings:'ಸೆಟ್ಟಿಂಗ್ಸ್',setKantu:'ಮಾಸಿಕ ಕಂತು (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಒಂದೇ)',kNowT:'ಈಗಿನ ಮಾಸಿಕ ಕಂತು: ',newKantu:'ಹೊಸ ಮಾಸಿಕ ಕಂತು ₹',effMonth:'ಜಾರಿಯಾಗುವ ತಿಂಗಳು',applyAll:'ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಅನ್ವಯಿಸಿ',effFrom:'ಜಾರಿ (ತಿಂಗಳಿನಿಂದ)',kConfirm:'ಮಾಸಿಕ ಕಂತು {a} ಆಗುತ್ತದೆ (ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ). ಆಯ್ದ ತಿಂಗಳಿನಿಂದ ಈಗಾಗಲೇ ಇರುವ {n} ಸಾಲುಗಳು ಬದಲಾಗುತ್ತವೆ; ಹಿಂದಿನ ತಿಂಗಳುಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. ಮುಂದುವರಿಯುವುದೇ?',kApplied:'ಅನ್ವಯಿಸಲಾಗಿದೆ.',setRates:'ಬಡ್ಡಿ ದರಗಳು',regRate:'ಸಾಮಾನ್ಯ ಸಾಲದ ಬಡ್ಡಿ % (ತಿಂಗಳಿಗೆ)',emiCount:'ಪೂರ್ವನಿಯೋಜಿತ EMI ತಿಂಗಳುಗಳು (EMI ಸೂಚಿಸಲು ಮಾತ್ರ)',emiRate:'ಪೂರ್ವನಿಯೋಜಿತ EMI ಬಡ್ಡಿ % ಫ್ಲಾಟ್ (EMI ಸೂಚಿಸಲು ಮಾತ್ರ)',loanType:'ಸಾಲದ ವಿಧ',typeReg:'ಸಾಮಾನ್ಯ (ಉಳಿದ ಸಾಲದ ಮೇಲೆ ತಿಂಗಳ ಬಡ್ಡಿ)',typeEmi:'EMI (ಫ್ಲಾಟ್ ಬಡ್ಡಿ)',eLoan:'EMI ಸಾಲದ ಮೊತ್ತ',eCount:'EMI ಗಳ ಸಂಖ್ಯೆ',eRate:'ಒಟ್ಟು ಬಡ್ಡಿ % (ಫ್ಲಾಟ್)',ePaid:'ಈ ತಿಂಗಳು ಸೇರಿ ಪಾವತಿಸಿದ EMI ಗಳು',autoFill:'ಸ್ವಯಂ ಲೆಕ್ಕ ಹಾಕಿ',emiAmt:'ತಿಂಗಳ EMI ಮೊತ್ತ',emiCheck:'EMI ಪರಿಶೀಲನೆ',ownerOnly:'ಮುಖ್ಯ ನಿರ್ವಾಹಕರು (Owner) ಮಾತ್ರ ಇದನ್ನು ಮಾಡಬಹುದು.',adminsT:'ಹೆಚ್ಚುವರಿ ನಿರ್ವಾಹಕರು (Admins)',adminsNote:'ನೀವು (Owner) ಗರಿಷ್ಠ 2 ಹೆಚ್ಚುವರಿ Admin ಗಳನ್ನು ರಚಿಸಬಹುದು. ಬೇರೆ Admin ಗಳು Admin ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',createAdmin:'Admin ರಚಿಸಿ',adminLimit:'ಈಗಾಗಲೇ 2 ಹೆಚ್ಚುವರಿ Admin ಇದ್ದಾರೆ. ಮೊದಲು ಒಬ್ಬರನ್ನು ತೆಗೆಯಿರಿ.',adminCreated:'Admin ರಚಿಸಲಾಗಿದೆ.',ownerRole:'ಮುಖ್ಯ ನಿರ್ವಾಹಕ (Owner)',removeAdmin:'ತೆಗೆಯಿರಿ',confirmRemoveAdmin:'ಈ Admin ಖಾತೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?',noteT:'ವರದಿಗೆ ಸಣ್ಣ ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)',noteHint:'ಇದು PDF ನಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ / CSV ಗೆ ಸೇರುತ್ತದೆ (ಗರಿಷ್ಠ 300 ಅಕ್ಷರ).',exportGo:'ರಫ್ತು ಮಾಡಿ',noteLabel:'ಟಿಪ್ಪಣಿ: ',tIf:'ಇತರೆ ಸಾಲಗಳು (EMI / ಬಡ್ಡಿ ರಹಿತ / ವಿಶೇಷ ಬಡ್ಡಿ)',ifNote:'ತೀವ್ರತರ ಅನಾರೋಗ್ಯಕ್ಕೆ ನೀಡುವ ಬಡ್ಡಿ ರಹಿತ ಸಾಲ. ನೀಡಿದ ಮೊತ್ತ ಆ ತಿಂಗಳ ಕೈಯಲ್ಲಿರುವ ಹಣದಿಂದ ಕಳೆಯಲ್ಪಡುತ್ತದೆ; ಮರುಪಾವತಿ ಬಂದಾಗ ಸೇರುತ್ತದೆ.',ifBorrower:'ಪಡೆದವರು',ifOtherOpt:'ಬೇರೆ ವ್ಯಕ್ತಿ (ಹೆಸರು ಬರೆಯಿರಿ)',ifOtherName:'ಬೇರೆ ವ್ಯಕ್ತಿಯ ಹೆಸರು',ifAmount:'ಸಾಲದ ಮೊತ್ತ ₹',ifReason:'ಕಾರಣ',ifReasonDef:'ತೀವ್ರತರ ಅನಾರೋಗ್ಯ',ifAdd:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಸೇರಿಸಿ',ifGiven:'ನೀಡಿದ ತಿಂಗಳು',ifRepaid:'ಮರುಪಾವತಿ ₹',ifBal:'ಬಾಕಿ ₹',ifRepay:'ಮರುಪಾವತಿ ಸೇರಿಸಿ',ifRepayT:'ಮರುಪಾವತಿ ದಾಖಲಿಸಿ',ifLoanSel:'ಸಾಲ',ifTG:'ಒಟ್ಟು ನೀಡಿದ',ifTR:'ಒಟ್ಟು ಮರುಪಾವತಿ',ifTB:'ಒಟ್ಟು ಬಾಕಿ',ifWarn:'ಈ ಮೊತ್ತ ಮಾರ್ಗಸೂಚಿ ಗರಿಷ್ಠ {m} ಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ. ಆದರೂ ಸೇರಿಸಬೇಕೆ?',ifOver:'ಮರುಪಾವತಿ ಬಾಕಿಗಿಂತ ಹೆಚ್ಚಿದೆ.',ifNeed:'ಪಡೆದವರು ಮತ್ತು ಮೊತ್ತ ನಮೂದಿಸಿ.',ifDel:'ಈ ಸಾಲ ಮತ್ತು ಅದರ ಮರುಪಾವತಿಗಳನ್ನು ಅಳಿಸಬೇಕೆ?',ifMaxLbl:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಮಾರ್ಗಸೂಚಿ ಗರಿಷ್ಠ ₹ (ಎಚ್ಚರಿಕೆ ಮಾತ್ರ)',ifNoOpen:'ಬಾಕಿ ಇರುವ ಸಾಲ ಇಲ್ಲ',sIfRepaid:'ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಮರುಪಾವತಿ (ಬಂದದ್ದು)',cashFormT:'ಈ ತಿಂಗಳ ಹಣದ ಸಾಲುಗಳ ತಿದ್ದುಪಡಿ',cashOver:'ಕೈಯಲ್ಲಿ ಉಳಿದ ಹಣ (ಹಿಂದಿನದು) — ಖಾಲಿ ಬಿಟ್ಟರೆ ಸ್ವಯಂ',sOtherIn:'ಇತರೆ ಆದಾಯ ₹',eEmi:'ತಿಂಗಳ EMI ಮೊತ್ತ ₹',emiSuggest:'ಪೂರ್ವನಿಯೋಜಿತ ದರದಿಂದ EMI ಸೂಚಿಸಿ',emiInterest:'ಒಟ್ಟು ಬಡ್ಡಿ',emiBad:'EMI ವಿವರ ಪರಿಶೀಲಿಸಿ (ಸಾಲ, EMI, ತಿಂಗಳು; EMI × ತಿಂಗಳು ≥ ಸಾಲ).'},
 en:{appName:'Sneha Sinchana',tagline:'SNEHA SINCHANA GROUP · Monthly member accounts',loginSub:'Member & Admin login',mobile:'Mobile number / User ID',mobileShort:'Mobile',mobilePh:'Mobile number or Super Admin',pin:'Password / PIN (6 digits)',pinPh:'6-digit PIN',login:'Login',logout:'Logout',forgot:'Forgot PIN? Use Recovery Code',recCode:'Recovery Code',newPin:'New 6-digit PIN',resetPin:'Reset PIN',loginNote:'Only the Admin can create new accounts.',
 sMembers:'Members',sMonth:'This month collected',sTotal:'Total collected',sEntries:'Entries',
 tDashboard:'Dashboard',tMembers:'Members',tPayments:'Payments',tMonthly:'Month-wise Report',tYearly:'Yearly Report',tUsers:'User Management',tAccount:'My Account',tBackup:'Backup',
@@ -509,11 +508,11 @@ backupNote:'All data is kept safely in the Owner\'s Google Sheet and backed up t
 hello:'Hello, ',admin:'Admin',memberRole:'Member',active:'Active',inactive:'Inactive',deact:'Deactivate',act:'Activate',
 checking:'Checking…',badLogin:'Wrong mobile number or PIN.',pin6:'PIN must be exactly 6 digits.',locked:'Too many wrong attempts. Wait 10 minutes.',saved:'Saved.',created:'Account created.',needName:'Enter a name and a 10-digit mobile number.',dupMobile:'This mobile number already exists.',badPay:'Choose a member, month, year and a valid amount.',confirmDel:'Delete this record?',mismatch:'New PINs do not match.',wrongCur:'Current PIN is wrong.',pinChanged:'PIN changed.',recBad:'Recovery code must be 6–16 letters/numbers.',recSaved:'Recovery code saved.',recWrong:'Wrong mobile number or recovery code.',resetDone:'PIN changed. You can log in now.',noUser:'User not found.',restored:'Restore complete. Please log in again.',badFile:'This file is not valid.',confirmRestore:'All current data will be replaced. Continue?',
 months:['January','February','March','April','May','June','July','August','September','October','November','December'],short:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-printed:'Printed: ',forYear:'Year: ',tLedger:'Monthly Ledger (Sheet)',slNo:'Sl.No',chitTotal:'Total chit amount',instMonthly:'Monthly installment',loanPrin:'Loan principal paid',loanInt:'Loan interest',tourMoney:'Tour money',totalCol:'Total',remLoan:'Remaining loan (principal outstanding)',loanAdded:'New loan added (+)',verify:'Verification: printed on sheet vs calculated',vItem:'Item',vPrinted:'On sheet',vCalc:'Calculated',sCollected:'Total collected this month',sCashPrev:'Cash in hand (before collection)',sAvail:'Money available for loans',sLoans:'Loans given this month',sOther:'Other expenses',sCashLeft:'Cash in hand remaining',sBalTotal:'Total remaining loan',rowDiff:'Row',loanGivenTo:'Loan details: ',notesT:'Notes',genMonth:'Create month from previous',lgExists:'This month already has a ledger.',lgNoPrev:'No ledger for the previous month.',lgGenConfirm:'A new month will be created with 1.5% interest on last month\'s remaining loan. EMI loans continue on their EMI schedule. For regular loans you must then edit principal repayments / new loans. Continue?',ledgerLocked:'This payment comes from the Monthly Ledger. Edit it there.',nameKn:'Name (Kannada)',nameEn:'Name (English)',addLogin:'Add login',promptMobile:'Member 10-digit mobile number',tSettings:'Settings',setKantu:'Monthly installment (same for all members)',kNowT:'Current monthly installment: ',newKantu:'New monthly installment ₹',effMonth:'Effective from month',applyAll:'Apply to all members',effFrom:'Effective from',kConfirm:'Monthly installment will become {a} for ALL members. {n} existing ledger rows from the chosen month onward will change; earlier months stay unchanged. Continue?',kApplied:'Applied.',setRates:'Interest rates',regRate:'Regular loan interest % per month',emiCount:'Default EMI months (only used to suggest an EMI)',emiRate:'Default EMI flat interest % (only used to suggest an EMI)',loanType:'Loan type',typeReg:'Regular (monthly interest on remaining loan)',typeEmi:'EMI (flat interest)',eLoan:'EMI loan amount',eCount:'Number of EMIs',eRate:'Total interest % (flat)',ePaid:'EMIs paid (including this month)',autoFill:'Auto-calculate',emiAmt:'Monthly EMI amount',emiCheck:'EMI check',ownerOnly:'Only the Owner can do this.',adminsT:'Additional admins',adminsNote:'You (the Owner) can create up to 2 extra admins. Other admins cannot create admins.',createAdmin:'Create admin',adminLimit:'You already have 2 extra admins. Remove one first.',adminCreated:'Admin created.',ownerRole:'Owner (Main Admin)',removeAdmin:'Remove',confirmRemoveAdmin:'Remove this admin account?',noteT:'Short note for this export (optional)',noteHint:'Printed on the PDF / added to the CSV (max 300 characters).',exportGo:'Export',noteLabel:'Note: ',tIf:'Interest-free loans (Medical)',ifNote:'Interest-free loans given for serious illness. The amount given is deducted from that month\'s cash; repayments are added back.',ifBorrower:'Borrower',ifOtherOpt:'Other person (type name)',ifOtherName:'Other person\'s name',ifAmount:'Loan amount ₹',ifReason:'Reason',ifReasonDef:'Serious illness',ifAdd:'Add interest-free loan',ifGiven:'Given in',ifRepaid:'Repaid ₹',ifBal:'Balance ₹',ifRepay:'Add repayment',ifRepayT:'Record a repayment',ifLoanSel:'Loan',ifTG:'Total given',ifTR:'Total repaid',ifTB:'Total balance',ifWarn:'This amount is above the guideline maximum of {m}. Add anyway?',ifOver:'Repayment is more than the balance.',ifNeed:'Choose the borrower and enter an amount.',ifDel:'Delete this loan and its repayments?',ifMaxLbl:'Interest-free loan guideline maximum ₹ (warning only)',ifNoOpen:'No open loans',sIfRepaid:'Interest-free loan repayments received',cashFormT:'Adjust this month\'s cash lines',cashOver:'Cash in hand before (leave blank = automatic)',sOtherIn:'Other income ₹',eEmi:'Monthly EMI amount ₹',emiSuggest:'Suggest EMI from default rate',emiInterest:'Total interest',emiBad:'Check EMI details (loan, EMI, months; EMI × months must be at least the loan).'}
+printed:'Printed: ',forYear:'Year: ',tLedger:'Monthly Ledger (Sheet)',slNo:'Sl.No',chitTotal:'Total chit amount',instMonthly:'Monthly installment',loanPrin:'Loan principal paid',loanInt:'Loan interest',tourMoney:'Tour money',totalCol:'Total',remLoan:'Remaining loan (principal outstanding)',loanAdded:'New loan added (+)',verify:'Verification: printed on sheet vs calculated',vItem:'Item',vPrinted:'On sheet',vCalc:'Calculated',sCollected:'Total collected this month',sCashPrev:'Cash in hand (before collection)',sAvail:'Money available for loans',sLoans:'Loans given this month',sOther:'Other expenses',sCashLeft:'Cash in hand remaining',sBalTotal:'Total remaining loan',rowDiff:'Row',loanGivenTo:'Loan details: ',notesT:'Notes',genMonth:'Create month from previous',lgExists:'This month already has a ledger.',lgNoPrev:'No ledger for the previous month.',lgGenConfirm:'A new month will be created with 1.5% interest on last month\'s remaining loan. EMI loans continue on their EMI schedule. For regular loans you must then edit principal repayments / new loans. Continue?',ledgerLocked:'This payment comes from the Monthly Ledger. Edit it there.',nameKn:'Name (Kannada)',nameEn:'Name (English)',addLogin:'Add login',promptMobile:'Member 10-digit mobile number',tSettings:'Settings',setKantu:'Monthly installment (same for all members)',kNowT:'Current monthly installment: ',newKantu:'New monthly installment ₹',effMonth:'Effective from month',applyAll:'Apply to all members',effFrom:'Effective from',kConfirm:'Monthly installment will become {a} for ALL members. {n} existing ledger rows from the chosen month onward will change; earlier months stay unchanged. Continue?',kApplied:'Applied.',setRates:'Interest rates',regRate:'Regular loan interest % per month',emiCount:'Default EMI months (only used to suggest an EMI)',emiRate:'Default EMI flat interest % (only used to suggest an EMI)',loanType:'Loan type',typeReg:'Regular (monthly interest on remaining loan)',typeEmi:'EMI (flat interest)',eLoan:'EMI loan amount',eCount:'Number of EMIs',eRate:'Total interest % (flat)',ePaid:'EMIs paid (including this month)',autoFill:'Auto-calculate',emiAmt:'Monthly EMI amount',emiCheck:'EMI check',ownerOnly:'Only the Owner can do this.',adminsT:'Additional admins',adminsNote:'You (the Owner) can create up to 2 extra admins. Other admins cannot create admins.',createAdmin:'Create admin',adminLimit:'You already have 2 extra admins. Remove one first.',adminCreated:'Admin created.',ownerRole:'Owner (Main Admin)',removeAdmin:'Remove',confirmRemoveAdmin:'Remove this admin account?',noteT:'Short note for this export (optional)',noteHint:'Printed on the PDF / added to the CSV (max 300 characters).',exportGo:'Export',noteLabel:'Note: ',tIf:'Other Loans (EMI / Interest-free / Special-interest)',ifNote:'Interest-free loans given for serious illness. The amount given is deducted from that month\'s cash; repayments are added back.',ifBorrower:'Borrower',ifOtherOpt:'Other person (type name)',ifOtherName:'Other person\'s name',ifAmount:'Loan amount ₹',ifReason:'Reason',ifReasonDef:'Serious illness',ifAdd:'Add interest-free loan',ifGiven:'Given in',ifRepaid:'Repaid ₹',ifBal:'Balance ₹',ifRepay:'Add repayment',ifRepayT:'Record a repayment',ifLoanSel:'Loan',ifTG:'Total given',ifTR:'Total repaid',ifTB:'Total balance',ifWarn:'This amount is above the guideline maximum of {m}. Add anyway?',ifOver:'Repayment is more than the balance.',ifNeed:'Choose the borrower and enter an amount.',ifDel:'Delete this loan and its repayments?',ifMaxLbl:'Interest-free loan guideline maximum ₹ (warning only)',ifNoOpen:'No open loans',sIfRepaid:'Interest-free loan repayments received',cashFormT:'Adjust this month\'s cash lines',cashOver:'Cash in hand before (leave blank = automatic)',sOtherIn:'Other income ₹',eEmi:'Monthly EMI amount ₹',emiSuggest:'Suggest EMI from default rate',emiInterest:'Total interest',emiBad:'Check EMI details (loan, EMI, months; EMI × months must be at least the loan).'}
 };
 
 Object.assign(I18.kn,{
-tb_dashboard:'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',tb_members:'ಸದಸ್ಯರು',tb_ledger:'ಮಾಸಿಕ ಶೀಟ್',tb_payments:'ಪಾವತಿ',tb_expenses:'ಇತರೆ ವೆಚ್ಚ',tb_iloans:'ಆರೋಗ್ಯ ಸಾಲ',tb_monthly:'ತಿಂಗಳ ವರದಿ',tb_yearly:'ವಾರ್ಷಿಕ',tb_posts:'ಪದಾಧಿಕಾರಿಗಳು',tb_committees:'ಸಮಿತಿ',tb_meetings:'ಸಭೆಗಳು',tb_rules:'ನಿಯಮಗಳು',tb_users:'ಬಳಕೆದಾರರು',tb_settings:'ಸೆಟ್ಟಿಂಗ್ಸ್',tb_account:'ನನ್ನ ಖಾತೆ',tb_backup:'ಬ್ಯಾಕಪ್',
+tb_dashboard:'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',tb_members:'ಸದಸ್ಯರು',tb_ledger:'ಮಾಸಿಕ ಶೀಟ್',tb_payments:'ಪಾವತಿ',tb_expenses:'ಇತರೆ ವೆಚ್ಚ',tb_iloans:'ಇತರೆ ಸಾಲಗಳು',tb_monthly:'ತಿಂಗಳ ವರದಿ',tb_yearly:'ವಾರ್ಷಿಕ',tb_posts:'ಪದಾಧಿಕಾರಿಗಳು',tb_committees:'ಸಮಿತಿ',tb_meetings:'ಸಭೆಗಳು',tb_rules:'ನಿಯಮಗಳು',tb_users:'ಬಳಕೆದಾರರು',tb_settings:'ಸೆಟ್ಟಿಂಗ್ಸ್',tb_account:'ನನ್ನ ಖಾತೆ',tb_backup:'ಬ್ಯಾಕಪ್',
 sMembers:'ಸದಸ್ಯರು',sMonth:'ಈ ತಿಂಗಳು',sTotal:'ಒಟ್ಟು ಸಂಗ್ರಹ',sEntries:'ದಾಖಲೆಗಳು',myPaid:'ನನ್ನ ಒಟ್ಟು ಪಾವತಿ',myLoan:'ನನ್ನ ಉಳಿದ ಸಾಲ',
 mobile:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಲಾಗಿನ್ ಐಡಿ)',loginNote:'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೇ ಲಾಗಿನ್ ಐಡಿ. ಹೊಸ ಖಾತೆಯನ್ನು Admin ಮಾತ್ರ ರಚಿಸಬಹುದು.',
 userNote:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೇ ಲಾಗಿನ್ ಐಡಿ. ತಾತ್ಕಾಲಿಕ PIN ಅನ್ನು ಖಾಸಗಿಯಾಗಿ ನೀಡಿ; ಮೊದಲ ಲಾಗಿನ್ ನಂತರ ಬದಲಾಯಿಸಲು ತಿಳಿಸಿ.',
@@ -530,7 +529,7 @@ tRules:'ಗುಂಪಿನ ನಿಯಮಗಳು',rulesPh:'ನಿಯಮಗಳನ
 tMeet:'ಸಭೆಗಳು ಮತ್ತು ವರದಿಗಳು',meetNew:'ಸಭೆಯ ವರದಿ ರಚಿಸಿ',meetType:'ಸಭೆಯ ವಿಧ',meetTitle:'ಶೀರ್ಷಿಕೆ',meetVenue:'ಸ್ಥಳ',meetBody:'ಕಾರ್ಯಸೂಚಿ, ಚರ್ಚೆ, ನಿರ್ಣಯಗಳು ಮತ್ತು ವರದಿ',meetSave:'ವರದಿ ಉಳಿಸಿ',meetNeed:'ದಿನಾಂಕ ಮತ್ತು ವರದಿ ನಮೂದಿಸಿ.',noMeet:'ಯಾವುದೇ ಸಭೆಯ ವರದಿ ಇಲ್ಲ.',confirmMeet:'ಈ ಸಭೆಯ ವರದಿಯನ್ನು ಅಳಿಸಬೇಕೆ?',mt_annual:'ವಾರ್ಷಿಕ ಸಭೆ',mt_quarterly:'ತ್ರೈಮಾಸಿಕ ಸಭೆ',mt_monthly:'ಮಾಸಿಕ ಸಭೆ',mt_special:'ವಿಶೇಷ ಸಭೆ',mt_committee:'ಸಮಿತಿ ಸಭೆ',
 tCom:'ಸಮಿತಿಗಳು',comNew:'ಸಮಿತಿ ರಚಿಸಿ',comName:'ಸಮಿತಿಯ ಹೆಸರು',comStart:'ಪ್ರಾರಂಭ ದಿನಾಂಕ',comEnd:'ಮುಕ್ತಾಯ ದಿನಾಂಕ',comMembersL:'ಸದಸ್ಯರು (ಹಲವರನ್ನು ಆಯ್ಕೆಮಾಡಬಹುದು)',comCreate:'ಸಮಿತಿ ರಚಿಸಿ',comNeed:'ಸಮಿತಿಯ ಹೆಸರು ನಮೂದಿಸಿ.',comActive:'ಸಕ್ರಿಯ',comPast:'ಹಿಂದಿನ ಸಮಿತಿ',comReport:'ಸಮಿತಿ ವರದಿ / ನಿರ್ಣಯಗಳು',comAdd:'ಸಮಿತಿ ಸದಸ್ಯರ ವರದಿ / ಅಭಿಪ್ರಾಯ ಸೇರಿಸಿ',comAddPh:'ಪ್ರವಾಸ ವರದಿ, ಅಭಿಪ್ರಾಯ, ನಿರ್ಣಯಗಳನ್ನು ಬರೆಯಿರಿ…',addReport:'ವರದಿ ಸೇರಿಸಿ',noCom:'ಯಾವುದೇ ಸಮಿತಿ ಇಲ್ಲ.',confirmCom:'ಈ ಸಮಿತಿಯನ್ನು ಅಳಿಸಬೇಕೆ?'});
 Object.assign(I18.en,{
-tb_dashboard:'Dashboard',tb_members:'Members',tb_ledger:'Monthly Sheet',tb_payments:'Payments',tb_expenses:'Expenses',tb_iloans:'Health Loans',tb_monthly:'Monthly Report',tb_yearly:'Yearly',tb_posts:'Office Bearers',tb_committees:'Committees',tb_meetings:'Meetings',tb_rules:'Rules',tb_users:'Users',tb_settings:'Settings',tb_account:'My Account',tb_backup:'Backup',
+tb_dashboard:'Dashboard',tb_members:'Members',tb_ledger:'Monthly Sheet',tb_payments:'Payments',tb_expenses:'Expenses',tb_iloans:'Other Loans',tb_monthly:'Monthly Report',tb_yearly:'Yearly',tb_posts:'Office Bearers',tb_committees:'Committees',tb_meetings:'Meetings',tb_rules:'Rules',tb_users:'Users',tb_settings:'Settings',tb_account:'My Account',tb_backup:'Backup',
 sMembers:'Members',sMonth:'This month',sTotal:'Total collected',sEntries:'Entries',myPaid:'My total paid',myLoan:'My remaining loan',
 mobile:'Mobile number (login ID)',loginNote:'Your mobile number is your login ID. Only an Admin can create new accounts.',
 userNote:'Mobile number is the login ID. Give the temporary PIN privately and ask them to change it after the first login.',
@@ -768,7 +767,7 @@ async function saveRec(){
 /* ---------- tabs ---------- */
 function buildTabs(){
  const tabs=['dashboard',...(isAdmin()?['members']:[]),'ledger','expenses','iloans','monthly','yearly','posts','committees','meetings','rules'];
- if(isAdmin())tabs.push('exit','users','settings');if(isOwner()||isKajanji())tabs.push('audit');if(isAdmin())tabs.push('finance','capital','loansbook','annualaudit','history','migration');tabs.push('account');tabs.push('backup');
+ if(isAdmin())tabs.push('exit','users','settings');if(isOwner()||isKajanji())tabs.push('audit');if(isAdmin())tabs.push('finance','capital','loansbook','cashbook','interestbook','annualaudit','history','migration');tabs.push('account');tabs.push('backup');
  $('tabs').innerHTML=tabs.map(k=>`<button data-tab="${k}" data-l="tb_${k}" onclick="show('${k}')"></button>`).join('');
  document.querySelectorAll('.admin').forEach(e=>e.classList.toggle('hidden',!isAdmin()));
  document.querySelectorAll('.owner').forEach(e=>e.classList.toggle('hidden',!isOwner()));
@@ -999,87 +998,13 @@ function reportClone(view){
   }
  });
  clone.querySelectorAll('.noprint,.admin,.owner,button,label,details,.msg,.ratebar,.txnStat').forEach(e=>e.remove());
+ clone.querySelectorAll('#lgRows').forEach(e=>{const tb=e.closest('table');if(tb)tb.classList.add('led')});
  clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
  clone.querySelectorAll('.hidden').forEach(e=>e.remove());
  return clone;
 }
-async function exportPdf(){
- const view=document.querySelector('.view:not(.hidden)');
- if(!view){alert('ವರದಿ ಕಂಡುಬಂದಿಲ್ಲ.');return}
- const names={expenses:'tExp',iloans:'tIf',ledger:'tLedger',dashboard:'tDashboard',members:'tMembers',payments:'tPayments',monthly:'tMonthly',yearly:'tYearly'};
- const title=t(names[TAB]||'tDashboard')+(TAB==='monthly'?' — '+t('forYear')+$('moYear').value:TAB==='ledger'?' — '+$('lgTitle').textContent:'');
- const clone=reportClone(view);
- clone.classList.remove('hidden');
- const wrap=document.createElement('div');
- wrap.style.cssText='width:100%;max-width:100%;background:#fff;color:#111;font-family:"Noto Sans Kannada","Nirmala UI",Arial,sans-serif;font-size:8px;';
- const head=document.createElement('div');
- head.style.cssText='display:flex;align-items:center;gap:10px;border-bottom:2px solid #1f3a5f;padding:0 0 5px;margin:0 0 7px;';
- const logo=document.createElement('img');logo.src=DB.logo||LOGO;logo.style.cssText='width:34px;height:34px;object-fit:contain';
- const ht=document.createElement('div');
- const h=document.createElement('h1');h.textContent=gName();h.style.cssText='font-size:15px;margin:0;color:#1f3a5f';
- const meta=document.createElement('div');meta.textContent=title+' · '+t('printed')+new Date().toLocaleDateString('en-IN');meta.style.cssText='font-size:8px;color:#555;margin-top:2px';
- ht.append(h,meta);head.append(logo,ht);wrap.append(head,clone);
- const foot=document.createElement('div');foot.textContent=gName()+' · '+title+' · '+new Date().toLocaleDateString('en-IN');foot.style.cssText='border-top:1px solid #bbb;margin-top:8px;padding-top:4px;text-align:center;font-size:7px;color:#555';wrap.append(foot);
- const style=document.createElement('style');style.textContent=`
-   .ss-pdf-wrap *{box-sizing:border-box!important}
-   .ss-pdf-wrap .panel,.ss-pdf-wrap .view,.ss-pdf-wrap .tw,.ss-pdf-wrap .sheet{display:block!important;position:static!important;overflow:visible!important;max-height:none!important;height:auto!important;min-height:0!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
-   .ss-pdf-wrap table{width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;font-size:7.2px!important}
-   .ss-pdf-wrap th,.ss-pdf-wrap td{font-size:7.2px!important;line-height:1.15!important;padding:2px 2px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;border:1px solid #d5d9df!important}
-   .ss-pdf-wrap th{background:#eaf0f6!important;color:#1f3a5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-   .ss-pdf-wrap thead{display:table-header-group}
-   .ss-pdf-wrap tr{break-inside:avoid!important;page-break-inside:avoid!important}
-   .ss-pdf-wrap .noprint,.ss-pdf-wrap .admin,.ss-pdf-wrap .owner,.ss-pdf-wrap button,.ss-pdf-wrap input,.ss-pdf-wrap select,.ss-pdf-wrap textarea,.ss-pdf-wrap label,.ss-pdf-wrap details,.ss-pdf-wrap .msg,.ss-pdf-wrap .ratebar{display:none!important}
-   .ss-pdf-wrap .chart svg,.ss-pdf-wrap img{max-width:100%!important}
- `;
- wrap.classList.add('ss-pdf-wrap');document.head.appendChild(style);document.body.appendChild(wrap);
- try{
-  if(window.html2pdf){
-   await html2pdf().set({margin:[7,7,9,7],filename:'Sneha_Sinchana_'+TAB+'_'+todayStr()+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollY:0,windowWidth:794},pagebreak:{mode:['css','legacy'],avoid:['tr','img','thead']},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(wrap).save();
-  }else{
-   const oldTitle=document.title;document.title='Sneha_Sinchana_'+TAB+'_'+todayStr();
-   const stage=document.createElement('section');stage.id='printStage';stage.appendChild(wrap.cloneNode(true));document.body.appendChild(stage);document.body.classList.add('print-report');
-   const cleanup=()=>{stage.remove();document.body.classList.remove('print-report');document.title=oldTitle;window.removeEventListener('afterprint',cleanup)};
-   window.addEventListener('afterprint',cleanup,{once:true});window.print();
-  }
- }catch(e){console.error(e);alert('PDF ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: '+(e.message||e));}
- finally{wrap.remove();style.remove()}
-}
-async function shareCurrentPdf(){
- const txt=gName()+' '+TAB+' report · '+new Date().toLocaleDateString('en-IN');
- const view=document.querySelector('.view:not(.hidden)');
- if(window.html2pdf&&view){
-  const clone=view.cloneNode(true);clone.classList.remove('hidden');
-  const srcFields=[...view.querySelectorAll('input,select,textarea')],dstFields=[...clone.querySelectorAll('input,select,textarea')];
-  dstFields.forEach((el,i)=>{const src=srcFields[i];if(!src)return;const value=src.type==='checkbox'?src.checked:src.value;
-   if(el.tagName==='SELECT'){[...el.options].forEach(o=>o.selected=o.value===value)}
-   else if(el.tagName==='TEXTAREA')el.textContent=value;
-   else if(el.type==='checkbox')el.checked=value;
-   else el.setAttribute('value',value??'');
-   if(el.closest('td'))el.replaceWith(document.createTextNode(String(value??'')));
-  });
-  clone.querySelectorAll('button,.noprint,.admin,.ratebar,.msg,details').forEach(e=>e.remove());
-  clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-  const wrap=document.createElement('div');
-  wrap.style.cssText='position:fixed;left:0;top:0;width:1000px;max-width:100%;z-index:-1;background:#fff;padding:24px;color:#17263c;opacity:1;pointer-events:none';
-  wrap.innerHTML='<h1>'+esc(gName())+'</h1><p>'+esc(txt)+'</p>';
-  wrap.appendChild(clone);document.body.appendChild(wrap);
-  try{
-   const blob=await html2pdf().set({margin:[10,10,12,10],filename:'group_report.pdf',image:{type:'jpeg',quality:.96},
-    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:794},
-    pagebreak:{mode:['css','legacy'],avoid:['tr','img','thead']},
-    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(wrap).outputPdf('blob');
-   if(!blob||blob.size<1000)throw new Error('PDF content is empty');
-   const file=new File([blob],'group_report.pdf',{type:'application/pdf'});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Group report',text:txt})}
-   else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='group_report.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);alert('PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು.')}
-  }catch(e){console.error(e);alert('PDF ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು PDF Export / Print ಬಳಸಿ.')}
-  finally{wrap.remove()}
-  return
- }
- alert('PDF ಲೈಬ್ರರಿ ಲಭ್ಯವಿಲ್ಲ. Export PDF / Print ಬಳಸಿ.')
-}
 function dl(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const csvCell=v=>{let x=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(x)&&isNaN(Number(x.replace(/[,₹\s]/g,''))))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
 const csv=rows=>{if(EXPNOTE)rows=rows.concat([[],['Note',EXPNOTE]]);return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')};
 function csvMembers(){dl('members.csv',csv([['#','Name (Kannada)','Name (English)','Mobile','Address','Total paid','Status']].concat(DB.members.map((m,i)=>[m.sl||i+1,m.nameKn||m.name,m.nameEn||'',m.mobile,m.address,memberTotalKantu(m.id),m.status]))),'text/csv')}
 function csvPayments(){dl('payments.csv',csv([['Member','Month','Year','Amount','Date','Mode','Note']].concat(filteredPayments().map(e=>[memName(e.memberId),e.month,e.year,e.amount,e.date,e.mode,e.note]))),'text/csv')}
@@ -1114,7 +1039,7 @@ const slOf=id=>{const m=DB.members.find(x=>x.id===id);return m&&m.sl?m.sl:999};
 const n0=v=>Number(v)||0;
 const fm=v=>money(v).slice(1);
 function syncLedger(r){
- r.total=Math.round((n0(r.installment)+n0(r.principal)+n0(r.interest)+n0(r.tour))*100)/100;
+ r.total=Math.round((n0(r.installment)+n0(r.principal)+n0(r.interest)+n0(r.tour)+xA(r))*100)/100;
  const eid='LE-'+r.id;DB.entries=DB.entries.filter(e=>e.id!==eid);
  if(r.total>0)DB.entries.push({id:eid,memberId:r.memberId,month:r.month,year:r.year,amount:r.total,date:'',mode:'',note:'Ledger',src:'ledger'});
 }
@@ -1142,7 +1067,7 @@ function delMonth(){const L=latest();if(!L||!isAdmin())return;const m=L.month,y=
  if(DB.exits.some(x=>x.month===m&&x.year===y)){alert(t('noDel'));return}
  if(!confirm(t('delMonthQ')+' '+t('months')[m-1]+' '+y))return;
  const ids=ledRows(m,y).map(r=>'LE-'+r.id);DB.entries=DB.entries.filter(e=>!ids.includes(e.id));DB.ledger=DB.ledger.filter(r=>!(r.month===m&&r.year===y));
- DB.loanTx=DB.loanTx.filter(x=>!(x.month===m&&x.year===y));delete DB.rates[rateKey(y,m)];LGINIT=false;save();renderAll()}
+ DB.loanTx=DB.loanTx.filter(x=>!(x.month===m&&x.year===y));DB.settings.xLoans=(DB.settings.xLoans||[]).filter(l=>!(l.month===m&&l.year===y));DB.settings.xEv=(DB.settings.xEv||[]).filter(e=>!(e.month===m&&e.year===y)&&DB.settings.xLoans.some(l=>l.id===e.loanId));delete DB.rates[rateKey(y,m)];LGINIT=false;save();renderAll()}
 function renderLedger(){
  fillRates();chain();
  fillLedgerSel();
@@ -1158,11 +1083,11 @@ function renderLedger(){
  const inp=(r,k,v)=>`<input type="number" min="0" step="0.01" inputmode="decimal" aria-label="${k}" data-c="${k}" data-r="${r.id}" value="${v}" oninput="this.dataset.touched=1;ledCalc()">`;
  const rb=$('lgRate');if(document.activeElement!==rb){rb.value=rateOf(yr,mo);delete rb.dataset.touched}rb.disabled=!commonEdit;const kb=$('lgKantu');if(document.activeElement!==kb){kb.value=rows.length?monthlyFor(yr,mo):'';delete kb.dataset.touched}kb.disabled=!commonEdit;
  let h=rows.map(r=>{const m=DB.members.find(x=>x.id===r.memberId),other=LANG==='kn'?(m&&m.nameEn):(m&&m.nameKn);
-  S.chit+=n0(r.chit);S.inst+=n0(r.installment);S.prin+=n0(r.principal);S.int+=n0(r.interest);S.tot+=n0(r.total);S.bal+=remainingLoan(r);
+  S.chit+=n0(r.chit);S.inst+=n0(r.installment);S.prin+=n0(r.principal)+xP(r);S.int+=n0(r.interest)+xI(r);S.tot+=n0(r.total);S.bal+=remainingLoan(r);
   const mm=r.printedTotal!==undefined&&r.printedTotal!==r.total;
   const tag=r.emi?`<small class="k">${adm?`<a onclick="ledEdit('${r.id}')">`:'<span>'}EMI ${r.emi.paid}/${r.emi.count} · ${fm(r.emi.emi)}${adm?'</a>':'</span>'}</small>`:'';
   const bal=fm(remainingLoan(r));
-  const editable=adm&&!r.emi;return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${editable?inp(r,'prin',r.principal):fm(r.principal)}</td><td class="n"><span id="li_${r.id}">${editable?inp(r,'int',r.interest):(r.interest?fm(r.interest):'')}</span>${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b></td><td class="n">${editable?inp(r,'bal',remainingLoan(r)):`<b id="lb_${r.id}">${bal}</b>`}</td></tr>`}).join('');
+  const editable=adm&&!r.emi;return `<tr><td>${m&&m.sl?m.sl:''}</td><td>${esc(dispName(m))}${other?`<small class="k oth">${esc(other)}</small>`:''}${tag}</td><td class="n">${fm(r.chit)}</td><td class="n">${fm(r.installment)}</td><td class="n">${fm(r2(n0(r.principal)+xP(r)))}</td><td class="n"><span id="li_${r.id}">${editable?inp(r,'int',r.interest):(r.interest?fm(r.interest):'')}</span>${xI(r)?'<small class="k">+'+fm(xI(r))+'</small>':''}${eInt(r)?'<small class="k">EMI</small>':''}</td><td class="n ${mm?'mm':''}"><b id="lt_${r.id}">${fm(r.total)}</b></td><td class="n">${editable?inp(r,'bal',remainingLoan(r)):`<b id="lb_${r.id}">${bal}</b>`}</td></tr>`}).join('');
  if(rows.length)h+=`<tr class="tot"><td></td><td>${t('totalCol')}</td><td class="n">${fm(S.chit)}</td><td class="n" id="ls_inst">${fm(S.inst)}</td><td class="n" id="ls_prin">${fm(S.prin)}</td><td class="n" id="ls_int">${fm(S.int)}</td><td class="n"><span id="ls_tot">${fm(S.tot)}</span></td><td class="n" id="ls_bal">${fm(S.bal)}</td></tr>`;
  $('lgRows').innerHTML=h||`<tr><td colspan="8">${t('noData')}</td></tr>`;
  renderTx(mo,yr,rows);renderFix();
@@ -1198,7 +1123,7 @@ function cashFor(y,m,depth){depth=depth||0;
   if(DB.opening&&DB.opening.asOf===pk)prev=n0(DB.opening.cash);
   else if(depth<80&&hasLedger(py,pm))prev=cashFor(py,pm,depth+1).left}
  const repaid=DB.ifLoans.reduce((a,l)=>a+(l.repayments||[]).filter(r=>r.year===y&&r.month===m).reduce((x,r)=>x+r.amount,0),0),joinIn=(DB.joins||[]).filter(j=>j.year===y&&j.month===m).reduce((a,j)=>a+n0(j.amount),0);
- const given=DB.ifLoans.filter(l=>l.year===y&&l.month===m).reduce((a,l)=>a+l.amount,0)+DB.loanTx.filter(x=>x.year===y&&x.month===m&&x.kind!=='PAY').reduce((a,x)=>a+x.amount,0)+DB.exits.filter(x=>x.year===y&&x.month===m).reduce((a,x)=>a+x.out,0),other=expSum(y,m),otherIn=(DB.otherIncome||[]).filter(x=>(x.date||'').slice(0,7)===key).reduce((a,x)=>a+n0(x.amount),0),avail=coll+prev+repaid+joinIn+otherIn;
+ const given=DB.ifLoans.filter(l=>l.year===y&&l.month===m).reduce((a,l)=>a+l.amount,0)+DB.loanTx.filter(x=>x.year===y&&x.month===m&&x.kind!=='PAY').reduce((a,x)=>a+x.amount,0)+(DB.settings.xLoans||[]).filter(l=>l.year===y&&l.month===m).reduce((a,l)=>a+l.amount,0)+DB.exits.filter(x=>x.year===y&&x.month===m).reduce((a,x)=>a+x.out,0),other=expSum(y,m),otherIn=(DB.otherIncome||[]).filter(x=>(x.date||'').slice(0,7)===key).reduce((a,x)=>a+n0(x.amount),0),avail=coll+prev+repaid+joinIn+otherIn;
  return {prev,coll,repaid,joinIn,otherIn,avail,given,other,left:Math.round((avail-given-other)*100)/100}}
 function saveCash(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),key=yr+'-'+String(mo).padStart(2,'0');
  const sm=DB.summary[key]||(DB.summary[key]={notes:[]}),ov=$('cashOver').value.trim();
@@ -1243,7 +1168,7 @@ const emiAmt=e=>e?n0(e.emi):0;
 const r2=x=>Math.round(x*100)/100;
 // Closing outstanding principal = stored closing balance + any new loan added this month.
 // Stored balance already deducts regular principal repayments and EMI principal; never deduct them twice.
-const remainingLoan=r=>Math.max(0,r2(n0(r&&r.balance)+n0(r&&r.extra)));
+const remainingLoan=r=>Math.max(0,r2(n0(r&&r.balance)+n0(r&&r.extra)+xB(r)));
 const emiPrin=(e,k)=>r2(r2(e.loan*k/e.count)-r2(e.loan*(k-1)/e.count));
 const emiOut=e=>e?r2(e.loan-r2(e.loan*e.paid/e.count)):0;
 const emiOn=r=>!!(r.emi&&r.emi.paid<r.emi.count);
@@ -1267,12 +1192,12 @@ function ledVals(){const map={},kt=$('lgKantu'),rate=n0($('lgRate').value),rc=!!
  document.querySelectorAll('#lgRows input[data-r]').forEach(i=>{const o=map[i.dataset.r]=map[i.dataset.r]||{};o[i.dataset.c]=i.value===''?0:Number(i.value);if(i.dataset.c==='bal')o.displayBal=true;if(i.dataset.touched&&i.dataset.c==='bal')o.recalc=true});
  const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);
   ledRows(mo,yr).forEach(r=>{if(!map[r.id])map[r.id]={inst:n0(r.installment),bal:n0(r.balance),int:n0(r.interest),prin:n0(r.principal)}});
-  for(const id in map){const r=DB.ledger.find(x=>x.id===id),v=map[id];if(v.displayBal){v.bal=r2(n0(v.bal)-n0(r.extra));delete v.displayBal}v.rate=rate;v.inst=kt.dataset.touched?n0(kt.value):n0(r.installment);v.prin=v.prin===undefined?n0(r.principal):n0(v.prin);
-  v.int=(v.recalc||rc)?r2(eInt(r)+(regBal(r,v.bal)+Math.max(0,r2(v.prin-ePr(r)-n0(r.eclose))))*rate/100):n0(r.interest);v.tot=r2(v.inst+v.prin+v.int+n0(r.tour))}
+  for(const id in map){const r=DB.ledger.find(x=>x.id===id),v=map[id];if(v.displayBal){v.bal=r2(n0(v.bal)-n0(r.extra)-xB(r));delete v.displayBal}v.rate=rate;v.inst=kt.dataset.touched?n0(kt.value):n0(r.installment);v.prin=v.prin===undefined?n0(r.principal):n0(v.prin);
+  v.int=(v.recalc||rc)?r2(eInt(r)+(regBal(r,v.bal)+Math.max(0,r2(v.prin-ePr(r)-n0(r.eclose))))*rate/100):n0(r.interest);v.tot=r2(v.inst+v.prin+v.int+n0(r.tour)+xA(r))}
  return map}
 function ledCalc(){const map=ledVals(),S={inst:0,prin:0,int:0,tot:0,bal:0};
- for(const id in map){const v=map[id],r=DB.ledger.find(x=>x.id===id);$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';const loanCell=$('lb_'+id);if(loanCell)loanCell.textContent=fm(Math.max(0,r2(v.bal+n0(r.extra))));
-  S.inst+=v.inst;S.prin+=v.prin;S.int+=v.int;S.tot+=v.tot;S.bal+=v.bal+n0(r.extra)}
+ for(const id in map){const v=map[id],r=DB.ledger.find(x=>x.id===id);$('lt_'+id).textContent=fm(v.tot);$('li_'+id).textContent=v.int?fm(v.int):'';const loanCell=$('lb_'+id);if(loanCell)loanCell.textContent=fm(Math.max(0,r2(v.bal+n0(r.extra)+xB(r))));
+  S.inst+=v.inst;S.prin+=v.prin+xP(r);S.int+=v.int+xI(r);S.tot+=v.tot;S.bal+=v.bal+n0(r.extra)+xB(r)}
  for(const k in S){const el=$('ls_'+k);if(el)el.textContent=fm(r2(S[k]))}}
 function ledSaveAll(silent){
  const map=ledVals(),mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rate=Number($('lgRate').value);
@@ -1313,7 +1238,7 @@ function currentMemberLoanState(mid){
  const rows=DB.ledger.filter(x=>x.memberId===mid&&x.year*12+x.month<=upto&&(!op||x.year*12+x.month>base)).sort((a,b)=>a.year*12+a.month-b.year*12-b.month);
  if(DB.exits.some(x=>x.memberId===mid))return {total:0,reg:0,emi:0,interest:0,row:rows[rows.length-1]||null};
  const r=rows[rows.length-1];
- if(r){const total=r2(n0(r.balance)+n0(r.extra)),emi=r.emi?Math.min(total,emiOut(r.emi)):0;return {total,reg:r2(total-emi),emi,interest:0,row:r}}
+ if(r){const x=xOut(mid,upto),total=r2(n0(r.balance)+n0(r.extra)+x),emi=r.emi?Math.min(total,emiOut(r.emi)):0;return {total,reg:r2(total-emi-x),emi,x,interest:0,row:r}}
  const o=op&&op.members?(op.members[mid]||{}):{},e=o.emi&&n0(o.emi.loan)>0?{...o.emi}:null,emi=e?emiOut(e):0,reg=n0(o.loan),interest=n0(o.interest);
  return {total:r2(reg+emi),reg,emi,interest,row:null}
 }
@@ -1332,7 +1257,7 @@ function exitCalc(id){
   return {r:null,total:r2(reg+emiBal),emi:emiBal,reg,interest};
  };
  const states={};let loans=0;
- act.forEach(m=>{const st=states[m.id]=stateFor(m.id);loans+=st.reg+st.emi+st.interest});
+ act.forEach(m=>{const st=states[m.id]=stateFor(m.id);loans+=st.reg+st.emi+st.interest+xOut(m.id,lastIdx)});
  const key=L.year+'-'+String(L.month).padStart(2,'0');
  const pendingJoin=(DB.joins||[]).filter(j=>j.year*12+j.month>lastIdx).reduce((a,j)=>a+n0(j.amount),0);
  const cashBookNet=r2((DB.financialTx||[]).filter(x=>x.kind==='CASH').reduce((a,x)=>a+(x.sub==='IN'?n0(x.amount):-n0(x.amount)),0));
@@ -1341,7 +1266,7 @@ function exitCalc(id){
  const ftx=DB.financialTx||[],bank=r2(ftx.filter(x=>x.kind==='BANK').reduce((a,x)=>a+(x.sub==='IN'?n0(x.amount):-n0(x.amount)),0)),investments=r2(ftx.filter(x=>x.kind==='INVESTMENT').reduce((a,x)=>a+(x.sub==='IN'?n0(x.amount):-n0(x.amount)),0));
  const fund=r2(cash+bank+investments+loans+ifl),count=act.length,share=count?r2(fund/count):0;
  const st=states[id]||{r:null,total:0,emi:0,reg:0,interest:0};
- const mine=r2(DB.ifLoans.filter(l=>l.memberId===id).reduce((a,l)=>a+l.amount-ifPaid(l),0)+st.interest);
+ const mine=r2(DB.ifLoans.filter(l=>l.memberId===id).reduce((a,l)=>a+l.amount-ifPaid(l),0)+st.interest+xOut(id,lastIdx));
  const synthetic=st.r||{memberId:id,balance:st.reg,extra:0,emi:null,loanType:'REG'};
  const ifMine=r2(DB.ifLoans.filter(l=>l.memberId===id).reduce((a,l)=>a+l.amount-ifPaid(l),0));return {L,r:synthetic,sourceRow:st.r,act,cash,bank,investments,loans,ifl,fund,count,share,reg:st.reg,emi:st.emi,mine,ifMine,interest:st.interest,net:r2(share-st.reg-st.emi-mine)}
 }
@@ -1827,12 +1752,296 @@ gate(['toggleAbsent'],()=>isOwner()||isKajanji(),'ownerOnly');
 ['ledSaveAll','fixSave','fixMonthRate','txAdd','txDel','ledSave','genMonth','delMonth','applyKantu','saveRates','savePaySheet','editPay','delPay','addExp','delExp','saveCash','addIf','delIf','addRepay','addMember','addLogin','editMember','setDob','adminReset','toggleUser','makeAdmin','removeAdmin','setKajanji','clearKajanji','toggleAbsent','doExit','saveOpeningBalances'].forEach(auWrap);
 function createSelectedMonth(){if(!isAdmin())return;const mo=Number($('lgMonth').value),yr=Number($('lgYear').value);if(!monthAllowed(mo,yr)){alert(monthError);return}if(ledRows(mo,yr).length){alert('ಈ ತಿಂಗಳ ಶೀಟ್ ಈಗಾಗಲೇ ಇದೆ.');return}const act=DB.members.filter(m=>m.status==='ACTIVE');if(!act.length){alert('ಸಕ್ರಿಯ ಸದಸ್ಯರಿಲ್ಲ.');return}const pm=mo===1?12:mo-1,py=mo===1?yr-1:yr;let prev=ledRows(pm,py);if(DB.opening&&DB.opening.asOf===py+'-'+String(pm).padStart(2,'0'))prev=act.map(m=>{const o=(DB.opening.members||{})[m.id]||{},e=o.emi&&o.emi.loan>0?{...o.emi}:null;return {memberId:m.id,chit:n0(o.premium),balance:n0(o.loan)+(e?emiOut(e):0),extra:0,principal:0,interest:n0(o.interest),rate:n0(DB.settings.rate),loanType:e?'EMI':'REG',emi:e,openingInterest:n0(o.interest)}});const rate=rateOf(py,pm);if(!confirm(t('months')[mo-1]+' '+yr+' ಗಾಗಿ '+act.length+' ಸದಸ್ಯರ ಶೀಟ್ ರಚಿಸಬೇಕೆ? ಹಳೆಯ ತಿಂಗಳ ಸಾಲ/EMI ವಿವರ ಇದ್ದರೆ ಹಿಂದಿನ ತಿಂಗಳ ಆಧಾರದ ಮೇಲೆ ಮುಂದುವರಿಯುತ್ತದೆ.'))return;act.forEach(m=>{const p=prev.find(x=>x.memberId===m.id);let balance=p?n0(p.balance)+n0(p.extra):0,principal=0,interest=0,emi=p?.emi&&p.emi.paid<p.emi.count?{...p.emi}:null,regularBal=emi?Math.max(0,r2(balance-emiOut(emi))):balance;if(emi){principal=emiPrin(emi,emi.paid+1);interest=r2(emi.emi-principal+regularBal*rate/100+n0(p.openingInterest));emi.paid++;balance=Math.max(0,r2(balance-principal))}else if(balance>0)interest=r2(balance*rate/100+n0(p?.openingInterest));const r={id:'L-'+m.id+'-'+yr+'-'+mo,memberId:m.id,month:mo,year:yr,chit:p?n0(p.chit):0,installment:monthlyFor(yr,mo),principal,interest,tour:0,balance,extra:0,rate,loanType:emi?'EMI':'REG',auto:true};if(emi){r.emi=emi;r.eint=interest;r.eprin=principal}DB.ledger.push(r);syncLedger(r)});DB.rates[rateKey(yr,mo)]=rate;save();renderAll();show('ledger')}
 const _renderAll=renderAll;renderAll=function(){if(!syncMe())return;buildTabs();_renderAll();
- const financeLabels={finance:'ಹಣಕಾಸು',capital:'ಬಂಡವಾಳ ಖಾತೆ',loansbook:'ಸಾಲದ ಖಾತೆ',annualaudit:'ವಾರ್ಷಿಕ ಆಡಿಟ್',history:'ವ್ಯವಹಾರ ಇತಿಹಾಸ',migration:'ಡೇಟಾ ವರ್ಗಾವಣೆ'};document.querySelectorAll('#tabs button').forEach(b=>{const k=b.dataset.tab;if(financeLabels[k])b.textContent=financeLabels[k]});
+ const financeLabels=LANG==='kn'?{finance:'ಹಣಕಾಸು',capital:'ಬಂಡವಾಳ ಖಾತೆ',loansbook:'ಸಾಲದ ಖಾತೆ',cashbook:'ನಗದು/ಬ್ಯಾಂಕ್',interestbook:'ಬಡ್ಡಿ',annualaudit:'ವಾರ್ಷಿಕ ಆಡಿಟ್',history:'ವ್ಯವಹಾರ ಇತಿಹಾಸ',migration:'ಡೇಟಾ ವರ್ಗಾವಣೆ'}:{finance:'Finance',capital:'Capital Account',loansbook:'Loan Account',cashbook:'Cash & Bank',interestbook:'Interest',annualaudit:'Annual Audit',history:'Transaction History',migration:'Data Migration'};document.querySelectorAll('#tabs button').forEach(b=>{const k=b.dataset.tab;if(financeLabels[k])b.textContent=financeLabels[k]});
  if(isKajanji()&&!isOwner())$('roleTxt').textContent=t('kajanjiRole');
  renderAbsent();renderAudit();renderTxnStat();const ab=$('v-audit');if(ab)ab.classList.toggle('hidden',!(isOwner()||isKajanji())||TAB!=='audit');refreshBday()};
 const _renderLedger=renderLedger;renderLedger=function(){_renderLedger();refreshBday()};
 const _renderFix=renderFix;renderFix=function(){_renderFix();if($('fxRateCur')){const [mo,yr]=curM();$('fxRateCur').textContent=t('fixRateCurT')+': '+rateOf(yr,mo)+'%'}};
 const _show=show;show=function(k){_show(k);refreshBday();if(k==='backup'&&ME&&canBackup())checkBackupStatus()};
+
+/* ===== v8: multiple loans (EMI / interest-free / special interest), perfect PDF + CSV ===== */
+const L2=(k,e)=>LANG==='kn'?k:e;
+const _normDB8=normDB;normDB=function(){_normDB8();if(!Array.isArray(DB.settings.xLoans))DB.settings.xLoans=[];if(!Array.isArray(DB.settings.xEv))DB.settings.xEv=[]};
+const xl=()=>DB.settings.xLoans||(DB.settings.xLoans=[]),xe=()=>DB.settings.xEv||(DB.settings.xEv=[]);
+const xExited=id=>(DB.exits||[]).some(x=>x.memberId===id);
+const xPaidTo=(l,idx)=>xe().filter(e=>e.loanId===l.id&&e.year*12+e.month<=idx).reduce((a,e)=>a+e.p,0);
+function xOut(mid,idx,type){if(xExited(mid))return 0;return r2(xl().filter(l=>l.memberId===mid&&l.year*12+l.month<=idx&&(!type||l.type===type)).reduce((a,l)=>a+Math.max(0,r2(l.amount-xPaidTo(l,idx))),0))}
+const xSum=(r,k)=>r?r2(xe().filter(e=>e.memberId===r.memberId&&e.month===r.month&&e.year===r.year).reduce((a,e)=>a+e[k],0)):0;
+const xP=r=>xSum(r,'p'),xI=r=>xSum(r,'i'),xA=r=>r2(xP(r)+xI(r)),xB=r=>r?xOut(r.memberId,r.year*12+r.month):0;
+function xEnsure(){let ch=false;xl();xe();
+ DB.ledger.slice().sort((a,b)=>a.year*12+a.month-b.year*12-b.month).forEach(r=>{const k=r.year*12+r.month;
+  xl().filter(l=>l.memberId===r.memberId&&l.year*12+l.month<k).forEach(l=>{
+   if(xe().some(e=>e.loanId===l.id&&e.month===r.month&&e.year===r.year))return;
+   const evs=xe().filter(e=>e.loanId===l.id&&e.year*12+e.month<k),prev=r2(l.amount-evs.reduce((a,e)=>a+e.p,0));if(prev<=0.004)return;
+   const n=evs.filter(e=>e.sch).length+1;let p=0,i=0;
+   if(l.type==='EMI'){if(n>l.count)return;const exp=r2(l.amount-r2(l.amount*(n-1)/l.count)),ip=l.emi-l.amount/l.count;if(Math.abs(prev-exp)<0.02){p=emiPrin({loan:l.amount,count:l.count},n);i=r2(l.emi-p)}else{p=n>=l.count?prev:r2(prev/(l.count-n+1));i=r2(ip*prev/exp)}}
+   else if(l.type==='FREE'){if(!(l.count>0)||n>l.count)return;p=n>=l.count?prev:r2(l.amount/l.count)}
+   else{i=r2(prev*l.rate/100);if(l.count>0&&n<=l.count)p=n>=l.count?prev:r2(l.amount/l.count)}
+   p=Math.min(p,prev);xe().push({id:'XE'+rid(),loanId:l.id,memberId:l.memberId,month:r.month,year:r.year,p,i,sch:true,mp:0});ch=true;syncLedger(r)})});
+ return ch}
+const xMsg=(m,c)=>say('txMsg',m,c||'err');
+function xCreate(k){if(ledSaveAll(true)===false)return;const r=txRow();if(!r)return xMsg(t('txNoSheet'));if(laterSheet(r.month,r.year))return xMsg(t('txOld'));
+ const a=n0($('txAmt').value),n=Math.floor(n0($('txN').value)),p=n0($('txERate').value);if(!(a>0))return xMsg(t('badPay'));
+ if(k==='EMI'&&!(n>=1))return xMsg(L2('ಕಂತುಗಳ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ','Enter number of instalments'));
+ if(k==='SPECIAL'&&!(p>0))return xMsg(L2('ವಿಶೇಷ ಬಡ್ಡಿ ದರ ನಮೂದಿಸಿ','Enter the special interest rate'));
+ xl().push({id:'X'+rid(),memberId:r.memberId,rowId:r.id,type:k,amount:a,rate:k==='FREE'?0:p,count:n>=1?n:0,emi:k==='EMI'?r2(a*(1+p/100)/n):0,month:r.month,year:r.year});
+ save();$('txAmt').value='';renderAll();say('txMsg',t('saved'),'ok')}
+function xPay(){if(ledSaveAll(true)===false)return;const r=txRow();if(!r)return xMsg(t('txNoSheet'));if(laterSheet(r.month,r.year))return xMsg(t('txOld'));
+ xEnsure();const l=xl().find(v=>v.id===$('txXLoan').value),idx=r.year*12+r.month;if(!l||l.memberId!==r.memberId)return xMsg(L2('ಸಾಲ ಆಯ್ಕೆಮಾಡಿ','Select a loan'));
+ const out=r2(l.amount-xPaidTo(l,idx));let a=n0($('txAmt').value);if(!(a>0)||a>out+0.005)return xMsg(t('txOver'));
+ if(l.type==='EMI'&&a<out-0.005)return xMsg(L2('ಹೆಚ್ಚುವರಿ EMI ಸಾಲದ ಭಾಗಶಃ ಮುಂಗಡ ಪಾವತಿ ಸಾಧ್ಯವಿಲ್ಲ; ಪೂರ್ಣ ಬಾಕಿ '+fm(out)+' ಮಾತ್ರ ಪಾವತಿಸಿ ಮುಕ್ತಾಯ ಮಾಡಿ.','Partial prepayment of an extra EMI loan is not allowed; pay the full balance '+fm(out)+' to close it.'));
+ let e=xe().find(v=>v.loanId===l.id&&v.month===r.month&&v.year===r.year);if(!e){e={id:'XE'+rid(),loanId:l.id,memberId:l.memberId,month:r.month,year:r.year,p:0,i:0,sch:false,mp:0};xe().push(e)}
+ e.p=r2(e.p+a);e.mp=r2(n0(e.mp)+a);syncLedger(r);save();$('txAmt').value='';renderAll();say('txMsg',t('saved'),'ok')}
+function xDelLoan(id){if(ledSaveAll(true)===false)return;const l=xl().find(v=>v.id===id);if(!l)return;const k=l.year*12+l.month;
+ if(laterSheet(l.month,l.year)||xe().some(e=>e.loanId===id&&e.year*12+e.month>k)){alert(t('txOld'));return}if(!confirm(t('confirmDel')))return;
+ const rows=DB.ledger.filter(r=>r.memberId===l.memberId);DB.settings.xEv=xe().filter(e=>e.loanId!==id);DB.settings.xLoans=xl().filter(v=>v.id!==id);rows.forEach(syncLedger);save();renderAll()}
+function xDelPay(id){if(ledSaveAll(true)===false)return;const e=xe().find(v=>v.id===id);if(!e)return;if(laterSheet(e.month,e.year)){alert(t('txOld'));return}if(!confirm(t('confirmDel')))return;
+ e.p=r2(e.p-n0(e.mp));e.mp=0;if(!e.sch&&e.p<=0.004)DB.settings.xEv=xe().filter(v=>v!==e);DB.ledger.filter(r=>r.memberId===e.memberId&&r.month===e.month&&r.year===e.year).forEach(syncLedger);save();renderAll()}
+const xKind=k=>k==='EMI'?L2('ಹೆಚ್ಚುವರಿ EMI ಸಾಲ','Extra EMI loan'):k==='FREE'?L2('ಬಡ್ಡಿ ರಹಿತ ಸಾಲ','Interest-free loan'):L2('ವಿಶೇಷ ಬಡ್ಡಿ ಸಾಲ','Special-interest loan');
+const _txChg8=txChg;txChg=function(){const k=$('txKind').value,o=$('txKind');
+ const lab={FREE:L2('ಬಡ್ಡಿ ರಹಿತ ಸಾಲ (ಹೊಸ)','Interest-free loan (new)'),SPECIAL:L2('ವಿಶೇಷ ಬಡ್ಡಿ ಸಾಲ (ಹೊಸ)','Special-interest loan (new)'),XPAY:L2('ಇತರೆ ಸಾಲ ಅಸಲು ಮರುಪಾವತಿ','Other-loan principal repayment')};
+ for(const v in lab){const op=o.querySelector('[value="'+v+'"]');if(op)op.textContent=lab[v]}
+ if(window._xk!==k){if(k==='FREE'||k==='SPECIAL')$('txN').value='';window._xk=k}_txChg8();const nE=$('txN').closest('.txE'),rE=$('txERate').closest('.txE'),rl=rE.querySelector('label');
+ if(rl&&!rl.dataset.o)rl.dataset.o=rl.textContent;nE.classList.toggle('hidden',!['EMI','FREE','SPECIAL'].includes(k));rE.classList.toggle('hidden',!['EMI','SPECIAL'].includes(k));
+ if(rl)rl.textContent=k==='SPECIAL'?L2('ವಿಶೇಷ ಬಡ್ಡಿ % (ತಿಂಗಳಿಗೆ)','Special interest % per month'):rl.dataset.o;
+ $('txXBox').classList.toggle('hidden',k!=='XPAY');$('txXLbl').textContent=L2('ಇತರೆ ಸಾಲ','Other loan');
+ const r=txRow(),a=n0($('txAmt').value),idx=r?r.year*12+r.month:0;let h=$('txPrev').textContent;
+ if(k==='XPAY'){const sel=$('txXLoan'),old=sel.value,ls=r?xl().filter(l=>l.memberId===r.memberId&&r2(l.amount-xPaidTo(l,idx))>0.004):[];
+  sel.innerHTML=ls.map(l=>`<option value="${l.id}">${xKind(l.type)} · ${l.month}/${l.year} · ${fm(l.amount)} (${L2('ಬಾಕಿ','due')} ${fm(r2(l.amount-xPaidTo(l,idx)))})</option>`).join('')||`<option value="">${L2('ಇತರೆ ಸಾಲ ಇಲ್ಲ','No other loans')}</option>`;if(old&&[...sel.options].some(x=>x.value===old))sel.value=old;
+  const l=ls.find(v=>v.id===sel.value);h=l?`${L2('ಬಾಕಿ','Due')}: ${money(r2(l.amount-xPaidTo(l,idx)))} → ${money(r2(l.amount-xPaidTo(l,idx)-a))}${l.type==='EMI'?' · '+L2('ಪೂರ್ಣ ಮುಕ್ತಾಯ ಮಾತ್ರ (ಭಾಗಶಃ ಇಲ್ಲ)','full closure only (no partial)'):''}`:L2('ಈ ಸದಸ್ಯರಿಗೆ ಇತರೆ ಸಾಲ ಇಲ್ಲ','No other loan for this member')}
+ else if(k==='FREE')h=a>0?`${L2('ಬಡ್ಡಿ ರಹಿತ','Interest-free')}: ${money(a)}${n0($('txN').value)>=1?' · '+Math.floor(n0($('txN').value))+' × '+money(r2(a/Math.floor(n0($('txN').value)))):' · '+L2('ಹೊಂದಿಕೊಳ್ಳುವ ಮರುಪಾವತಿ','flexible repayment')} · ${L2('ಮುಂದಿನ ತಿಂಗಳಿಂದ','from next month')}`:'';
+ else if(k==='SPECIAL')h=a>0?`${money(a)} @ ${n0($('txERate').value)}% ${L2('ತಿಂಗಳಿಗೆ → ಮೊದಲ ತಿಂಗಳ ಬಡ್ಡಿ','per month → first interest')} ${money(r2(a*n0($('txERate').value)/100))} · ${L2('ಮುಂದಿನ ತಿಂಗಳಿಂದ','from next month')}`:'';
+ else if(k==='EMI'&&r&&emiOn(r)&&a>0){const e=emiPlan();if(e.n>=1)h=`${L2('ಹೆಚ್ಚುವರಿ EMI','Extra EMI')} ${money(e.emi)} × ${e.n} · ${L2('ಹಿಂದಿನ EMI ಜೊತೆಗೆ ಮುಂದುವರಿಯುತ್ತದೆ','runs alongside the current EMI')}`}
+ $('txPrev').textContent=h};
+const _txAdd8=txAdd;txAdd=function(){const k=$('txKind').value,r=txRow();if(k==='FREE'||k==='SPECIAL')return xCreate(k);if(k==='XPAY')return xPay();if(k==='EMI'&&r&&emiOn(r))return xCreate('EMI');return _txAdd8()};
+const _renderTx8=renderTx;renderTx=function(mo,yr,rows){_renderTx8(mo,yr,rows);let box=$('txXList');if(!box){box=document.createElement('div');box.id='txXList';$('txList').after(box)}
+ const ed=canEdit(),L=xl().filter(l=>l.month===mo&&l.year===yr),P=xe().filter(e=>e.month===mo&&e.year===yr&&n0(e.mp)>0);
+ box.innerHTML=(L.length||P.length)?`<h3>${L2('ಇತರೆ ಸಾಲ ನಮೂದುಗಳು (ಈ ತಿಂಗಳು)','Other-loan entries (this month)')}</h3><div class="tw"><table><thead><tr><th>${t('member')}</th><th>${t('txKind')}</th><th class="n">${t('amount')}</th><th></th></tr></thead><tbody>`+L.map(l=>`<tr><td>${esc(memName(l.memberId))}</td><td>${xKind(l.type)}<small class="k">${l.type==='FREE'?'0%':l.rate+'%'}${l.count?' · '+l.count+'×'+(l.emi?fm(l.emi):''):''}</small></td><td class="n">${fm(l.amount)}</td><td>${ed?`<button class="alt sm" onclick="xDelLoan('${l.id}')">${t('del')}</button>`:''}</td></tr>`).join('')+P.map(e=>{const l=xl().find(v=>v.id===e.loanId);return `<tr><td>${esc(memName(e.memberId))}</td><td>${L2('ಅಸಲು ಮರುಪಾವತಿ','Principal repayment')} · ${l?xKind(l.type):''}</td><td class="n">${fm(e.mp)}</td><td>${ed?`<button class="alt sm" onclick="xDelPay('${e.id}')">${t('del')}</button>`:''}</td></tr>`}).join('')+'</tbody></table></div>':''};
+/* sheet: complete loan-wise detail */
+function xSheetRows(r){const m=[],tot=r2(n0(r.balance)+n0(r.extra)),x=xB(r),emiB=r.emi&&!r.closed?Math.min(tot,emiOut(r.emi)):0,reg=Math.max(0,r2(tot-emiB)),idx=r.year*12+r.month;
+ if(reg>0||n0(r.principal)-ePr(r)>0||n0(r.interest)-eInt(r)>0)m.push({k:L2('ಸಾಮಾನ್ಯ ಸಾಲ','Normal loan'),a:'',rate:rateOf(r.year,r.month)+'%'+L2('/ತಿಂಗಳು','/mo'),pr:r2(n0(r.principal)-ePr(r)),it:r2(n0(r.interest)-eInt(r)),b:reg});
+ if(r.emi&&(r.emi.paid>0||emiB>0))m.push({k:'EMI ('+L2('ಸಾಮಾನ್ಯ','main')+')',a:r.emi.paid+'/'+r.emi.count+' · '+fm(r.emi.emi),rate:'',pr:ePr(r),it:eInt(r),b:r.closed?0:emiB});
+ xl().filter(l=>l.memberId===r.memberId&&l.year*12+l.month<=idx).forEach(l=>{const ev=xe().filter(e=>e.loanId===l.id&&e.year*12+e.month<=idx),cur=ev.filter(e=>e.month===r.month&&e.year===r.year),n=ev.filter(e=>e.sch).length;
+  const b=xExited(l.memberId)?0:Math.max(0,r2(l.amount-xPaidTo(l,idx)));if(b<=0&&!cur.length)return;
+  m.push({k:xKind(l.type),a:(l.count?n+'/'+l.count:L2('ಹೊಂದಿಕೊಳ್ಳುವ','flexible'))+(l.emi?' · '+fm(l.emi):'')+' · '+fm(l.amount),rate:l.type==='FREE'?'0%':l.rate+'%'+(l.type==='EMI'?'':L2('/ತಿಂಗಳು','/mo')),pr:r2(cur.reduce((a,e)=>a+e.p,0)),it:r2(cur.reduce((a,e)=>a+e.i,0)),b})});
+ DB.ifLoans.filter(l=>l.memberId===r.memberId).forEach(l=>{const o=r2(l.amount-ifPaid(l));if(o>0)m.push({k:L2('ಬಡ್ಡಿ ರಹಿತ (ಆರೋಗ್ಯ/ಆರಂಭಿಕ)','Interest-free (medical/opening)'),a:fm(l.amount),rate:'0%',pr:'',it:'',b:o,sep:true})});
+ return m}
+function xRenderSheetDetail(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rows=ledRows(mo,yr);let box=$('lgLoanDetail');if(!box){box=document.createElement('div');box.id='lgLoanDetail';const tw=$('lgRows').closest('.tw');(tw||$('lgRows').parentNode).after(box)}
+ let S={p:0,i:0,b:0},body='';rows.forEach(r=>{const m=r.memberId,list=xSheetRows(r);if(!list.length)return;const nm=esc(memName(m));
+  list.forEach((x,j)=>{body+=`<tr><td>${j?'':nm}</td><td>${x.k}</td><td>${x.a}</td><td>${x.rate}</td><td class="n">${x.pr===''?'':fm(x.pr)}</td><td class="n">${x.it===''?'':fm(x.it)}</td><td class="n">${fm(x.b)}</td></tr>`;if(!x.sep){S.p+=n0(x.pr);S.i+=n0(x.it)}S.b+=x.sep?0:x.b})});
+ const sh=rows.reduce((a,r)=>a+n0(r.principal)+xP(r)+n0(r.interest)+xI(r),0),ok=Math.abs(sh-(S.p+S.i))<0.01;
+ box.innerHTML=rows.length&&body?`<h3>${L2('ಸಾಲವಾರು ವಿವರ — ಎಲ್ಲಾ ಸಾಲಗಳು','Loan-wise details — all loans')}</h3><p class="mut noprint">${L2('ಅಸಲು ಮರುಪಾವತಿಯನ್ನು “ಸಾಲ ನಮೂದು → ಅಸಲು ಮರುಪಾವತಿ” ಮೂಲಕ ಮಾತ್ರ ನಮೂದಿಸಬೇಕು; ಈ ಶೀಟ್‌ನಲ್ಲಿ ಅದು ತಾನಾಗಿ ತೋರಿಸುತ್ತದೆ.','Enter principal repayment only via “Loan entry → Principal repayment”; it shows here automatically.')}</p><div class="tw"><table><thead><tr><th>${t('name')}</th><th>${L2('ಸಾಲದ ವಿಧ','Loan type')}</th><th>${L2('ಕಂತು / ಮೊತ್ತ','Instalment / amount')}</th><th>${L2('ಬಡ್ಡಿ ದರ','Rate')}</th><th class="n">${t('loanPrin')}</th><th class="n">${t('loanInt')}</th><th class="n">${t('remLoan')}</th></tr></thead><tbody>${body}<tr class="tot"><td>${t('totalCol')}</td><td></td><td></td><td></td><td class="n">${fm(r2(S.p))}</td><td class="n">${fm(r2(S.i))}</td><td class="n">${fm(r2(S.b))}</td></tr></tbody></table></div><p>${L2('ಶೀಟ್ ಒಟ್ಟಿನೊಂದಿಗೆ ತಾಳೆ','Matches sheet totals')}: ${ok?'<span class="ok">✔</span>':'<span class="bad">✘</span>'}</p>`:'';}
+const _rl8=renderLedger;renderLedger=function(){_rl8();xRenderSheetDetail()};
+/* other loans tab + loan account */
+function allOtherLoans(){const cp=currentFinancePeriod(),idx=cp?cp.year*12+cp.month:99999,out=[];
+ xl().forEach(l=>{const ev=xe().filter(e=>e.loanId===l.id&&e.year*12+e.month<=idx),paid=r2(ev.reduce((a,e)=>a+e.p,0)),n=ev.filter(e=>e.sch).length,o=xExited(l.memberId)?0:Math.max(0,r2(l.amount-paid));
+  out.push({name:memName(l.memberId),kind:xKind(l.type),when:l.month+'/'+l.year,amount:l.amount,rate:l.type==='FREE'?'0%':l.rate+'%',prog:l.count?n+'/'+l.count+(l.emi?' · '+fm(l.emi):''):L2('ಹೊಂದಿಕೊಳ್ಳುವ','Flexible'),paid,int:r2(ev.reduce((a,e)=>a+e.i,0)),out:o})});
+ DB.members.forEach(m=>{const st=currentMemberLoanState(m.id),r=st.row;if(r&&r.emi&&!r.closed&&r.emi.paid<r.emi.count)out.push({name:memName(m.id),kind:'EMI ('+L2('ಶೀಟ್','sheet')+')',when:'',amount:r.emi.loan,rate:'',prog:r.emi.paid+'/'+r.emi.count+' · '+fm(r.emi.emi),paid:r2(r.emi.loan-emiOut(r.emi)),int:'',out:emiOut(r.emi)});
+  else if(!r&&st.emi>0){const e=((DB.opening||{}).members||{})[m.id].emi;out.push({name:memName(m.id),kind:'EMI ('+L2('ಆರಂಭಿಕ','opening')+')',when:'',amount:e.loan,rate:'',prog:e.paid+'/'+e.count+' · '+fm(e.emi),paid:r2(e.loan-emiOut(e)),int:'',out:emiOut(e)})}});
+ DB.ifLoans.forEach(l=>{const p=ifPaid(l);out.push({name:ifName(l),kind:L2('ಬಡ್ಡಿ ರಹಿತ (ಆರೋಗ್ಯ/ಆರಂಭಿಕ)','Interest-free (medical/opening)'),when:l.month+'/'+l.year,amount:l.amount,rate:'0%',prog:'',paid:p,int:0,out:r2(l.amount-p)})});
+ return out}
+function renderOtherLoans(){const el=$('olAll');if(!el)return;const rows=allOtherLoans(),S=rows.reduce((a,x)=>a+n0(x.out),0);
+ el.innerHTML=`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${L2('ಸಾಲದ ವಿಧ','Type')}</th><th>${L2('ತಿಂಗಳು','Given')}</th><th class="n">${t('amount')}</th><th>${L2('ಬಡ್ಡಿ','Rate')}</th><th>${L2('ಕಂತು','Instalments')}</th><th class="n">${L2('ಅಸಲು ಮರುಪಾವತಿ','Principal paid')}</th><th class="n">${L2('ಬಡ್ಡಿ ಪಾವತಿ','Interest paid')}</th><th class="n">${t('remLoan')}</th></tr></thead><tbody>`+(rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.kind}</td><td>${x.when}</td><td class="n">${fm(x.amount)}</td><td>${x.rate}</td><td>${x.prog}</td><td class="n">${fm(x.paid)}</td><td class="n">${x.int===''?'—':fm(x.int)}</td><td class="n">${fm(x.out)}</td></tr>`).join('')||`<tr><td colspan="9">${t('noData')}</td></tr>`)+`<tr class="tot"><td colspan="8">${t('totalCol')}</td><td class="n">${fm(r2(S))}</td></tr></tbody></table></div>`}
+function renderLoanBook2(){const el=$('lbAll');if(!el)return;const cp=currentFinancePeriod(),idx=cp?cp.year*12+cp.month:99999,T=[0,0,0,0,0,0,0];
+ const body=[...new Set([...DB.members.map(m=>m.id),...DB.ledger.map(r=>r.memberId)])].map(id=>{const st=currentMemberLoanState(id),v=[st.reg,st.emi,xOut(id,idx,'EMI'),xOut(id,idx,'FREE'),xOut(id,idx,'SPECIAL'),r2(DB.ifLoans.filter(l=>l.memberId===id).reduce((a,l)=>a+l.amount-ifPaid(l),0))];v.push(r2(v.reduce((a,b)=>a+b,0)));if(!v[6])return '';v.forEach((x,i)=>T[i]+=x);return `<tr><td>${esc(memName(id))}</td>${v.map(x=>`<td class="n">${fm(x)}</td>`).join('')}</tr>`}).join('');
+ el.innerHTML=`<h3>${L2('ಎಲ್ಲಾ ರೀತಿಯ ಸಾಲಗಳ ಸ್ಥಿತಿ (ಸದಸ್ಯವಾರು)','All loan types (member-wise outstanding)')}</h3><div class="tw"><table><thead><tr><th>${t('member')}</th><th class="n">${L2('ಸಾಮಾನ್ಯ','Normal')}</th><th class="n">EMI</th><th class="n">${L2('ಹೆಚ್ಚುವರಿ EMI','Extra EMI')}</th><th class="n">${L2('ಬಡ್ಡಿ ರಹಿತ (ಶೀಟ್)','Interest-free (sheet)')}</th><th class="n">${L2('ವಿಶೇಷ ಬಡ್ಡಿ','Special')}</th><th class="n">${L2('ಬಡ್ಡಿ ರಹಿತ (ಆರೋಗ್ಯ/ಆರಂಭಿಕ)','Interest-free (medical)')}</th><th class="n">${t('totalCol')}</th></tr></thead><tbody>${body||`<tr><td colspan="8">${t('noData')}</td></tr>`}<tr class="tot"><td>${t('totalCol')}</td>${T.map(x=>`<td class="n">${fm(r2(x))}</td>`).join('')}</tr></tbody></table></div>`}
+const _ra8=renderAll;renderAll=function(){try{if(isAdmin()&&xEnsure())save()}catch(e){console.error(e)}_ra8();try{renderOtherLoans();renderLoanBook2();xlate()}catch(e){console.error(e)}};
+
+const XT={'ಒಟ್ಟು ಸಾಲದ ಅಸಲು ಬಾಕಿ':'Total principal outstanding','ಕೊನೆಯ ಲೆಕ್ಕದ ಕೈನಗದು':'Cash in hand (last sheet)','ಸಕ್ರಿಯ ಸದಸ್ಯರು':'Active members','ದೀರ್ಘಾವಧಿ ಹಣಕಾಸು ನಿಯಂತ್ರಣ / Finance Overview':'Finance Overview',
+'Capital Account, Loan Account, Annual Audit, Transaction History ಮತ್ತು Data Migration ಒಂದೇ ಮುಖ್ಯ DBಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಇತರೆ ಆದಾಯ/ವೆಚ್ಚ ಒಂದೇ ಸರಳ ವಿಭಾಗದಲ್ಲಿರುತ್ತದೆ. Cloudನಲ್ಲಿ ಉಳಿಯಲು ಸಾಮಾನ್ಯ Save/Sync ಅನುಮತಿ ಅಗತ್ಯ.':'Capital Account, Loan Account, Annual Audit, Transaction History and Data Migration are kept in the same main DB. Other income/expenses are in one simple section. Normal Save/Sync permission is needed to store in the cloud.',
+'ಈ ವಿಭಾಗವು ಈಗಿರುವ ಸದಸ್ಯರ Ledger ಮತ್ತು ಸಾಲದ ದಾಖಲೆಗಳ ಜೊತೆಗೆ ಹೆಚ್ಚುವರಿ ಹಣಕಾಸು ವ್ಯವಹಾರಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸುತ್ತದೆ. ಒಂದೇ ಹಣವನ್ನು ಎರಡು ಬಾರಿ ದಾಖಲಿಸಬೇಡಿ.':'This section records additional financial transactions separately from the existing member ledger and loan records. Do not record the same money twice.',
+'ಈ ವರ್ಷದ Ledger ಕಂತು':'This year ledger instalments','ಒಟ್ಟು ಬಂಡವಾಳ ಸೂಚಕ':'Total capital indicator','ಜಮಾ':'Credit','ದಿನಾಂಕ':'Date','ಪ್ರತಿ ಸದಸ್ಯರ ಕಂತು ಪಾವತಿ ಮತ್ತು ಪ್ರತ್ಯೇಕ ಬಂಡವಾಳ ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರಗಳನ್ನು ಇಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.':'Check each member\'s instalment payments and separate capital adjustments here.',
+'ಬಂಡವಾಳ ಜಮಾ':'Capital credit','ಬಂಡವಾಳ ಹಿಂಪಡೆತ / ಹೊಂದಾಣಿಕೆ':'Capital withdrawal / adjustment','ಬಂಡವಾಳ ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ ಸೇರಿಸಿ':'Add capital adjustment entry','ಮೊತ್ತ ₹':'Amount ₹','ವರ್ಗ':'Category','ವರ್ಷ':'Year','ವಿವರ':'Details','ವಿವರಣೆ':'Description','ವ್ಯವಹಾರ ಉಳಿಸಿ':'Save entry','ಸದಸ್ಯ':'Member','ಸದಸ್ಯರ Capital Account / ಸದಸ್ಯರ ಬಂಡವಾಳ ಖಾತೆ':'Member Capital Account','ಹಳೆಯ ಆರಂಭಿಕ ಕಂತು':'Old opening instalments','ಹಿಂಪಡೆತ':'Withdrawal','ಹೆಚ್ಚುವರಿ ಬಂಡವಾಳ ನಿವ್ವಳ':'Net extra capital',
+'EMI ಸ್ಥಿತಿ':'EMI status','Loan Account / ಸಾಲದ ಖಾತೆ':'Loan Account','ಅಸಲು ಮರುಪಾವತಿ':'Principal repaid','ಈಗಿರುವ Monthly Ledger ಮತ್ತು Loan Transactions ಆಧಾರದ ಮೇಲೆ ಸದಸ್ಯವಾರು ಸಾಲದ ಅಸಲು ಸ್ಥಿತಿ.':'Member-wise principal position based on the Monthly Ledger and Loan Transactions.','ಪ್ರಸ್ತುತ ಬಾಕಿ ಅಸಲು':'Current principal outstanding','ಹೊಸ ಸಾಲ':'New loan',
+'Annual Audit / ವಾರ್ಷಿಕ ಲೆಕ್ಕಪರಿಶೋಧನೆ':'Annual Audit','ಇತರೆ ಆದಾಯ':'Other income','ಇತರೆ ವೆಚ್ಚ':'Other expenses','ಇದು ನಿರ್ವಹಣಾ ಸಾರಾಂಶ ಮಾತ್ರ; ಕಾನೂನುಬದ್ಧ ಆಡಿಟ್ ಪ್ರಮಾಣಪತ್ರವಲ್ಲ. ಮೂಲ ದಾಖಲೆ, ರಸೀದಿ, ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್ಮೆಂಟ್ ಮತ್ತು ನಗದು ಪರಿಶೀಲನೆ ಜೊತೆಗೆ ಲೆಕ್ಕಪರಿಶೋಧಕರು ಪರಿಶೀಲಿಸಬೇಕು.':'This is a management summary only, not a statutory audit certificate. An auditor must verify it with original records, receipts, bank statements and cash count.',
+'ಮಾಸಿಕ ಕಂತುಗಳು':'Monthly instalments','ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ':'Interest accrued','ವಾರ್ಷಿಕ ವರದಿ Print / PDF':'Annual report Print / PDF','ಸಾಲದ ಅಸಲು ನೀಡಿಕೆ':'Loan principal given','ಹಣಕಾಸು ವರ್ಷ ಆರಂಭದ ವರ್ಷ':'Financial year start','ಹಣಕಾಸು ಹೊಂದಾಣಿಕೆ ವ್ಯವಹಾರ':'Financial adjustment entries',
+'App audit log ಮತ್ತು ಹೆಚ್ಚುವರಿ ಹಣಕಾಸು ವ್ಯವಹಾರಗಳನ್ನು ಕಾಲಕ್ರಮದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.':'Review the app audit log and additional financial transactions in time order.','Transaction History / ವ್ಯವಹಾರ ಇತಿಹಾಸ':'Transaction History','ಬಳಕೆದಾರ':'User','ಮೊತ್ತ':'Amount','ಸಮಯ':'Time',
+'Data Migration / ಸಂಪೂರ್ಣ ಡೇಟಾ ವರ್ಗಾವಣೆ':'Data Migration','ಮುಂದಿನ App ಆವೃತ್ತಿಗೆ ಬದಲಿಸುವ ಮೊದಲು ಸಂಪೂರ್ಣ JSON Backup ರಫ್ತು ಮಾಡಿ. ಹೊಸ ಆವೃತ್ತಿಯಲ್ಲಿ Restore/Migrate ಮೂಲಕ ಅದೇ JSON ಫೈಲ್ ಆಮದು ಮಾಡಿ. ಆಮದು ಮಾಡುವ ಮೊದಲು ಪ್ರಸ್ತುತ DB backup ಮಾಡಿ. Backend schema ಬದಲಾಗಿದ್ದರೆ Apps Script APIಗೂ ಹೊಂದಾಣಿಕೆ ಬೇಕಾಗಬಹುದು.':'Before moving to the next app version, export a complete JSON backup. In the new version import the same JSON through Restore/Migrate. Back up the current DB before importing. If the backend schema changed, the Apps Script API may also need updating.','ವರ್ಗಾವಣೆ ಇತಿಹಾಸ':'Migration history',
+'ದಾಖಲೆ ಇಲ್ಲ':'No records','ನಗದು':'Cash','ಬ್ಯಾಂಕ್':'Bank','ಹೂಡಿಕೆ':'Investment','ಇತಿಹಾಸ ಇಲ್ಲ':'No history','ವ್ಯವಹಾರಗಳಿಲ್ಲ':'No transactions','EMI ಚಾಲ್ತಿಯಲ್ಲಿ':'EMI running','ಹಳೆಯ EMI ಬಾಕಿ':'Old EMI due','ಇನ್ನೂ Migration ನಡೆದಿಲ್ಲ.':'No migration done yet.'};
+Object.assign(XT,{'ಸ್ವೀಕರಿಸಬೇಕಾದ ಬಡ್ಡಿ':'Interest receivable',
+'Ledgerನಲ್ಲಿ ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ ಮೊತ್ತವನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು ನಗದು ಸ್ವೀಕೃತಿ ಎಂದು ಅರ್ಥವಲ್ಲ; ಪಾವತಿ ದೃಢೀಕರಣವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಬೇಕು.':'Shows interest accrued in the Ledger. It does not mean cash was received; payment confirmation must be recorded separately.',
+'ಒಟ್ಟು ಲೆಕ್ಕವಾದ ಬಡ್ಡಿ':'Total interest accrued','ಆಯ್ದ ವರ್ಷದ ಬಡ್ಡಿ':'Interest for selected year','ಕೊನೆಯ ತಿಂಗಳ ಬಡ್ಡಿ':'Last month interest',
+'ನಗದು, ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು ಮತ್ತು ಹೂಡಿಕೆಗಳ ಪ್ರಸ್ತುತ ಮೌಲ್ಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಿ. ಈ ಮೊತ್ತಗಳು ಹೊಸ ಸದಸ್ಯರ ಸಮಾನ ಪಾಲಿನ ನಿಧಿ ಲೆಕ್ಕದಲ್ಲಿ ಸೇರುತ್ತವೆ.':'Record cash, bank balance and current investment value separately. These amounts are included in the equal-share fund calculation for new members.',
+'ಖಾತೆ / ಆಸ್ತಿ ವಿಧ':'Account / asset type','ಜಮಾ / ಮೌಲ್ಯ ಹೆಚ್ಚಳ':'Credit / value increase','ಖರ್ಚು / ಮೌಲ್ಯ ಕಡಿತ':'Expense / value decrease','ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು':'Bank balance','ಹೂಡಿಕೆ ಮೌಲ್ಯ (ದಾಖಲಿಸಿದಂತೆ)':'Investment value (as recorded)','ವಿಧ':'Type','ಜಮಾ / ಹೆಚ್ಚಳ':'Credit / increase','ಪಾವತಿ / ಕಡಿತ':'Payment / decrease','ಚಾಲ್ತಿ ನಿವ್ವಳ':'Running balance'});
+const XK=/[\u0C80-\u0CFF]/;
+function xlate(){const ids=['finance','capital','loansbook','cashbook','interestbook','annualaudit','history','migration'];
+ ids.forEach(id=>{const sec=document.getElementById('v-'+id);if(!sec)return;const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(n.__kn===undefined){const s=n.nodeValue.trim();if(!s||!XK.test(s)&&!XT[s])continue;n.__kn=n.nodeValue}
+   const o=n.__kn,s=o.trim();let out=o;
+   if(LANG==='en'){let e=XT[s];if(!e&&/ \/ /.test(s)){const p=s.split(' / ').filter(x=>!XK.test(x));if(p.length)e=p.join(' / ')}if(e)out=o.replace(s,e)}
+   else if(/ \/ /.test(s)&&XT[s]===undefined){const p=s.split(' / ').filter(x=>XK.test(x));if(p.length)out=o.replace(s,p.join(' / '))}
+   if(n.nodeValue!==out)n.nodeValue=out}})}
+const _al8=applyLang;applyLang=function(){const r=_al8.apply(this,arguments);try{xlate()}catch(e){}return r};
+/* ---------- CSV ---------- */
+function csvLedger(){const mo=Number($('lgMonth').value),yr=Number($('lgYear').value),rows=ledRows(mo,yr),R=[[gName(),t('months')[mo-1]+' '+yr],[],['#','Name (Kannada)','Name (English)','Chit total','Monthly instalment','Principal','Interest','Total','Outstanding loan']];
+ rows.forEach(r=>{const m=DB.members.find(x=>x.id===r.memberId)||{};R.push([m.sl||'',m.nameKn||m.name||'',m.nameEn||'',r.chit,r.installment,r2(n0(r.principal)+xP(r)),r2(n0(r.interest)+xI(r)),r.total,remainingLoan(r)])});
+ R.push(['','Total','',...['chit','installment'].map(k=>r2(rows.reduce((a,r)=>a+n0(r[k]),0))),r2(rows.reduce((a,r)=>a+n0(r.principal)+xP(r),0)),r2(rows.reduce((a,r)=>a+n0(r.interest)+xI(r),0)),r2(rows.reduce((a,r)=>a+n0(r.total),0)),r2(rows.reduce((a,r)=>a+remainingLoan(r),0))]);
+ R.push([],['Loan-wise details'],['Name','Loan type','Instalment / amount','Rate','Principal','Interest','Outstanding']);
+ rows.forEach(r=>xSheetRows(r).forEach(x=>R.push([memName(r.memberId),x.k,x.a,x.rate,x.pr,x.it,x.b])));dl('ledger_'+yr+'_'+String(mo).padStart(2,'0')+'.csv',csv(R),'text/csv')}
+function csvIf(){const R=[['Name','Type','Given','Amount','Rate','Instalments','Principal paid','Interest paid','Outstanding']];allOtherLoans().forEach(x=>R.push([x.name,x.kind,x.when,x.amount,x.rate,x.prog,x.paid,x.int,x.out]));dl('other_loans_'+todayStr()+'.csv',csv(R),'text/csv')}
+/* ---------- PDF: export / share (v9 - isolated fixed-width render, exact A4 pagination) ---------- */
+function pdfBusy(msg){let o=document.getElementById('pdfBusy');if(!msg){if(o)o.remove();return}if(!o){o=document.createElement('div');o.id='pdfBusy';o.style.cssText='position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:100000;display:flex;align-items:center;justify-content:center;font:600 16px sans-serif;color:#1f3a5f;padding:20px;text-align:center';document.body.appendChild(o)}o.textContent=msg}
+function saveBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function tabLabel(){const b=document.querySelector('#tabs button.on');return b?b.textContent.trim():TAB}
+/* libraries (html2canvas + jsPDF) are loaded on demand from cdnjs, which the page CSP already allows */
+function loadScriptOnce(key,src,ready){
+ if(ready())return Promise.resolve();
+ window.__ldp=window.__ldp||{};
+ if(window.__ldp[key])return window.__ldp[key];
+ return window.__ldp[key]=new Promise((res,rej)=>{const x=document.createElement('script');x.src=src;x.async=true;
+  x.onload=()=>{if(ready())res();else{window.__ldp[key]=null;rej(new Error('PDF library: '+key))}};
+  x.onerror=()=>{window.__ldp[key]=null;rej(new Error(L2('PDF ಲೈಬ್ರರಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ (ಇಂಟರ್ನೆಟ್ ಬೇಕು)','PDF library could not load (internet needed)')))};
+  document.head.appendChild(x)})}
+function loadPdfLib(){return Promise.all([
+ loadScriptOnce('h2c','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>!!window.html2canvas),
+ loadScriptOnce('jspdf','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF))])}
+/* clean report stylesheet - lives only inside the hidden render frame, so the app CSS (and the phone's
+   narrow-screen media queries) can never change the layout between measuring and drawing */
+function pdfDocCss(F,print,land){return '*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}'
+ +'body{font-family:"Noto Sans Kannada","Nirmala UI","Tunga",system-ui,-apple-system,Arial,sans-serif;color:#17263c}'
+ +'.hidden{display:none!important}'
+ +'.pdfpg{--f:'+F+'px;width:var(--w,780px);padding:0 4px 4px;background:#fff;color:#17263c;font-size:var(--f);line-height:1.35}'
+ +'.pdfpg .hd{display:flex;align-items:center;gap:16px;padding-bottom:10px;margin-bottom:12px;border-bottom:4px solid #e0a526}'
+ +'.pdfpg .hd img{width:60px;height:60px;object-fit:contain;border-radius:50%}.pdfpg .hd h1{margin:0;font-size:30px;color:#14386b}.pdfpg .hd .mt{font-size:13px;color:#667085;margin-top:3px}'
+ +'.pdfpg .panel,.pdfpg .tw,.pdfpg .sheet,.pdfpg .sheet.fit{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important;max-height:none!important;background:none!important}'
+ +'.pdfpg h2{font-size:22px;color:#14386b;border-left:5px solid #e0a526;padding-left:10px;margin:10px 0 12px}'
+ +'.pdfpg h3{font-size:calc(var(--f) + 3px);color:#0f766e;margin:16px 0 6px}'
+ +'.pdfpg table{width:100%;border-collapse:collapse;min-width:0!important;max-width:100%;margin:4px 0 8px;table-layout:auto}'
+ +'.pdfpg th,.pdfpg td{white-space:normal!important;overflow-wrap:anywhere;word-break:normal;padding:7px 6px;border-bottom:1px solid #d9e0ec;text-align:left;vertical-align:top;font-size:var(--f);position:static!important}'
+ +'.pdfpg th{background:#14386b;color:#fff;font-weight:700}.pdfpg td.n,.pdfpg th.n{text-align:right}'
+ +'.pdfpg tbody tr:nth-child(even) td{background:#f5f8fd}.pdfpg tr.tot td{background:#fdf1d3!important;color:#14386b;font-weight:800}'
+ +'.pdfpg table.led td:last-child{color:#0b6b3a;font-weight:800}'
+ +'.pdfpg small.k{display:block;color:#667085;font-size:calc(var(--f) - 3px)}.pdfpg .ok{color:#1b7a3d;font-weight:800}.pdfpg .bad{color:#b42318;font-weight:800}'
+ +'.pdfpg td.mm{background:#fde0dc!important}.pdfpg td.low{background:#fdf3d7!important}.pdfpg td.zero{color:#b5bdb7}'
+ +'.pdfpg .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}.pdfpg .stats.two{grid-template-columns:repeat(2,1fr)}'
+ +'.pdfpg .stat{border-radius:10px;padding:12px;color:#fff;background:#14508a}.pdfpg .stat:nth-child(2){background:#0f766e}.pdfpg .stat:nth-child(3){background:#9a5b0b}.pdfpg .stat:nth-child(4){background:#5b3f8c}'
+ +'.pdfpg .stat span{font-size:calc(var(--f) - 1px);color:#ffffffd9}.pdfpg .stat strong{display:block;font-size:calc(var(--f) + 8px);margin-top:4px;color:#fff}'
+ +'.pdfpg .chart svg{width:100%;height:auto;display:block}'
+ +'.pdfpg .notice{background:#f8f9fb;border:1px solid #d9e0ec;border-radius:8px;padding:8px;margin:6px 0}.pdfpg .mut{color:#667085;font-size:calc(var(--f) - 1px)}'
+ +'.pdfpg .pill{display:inline-block;background:#eef2f6;border-radius:99px;padding:2px 8px;font-size:calc(var(--f) - 2px)}'
+ +'.pdfpg .profile-photo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle}'
+ +'.pdfpg .member-card,.pdfpg article{border:1px solid #d9e0ec;border-radius:8px;padding:8px;margin:8px 0;display:block}'
+ +'.pdfpg .bday{border:1px solid #f0cf86;background:#fff4d4;border-radius:10px;padding:8px;margin:8px 0}.pdfpg .bd-t{font-weight:800;margin-bottom:6px}.pdfpg .bd-l{display:flex;flex-wrap:wrap;gap:8px}'
+ +'.pdfpg .bd-p{display:flex;gap:8px;align-items:center}.pdfpg .bd-p img{width:40px;height:40px;border-radius:50%;object-fit:cover}.pdfpg .bd-p small{display:block}'
+ +'.pdfpg .au-l{min-width:0;font-size:calc(var(--f) - 2px)}'
+ +(print?'@page{size:A4 '+(land?'landscape':'portrait')+';margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}h2,h3{break-after:avoid;page-break-after:avoid}.chart{break-inside:avoid}':'')}
+function pdfTitle(){
+ const names={expenses:'tExp',iloans:'tIf',ledger:'tLedger',dashboard:'tDashboard',members:'tMembers',payments:'tPayments',monthly:'tMonthly',yearly:'tYearly'};
+ return (names[TAB]?t(names[TAB]):tabLabel())+(TAB==='monthly'?' - '+t('forYear')+$('moYear').value:TAB==='ledger'?' - '+$('lgTitle').textContent:'')}
+async function pdfLogoUrl(){const src=DB.logo||LOGO;
+ try{const im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=src});
+  const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),k=Math.min(160/(im.naturalWidth||160),160/(im.naturalHeight||160));
+  const w=(im.naturalWidth||160)*k,h=(im.naturalHeight||160)*k;x.drawImage(im,(160-w)/2,(160-h)/2,w,h);return c.toDataURL('image/png')}
+ catch(e){return src}}
+/* build the report inside a hidden, fixed-width iframe (same HTML for PDF file and print fallback) */
+async function buildPdfFrame(print){
+ const view=document.querySelector('.view:not(.hidden)');
+ if(!view)throw new Error(L2('ವರದಿ ಕಂಡುಬಂದಿಲ್ಲ','No report found'));
+ const clone=reportClone(view);clone.classList.remove('hidden','view');
+ clone.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(a=>{if(/^on/i.test(a.name))el.removeAttribute(a.name)})});
+ const cols=Math.max(0,...[...clone.querySelectorAll('tr')].map(r=>r.children.length)),land=cols>=8,W=land?1120:780;
+ let F=cols>=13?11:cols>=8?13:14;
+ const logo=await pdfLogoUrl(),title=pdfTitle();
+ const html='<!doctype html><html lang="'+LANG+'"><head><meta charset="utf-8"><title>'+esc('Sneha_Sinchana_'+TAB+'_'+todayStr())+'</title><style>'+pdfDocCss(F,print,land)+'</style></head><body>'
+  +'<div class="pdfpg" id="pg" style="--w:'+(print?'100%':W+'px')+'"><div class="hd"><img alt="" src="'+logo+'"><div><h1>'+esc(gName())+'</h1><div class="mt">'+esc(title)+' &middot; '+esc(t('printed'))+new Date().toLocaleDateString('en-IN')+'</div></div></div>'+clone.outerHTML+'</div></body></html>';
+ const frame=document.createElement('iframe');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
+ frame.style.cssText='position:fixed;left:-20000px;top:0;width:'+(print?'800':W)+'px;height:1200px;border:0';
+ document.body.appendChild(frame);
+ const d=frame.contentDocument;d.open();d.write(html);d.close();
+ try{await d.fonts.ready}catch(e){}
+ await Promise.all([...d.images].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+ await new Promise(r=>setTimeout(r,200));
+ const page=d.getElementById('pg');
+ if(!print){
+  /* if any wide table still overflows the page width, shrink the font until it fits */
+  let g=0;while(page.scrollWidth>W+2&&F>7&&g++<8){F--;page.style.setProperty('--f',F+'px')}
+  /* give every chart an explicit pixel size so it is drawn at the right shape */
+  d.querySelectorAll('svg').forEach(s=>{const r=s.getBoundingClientRect();if(r.width>0&&r.height>0){s.setAttribute('width',Math.round(r.width));s.setAttribute('height',Math.round(r.height))}});
+  await new Promise(r=>setTimeout(r,60))}
+ return {frame,d,page,W,land,F,title}}
+/* choose page-break positions that never split a table row or leave a heading alone at the bottom */
+function pdfCuts(page,H,pagePx){
+ const top0=page.getBoundingClientRect().top,tops=new Set();
+ page.querySelectorAll('tbody tr:not(:first-child),tfoot tr,h2,h3,.chart,article,.member-card,.notice,.stats,.bday,p').forEach(e=>{
+  const y=Math.round(e.getBoundingClientRect().top-top0);if(y>0&&y<H)tops.add(y)});
+ const cand=[...tops].sort((a,b)=>a-b),pages=[];let y=0;
+ while(y<H-2){let end=Math.min(H,y+pagePx);
+  if(end<H){let c=0;for(const v of cand){if(v<=end&&v>y+pagePx*0.3)c=v}if(c)end=c}
+  pages.push([y,end]);y=end}
+ return pages}
+async function makeReportPdf(){
+ await loadPdfLib();
+ const ctx=await buildPdfFrame(false);
+ try{
+  const {d,page,W,land}=ctx,{jsPDF}=window.jspdf;
+  const PW=land?297:210,PH=land?210:297,mg=8,cw=PW-2*mg,chh=PH-2*mg-6,pagePx=Math.floor(W*chh/cw);
+  const H=Math.ceil(page.getBoundingClientRect().height),pages=pdfCuts(page,H,pagePx);
+  const pdf=new jsPDF({orientation:land?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
+  page.style.display='none';
+  for(let i=0;i<pages.length;i++){
+   const [y0,y1]=pages[i],h=y1-y0;pdfBusy(L2('PDF ತಯಾರಾಗುತ್ತಿದೆ… ','Preparing PDF… ')+(i+1)+' / '+pages.length);
+   await new Promise(r=>setTimeout(r,0));
+   const fr=d.createElement('div');fr.style.cssText='width:'+W+'px;height:'+h+'px;overflow:hidden;position:relative;background:#fff';
+   const inner=page.cloneNode(true);inner.removeAttribute('id');inner.style.display='block';inner.style.position='absolute';inner.style.left='0';inner.style.top=(-y0)+'px';
+   fr.appendChild(inner);d.body.appendChild(fr);
+   let canvas;
+   try{canvas=await window.html2canvas(fr,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:W,windowHeight:h+40,width:W,height:h})}
+   finally{fr.remove()}
+   if(!canvas||canvas.width<10||canvas.height<10)throw new Error('Empty render');
+   if(i>0)pdf.addPage('a4',land?'landscape':'portrait');
+   pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',mg,mg,cw,h*cw/W,undefined,'FAST');
+   pdf.setFontSize(8);pdf.setTextColor(110);pdf.text('Page '+(i+1)+' / '+pages.length+'  -  '+todayStr(),PW/2,PH-4,{align:'center'});
+   canvas.width=canvas.height=0}
+  const blob=pdf.output('blob');if(!blob||blob.size<2000)throw new Error('PDF is empty');
+  return {blob,name:'Sneha_Sinchana_'+TAB+'_'+todayStr()+'.pdf'}
+ }finally{ctx.frame.remove()}}
+/* fallback only: vector print of the same clean report (used when the PDF libraries cannot load) */
+async function printReportFrame(){
+ const ctx=await buildPdfFrame(true),w=ctx.frame.contentWindow;let done=false;
+ const cleanup=()=>{if(done)return;done=true;ctx.frame.remove()};
+ w.addEventListener('afterprint',()=>setTimeout(cleanup,500));setTimeout(cleanup,300000);
+ try{w.focus();w.print()}catch(e){cleanup();throw e}}
+function viewRows(){const v=document.querySelector('.view:not(.hidden)');if(!v)return null;const c=reportClone(v),rows=[[gName(),tabLabel(),new Date().toLocaleDateString('en-IN')]];
+ const st=[...c.querySelectorAll('.stat')].map(e=>[e.querySelector('span')?e.querySelector('span').textContent.trim():'',e.querySelector('strong')?e.querySelector('strong').textContent.trim():'']);
+ if(st.length){rows.push([]);st.forEach(r=>rows.push(r))}
+ c.querySelectorAll('table').forEach(tb=>{rows.push([]);tb.querySelectorAll('tr').forEach(tr=>rows.push([...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim())))});return rows}
+function csvView(){const rows=viewRows();if(!rows)return;dl('Sneha_Sinchana_'+TAB+'_'+todayStr()+'.csv',csv(rows),'text/csv')}
+/* Export PDF = download a real, correctly paginated A4 PDF file */
+async function exportPdf(){
+ pdfBusy(L2('PDF ತಯಾರಾಗುತ್ತಿದೆ… ದಯವಿಟ್ಟು ಕಾಯಿರಿ','Preparing PDF… please wait'));
+ try{const r=await makeReportPdf();pdfBusy();saveBlob(r.blob,r.name)}
+ catch(e){console.error(e);pdfBusy();
+  alert(L2('PDF ಫೈಲ್ ರಚಿಸಲಾಗಲಿಲ್ಲ ('+(e.message||e)+'). ಮುದ್ರಣ ವಿಂಡೋ ತೆರೆಯಲಾಗುತ್ತದೆ; ಅಲ್ಲಿ "Save as PDF" ಆಯ್ಕೆಮಾಡಿ.','Could not create the PDF file ('+(e.message||e)+'). The print window will open; choose "Save as PDF" there.'));
+  try{await printReportFrame()}catch(er){alert(String(er.message||er))}}}
+async function shareCsvFallback(){const rows=viewRows();if(!rows)return;const name='Sneha_Sinchana_'+TAB+'_'+todayStr()+'.csv',blob=new Blob([csv(rows)],{type:'text/csv'}),file=new File([blob],name,{type:'text/csv'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:gName()});else{saveBlob(blob,name);alert(L2('ನೇರ ಶೇರ್ ಇಲ್ಲ; CSV ಡೌನ್‌ಲೋಡ್ ಆಯಿತು.','Direct share not supported; CSV downloaded.'))}}catch(e){if(!e||e.name!=='AbortError')saveBlob(blob,name)}}
+/* Share = the same PDF file, handed to the phone's share sheet */
+async function shareCurrentPdf(){
+ pdfBusy(L2('PDF ತಯಾರಾಗುತ್ತಿದೆ… ದಯವಿಟ್ಟು ಕಾಯಿರಿ','Preparing PDF… please wait'));let res;
+ try{res=await makeReportPdf()}
+ catch(e){console.error(e);pdfBusy();alert(L2('PDF ಹಂಚಿಕೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ ('+(e.message||e)+'). ಬದಲಿಗೆ CSV ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದು.','PDF share failed ('+(e.message||e)+'). Sharing CSV instead.'));return shareCsvFallback()}
+ pdfBusy();
+ const file=new File([res.blob],res.name,{type:'application/pdf'}),data={files:[file],title:gName(),text:gName()+' · '+res.name};
+ if(!(navigator.canShare&&navigator.canShare(data))){saveBlob(res.blob,res.name);alert(L2('ಈ ಸಾಧನದಲ್ಲಿ ನೇರ ಶೇರ್ ಇಲ್ಲ; PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು.','Direct share not supported here; PDF downloaded.'));return}
+ try{await navigator.share(data)}
+ catch(e){if(e&&e.name==='AbortError')return;
+  /* phones need a fresh tap before sharing a file that took time to build */
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100001;display:flex;align-items:center;justify-content:center';
+  o.innerHTML='<div style="background:#fff;padding:20px;border-radius:12px;text-align:center;max-width:320px"><p><b>'+esc(res.name)+'</b></p><button id="shgo">'+L2('ಶೇರ್ ಮಾಡಿ','Share')+'</button> <button class="alt" id="shdl">'+L2('ಡೌನ್‌ಲೋಡ್','Download')+'</button> <button class="alt" id="shx">✕</button></div>';
+  document.body.appendChild(o);
+  o.querySelector('#shgo').onclick=async()=>{try{await navigator.share(data);o.remove()}catch(er){if(!er||er.name!=='AbortError'){saveBlob(res.blob,res.name);o.remove()}}};
+  o.querySelector('#shdl').onclick=()=>{saveBlob(res.blob,res.name);o.remove()};
+  o.querySelector('#shx').onclick=()=>o.remove()}}
+/* every report page gets View / PDF / Share / CSV */
+function ensureToolbars(){['dashboard','capital','loansbook','cashbook','interestbook','annualaudit','history','exit','audit'].forEach(id=>{const v=document.getElementById('v-'+id);if(!v)return;
+ let share=v.querySelector('button[onclick="shareCurrentPdf()"]');
+ if(!share){const row=document.createElement('div');row.className='row noprint';row.innerHTML='<button class="alt" onclick="viewPdf()" data-i="view"></button><button class="alt" onclick="exportPdf()" data-i="pdf"></button><button class="alt" onclick="shareCurrentPdf()" data-i="share"></button>';const h=v.querySelector('h2');h.insertAdjacentElement('afterend',row);share=row.lastChild}
+ if(!v.querySelector('button[onclick*="csv"]')){const b=document.createElement('button');b.className='alt';b.textContent='CSV';b.setAttribute('onclick','csvView()');share.insertAdjacentElement('afterend',b)}})}
+ensureToolbars();
+function addExp(){const mo=Number($('eMonth').value),yr=Number($('eYear').value),a=Number($('eAmt').value),rs=$('eReason').value.trim();
+ if(!(a>0)||!isFinite(a)||!rs||!(yr>=2000&&yr<=2100)){say('eMsg',t('expNeed'),'err');return}
+ if(!monthAllowed(mo,yr)){say('eMsg',monthError,'err');return}
+ DB.expenses.push({id:'EX'+rid(),month:mo,year:yr,amount:a,reason:rs});save();$('eAmt').value='';$('eReason').value='';say('eMsg',t('saved'),'ok');renderAll()}
 
 /* ---------- start ---------- */
 const _enterRealtime=enter;enter=function(){_enterRealtime();if(ME&&!PREVIEW_MODE)setTimeout(startRealtimeSync,300)};
@@ -1845,7 +2054,6 @@ if(PREVIEW_MODE){
  const banner=document.createElement('div');banner.className='notice';banner.style.margin='10px auto';banner.style.maxWidth='1200px';banner.innerHTML='<b>LOCAL PREVIEW MODE</b> — ಇದು ನೈಜ Backendಗೆ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿನ ಸ್ಥಳೀಯ ಪರೀಕ್ಷಾ ಡೇಟಾ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ನೈಜ ಬಳಕೆಗೆ HTTPS Hosting ಮತ್ತು Backend URL ಅಗತ್ಯ.';document.querySelector('main').prepend(banner);
 }
 try{$('uDob').max=todayStr();$('meDob').max=todayStr();$('pDate').max=todayStr();if($('oiDate'))$('oiDate').max=todayStr()}catch(e){}
-window.addEventListener('load',()=>{if(window.PDF_LIB_FAIL&&navigator.onLine)alert('PDF ಲೈಬ್ರರಿ ಪರಿಶೀಲನೆ ವಿಫಲ (SRI). PDF ರಫ್ತು ಕೆಲಸ ಮಾಡದಿರಬಹುದು. ಆಪ್ ನಿರ್ವಾಹಕರಿಗೆ ತಿಳಿಸಿ.')});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 $('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 if(!backendReady())say('lmsg',errText({error:'config'}),'err');
